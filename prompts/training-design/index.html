@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Training Design Prompt Generator for ChatGPT &amp; Claude (Free) — Deskready</title>
+  <meta name="description" content="Free Training Design Prompt Generator for ChatGPT &amp; Claude. Build needs analyses, workshop agendas, learning objectives, and evaluation surveys.">
+  <link rel="canonical" href="https://joellin7272.github.io/deskready/prompts/training-design/">
+  <meta property="og:title" content="Training Design Prompt Generator for ChatGPT &amp; Claude (Free) — Deskready">
+  <meta property="og:description" content="Generate structured L&amp;D prompts for training needs analysis, hands-on workshop agendas, Bloom's learning objectives, and post-training surveys. 100% local.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://joellin7272.github.io/deskready/prompts/training-design/">
+  <meta property="og:site_name" content="Deskready">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6F3EA;
+      --card: #FFFDF7;
+      --ink: #202522;
+      --ink-soft: #4A544E;
+      --sage: #84958A;
+      --rule: #E5E0D2;
+      --marker: #B9DC54;
+      --deep: #2F4A3E;
+      --deep-hover: #23382F;
+      --radius: 4px;
+      --radius-lg: 6px;
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    .site-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 60px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-stamp {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; background: var(--deep); color: var(--card);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500; border-radius: 3px;
+    }
+    .brand-name { font-family: var(--font-serif); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+    .site-nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .site-nav a { text-decoration: none; color: var(--ink-soft); font-size: 15px; font-weight: 500; }
+    .site-nav a:hover { color: var(--ink); }
+
+    .breadcrumb {
+      padding: 16px 0 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sage);
+    }
+    .breadcrumb a { color: var(--ink-soft); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--ink); text-decoration: underline; }
+
+    .page-intro { padding: 14px 0 24px; }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.8vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+    .intro-copy {
+      max-width: 72ch;
+      color: var(--ink-soft);
+      font-size: 16px;
+      margin: 0;
+    }
+
+    /* Generator Workspace */
+    .workspace-section {
+      padding: 0 0 48px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .variant-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .variant-chip {
+      padding: 8px 14px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .variant-chip:hover { border-color: var(--ink); color: var(--ink); }
+    .variant-chip.is-active {
+      background: var(--deep);
+      border-color: var(--deep);
+      color: var(--card);
+    }
+
+    .gen-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .panel-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+    .text-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sage);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .text-btn:hover { color: var(--ink); }
+
+    .variant-desc {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin: -6px 0 18px;
+    }
+    .field-group { margin-bottom: 15px; }
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+    .field-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--sage);
+    }
+    .field-input, .field-textarea, .field-select {
+      width: 100%;
+      padding: 9px 11px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .field-textarea { resize: vertical; min-height: 70px; }
+    .field-input:focus, .field-textarea:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--deep);
+      background: var(--card);
+    }
+
+    /* Advanced collapsible */
+    .advanced-box {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+    .advanced-box summary {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--deep);
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .advanced-box summary::-webkit-details-marker { display: none; }
+    .advanced-box summary::after { content: "+"; font-size: 15px; }
+    .advanced-box[open] summary::after { content: "−"; }
+    .advanced-body {
+      padding-top: 14px;
+      display: grid;
+      gap: 14px;
+    }
+    .opt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .opt-label { font-size: 14px; font-weight: 500; color: var(--ink); }
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .seg-btn {
+      padding: 6px 12px;
+      border: 0;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .seg-btn + .seg-btn { border-left: 1px solid var(--rule); }
+    .seg-btn.is-active { background: var(--deep); color: var(--card); }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .check-row input { margin-top: 4px; accent-color: var(--deep); }
+
+    /* Preview Pane */
+    .preview-panel { position: sticky; top: 76px; }
+    .preview-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--sage);
+    }
+    .model-pill {
+      padding: 2px 7px;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      color: var(--ink-soft);
+      background: var(--paper);
+    }
+    .preview-output {
+      margin: 0;
+      padding: 18px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    /* Marker #B9DC54 used ONLY for highlighted variables in live preview */
+    .var-mark {
+      background: var(--marker);
+      color: var(--ink);
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--deep);
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--deep); color: var(--card); flex: 1; min-width: 170px; }
+    .btn-primary:hover { background: var(--deep-hover); }
+    .btn-secondary { background: var(--card); color: var(--deep); }
+    .btn-secondary:hover { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+
+    .related-card {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      background: var(--paper);
+      border: 1px solid var(--deep);
+      border-radius: var(--radius);
+    }
+    .related-card.is-visible { display: block; }
+    .related-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--deep);
+      margin: 0 0 8px;
+    }
+    .related-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .related-link {
+      display: block;
+      padding: 10px 12px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .related-link:hover { border-color: var(--deep); }
+    .related-link span { display: block; font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
+
+    /* Editorial SEO Sections */
+    .editorial-section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 2.8vw, 30px);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      font-weight: 600;
+      margin: 0 0 16px;
+    }
+    .prose { max-width: 76ch; color: var(--ink-soft); }
+    .prose p { margin: 0 0 14px; }
+    .prose ol, .prose ul { margin: 0 0 14px; padding-left: 20px; }
+    .prose li { margin-bottom: 8px; }
+
+    .sample-output {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      max-width: 76ch;
+    }
+    .sample-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sage);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .sample-output p { margin: 0 0 12px; font-size: 15px; }
+    .sample-output p:last-child { margin-bottom: 0; }
+
+    .variants-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 900px;
+    }
+    .variant-info {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .variant-info h3 { font-family: var(--font-serif); font-size: 18px; margin: 0 0 6px; }
+    .variant-info p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
+    .faq-list { display: grid; gap: 12px; max-width: 76ch; }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .faq-item h3 { font-family: var(--font-serif); font-size: 18px; margin: 0 0 6px; }
+    .faq-item p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: var(--card);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 80;
+    }
+    .toast.is-show { opacity: 1; transform: translateY(0); }
+
+    .site-footer { padding: 36px 0 48px; font-size: 14px; color: var(--ink-soft); }
+    .footer-disclosure {
+      padding: 14px 16px; background: var(--card); border: 1px solid var(--rule);
+      border-radius: var(--radius); margin-bottom: 22px; font-size: 13.5px;
+    }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { text-decoration: none; color: var(--ink-soft); }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    .footer-meta { font-family: var(--font-mono); font-size: 12px; color: var(--sage); }
+
+    @media (max-width: 860px) {
+      .gen-grid, .variants-grid, .related-links { grid-template-columns: 1fr; }
+      .preview-panel { position: static; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Training Design Prompt Generator",
+        "url": "https://joellin7272.github.io/deskready/prompts/training-design/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free structured AI prompt generator for L&D teams and facilitators covering training needs analysis, workshop agenda design, Bloom's learning objectives, and post-training evaluation surveys."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://joellin7272.github.io/deskready/" },
+          { "@type": "ListItem", "position": 2, "name": "Prompts", "item": "https://joellin7272.github.io/deskready/prompts/" },
+          { "@type": "ListItem", "position": 3, "name": "Training Design", "item": "https://joellin7272.github.io/deskready/prompts/training-design/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the Training Needs Analysis prompt avoid unnecessary courses?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It instructs ChatGPT or Claude to separate true knowledge and skill gaps from non-training root causes such as unclear SOPs, broken tooling, or misaligned incentives—preventing wasted workshop hours when a job aid would solve the issue."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What framework does the Learning Objectives Writer use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It applies Bloom's Revised Taxonomy and observable action-verb standards, explicitly banning vague verbs like 'understand,' 'know,' or 'learn about' and pairing each objective with a concrete practice or assessment method."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the Workshop Agenda prompt for both virtual and in-person sessions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Specify your delivery mode (Zoom/Teams, hybrid, or in-person) and group size in the form fields and the generated run-of-show adapts breakout timing, interaction cadences, and facilitation tools automatically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What evaluation framework does the Post-Training Evaluation Survey follow?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It aligns survey items to Kirkpatrick's Levels 1–3 (Reaction, Learning confidence, and Behavior transfer intent) while keeping the survey short, neutral, and free of double-barreled questions."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="Deskready home">
+        <span class="brand-stamp" aria-hidden="true">DR</span>
+        <span class="brand-name">Deskready</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../">Prompts</a>
+        <a href="../../headshots/">Headshots</a>
+        <a href="../../headshots/linkedin-photo-cropper/">LinkedIn Cropper</a>
+        <a href="../../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <script type="application/json" id="scenario">
+    {
+      "id": "training-design",
+      "title": "Training Design Prompt Generator",
+      "defaultVariant": "needs_analysis",
+      "variants": [
+        {
+          "id": "needs_analysis",
+          "label": "Training Needs Analysis",
+          "summary": "Diagnose whether a performance problem is a true skill gap or a process/tool blocker before investing in a course.",
+          "fields": [
+            {
+              "id": "audience",
+              "label": "Target learner group & current level",
+              "type": "text",
+              "hint": "Role, headcount, experience mix",
+              "defaultValue": "45 newly promoted first-line team leads across Customer Support and Operations (0–9 months in role)"
+            },
+            {
+              "id": "performance_gap",
+              "label": "Observed performance gap",
+              "type": "textarea",
+              "hint": "Concrete symptoms—what is happening today",
+              "defaultValue": "Escalation rates to senior managers rose 28% in Q3; 1-on-1 check-ins are frequently canceled or limited to ticket status updates; constructive feedback is delayed until formal review cycles."
+            },
+            {
+              "id": "business_goal",
+              "label": "Target business or KPI outcome",
+              "type": "text",
+              "hint": "How success will be measured in 90 days",
+              "defaultValue": "Cut avoidable escalations by 20% and increase quarterly employee coaching-score ratings from 3.4 to 4.1/5"
+            },
+            {
+              "id": "constraints",
+              "label": "Delivery, time & budget constraints",
+              "type": "textarea",
+              "hint": "Hours available, remote/hybrid, tools",
+              "defaultValue": "Distributed across 3 time zones; learners can spare max 3 hours/month off the queue; existing LMS + Slack available; no budget for external vendor licensing."
+            },
+            {
+              "id": "stakeholders",
+              "label": "Sponsor & subject-matter experts",
+              "type": "text",
+              "hint": "Who requested it and who owns the workflow",
+              "defaultValue": "VP of Operations (sponsor), HR Business Partner, and 2 high-performing Support Directors"
+            }
+          ],
+          "sections": {
+            "role": "Act as a Principal Learning & Development (L&D) Strategist and Performance Consultant who diagnoses root causes before recommending training.",
+            "context": "Target learners: {{audience}}.\nObserved performance gap: {{performance_gap}}.\nDesired 90-day outcome: {{business_goal}}.\nOperational constraints: {{constraints}}.\nKey stakeholders: {{stakeholders}}.",
+            "objective": "Produce a structured Training Needs Analysis (TNA) plan that separates skill/knowledge gaps from process, tooling, or incentive barriers, and recommends the highest-ROI learning and non-training interventions.",
+            "constraints": {
+              "concise": "- Explicitly evaluate four root-cause buckets: Knowledge/Skill, Process/Clarity, Tools/Resources, and Environment/Incentives.\n- Respect the time and budget constraints strictly—do not recommend a 3-day offsite if learners only have 3 hours/month.\n- Distinguish what requires live practice vs. lightweight job aids, templates, or manager reinforcement.\n- Keep recommendations practical and grounded in adult learning principles.",
+              "detailed": "- Structure as an executive-ready Performance Consulting & TNA Brief covering: (1) Gap & Business Impact Framing, (2) Root-Cause Diagnostic Matrix (Training vs. Non-Training Causes), (3) Stakeholder & Learner Discovery Interview Questions, (4) Recommended Blended Intervention Roadmap within stated constraints, and (5) 30/60/90-Day Success Metrics.\n- Explicitly warn where training alone will fail unless leadership removes operational blockers.\n- Avoid generic L&D buzzwords; tie every module or job aid to an observable behavior."
+            },
+            "outputFormat": {
+              "concise": "1. Root-Cause Split Table (Gap Area | Training Fix vs. Non-Training Fix | Priority).\n2. Top 6 Diagnostic Discovery Questions (split between sponsor and learners).\n3. Recommended Lean Intervention Plan fitting the stated constraints.",
+              "detailed": "1. Executive Problem & KPI Framing.\n2. Training vs. Non-Training Root-Cause Diagnostic Matrix.\n3. Discovery Plan (Sponsor Questions, Learner Observation Checks, Data to Pull).\n4. Phased Blended Solution Design (Micro-Workshops, Job Aids, Manager Coaching).\n5. Evaluation & ROI Measurement Plan (Baseline vs. 90-Day Target)."
+            }
+          }
+        },
+        {
+          "id": "workshop_agenda",
+          "label": "Workshop Agenda Design",
+          "summary": "Design a minute-by-minute, high-engagement facilitator run-of-show balancing brief instruction with hands-on practice.",
+          "fields": [
+            {
+              "id": "topic",
+              "label": "Workshop topic & core takeaway",
+              "type": "text",
+              "hint": "What learners should be able to do by the end",
+              "defaultValue": "Running Effective Delegation & Feedback Conversations for New Managers"
+            },
+            {
+              "id": "learners",
+              "label": "Participants & group size",
+              "type": "text",
+              "hint": "Role, seniority, headcount",
+              "defaultValue": "18 first-line managers across Product, Ops, and Support (mixed introverts/extroverts)"
+            },
+            {
+              "id": "duration_format",
+              "label": "Duration & delivery format",
+              "type": "text",
+              "hint": "Total time + virtual/in-person/hybrid",
+              "defaultValue": "90-minute live virtual workshop on Zoom with breakout rooms and shared Google Doc workbook"
+            },
+            {
+              "id": "practice_focus",
+              "label": "Hands-on practice scenario",
+              "type": "textarea",
+              "hint": "Real workplace task participants will practice",
+              "defaultValue": "Drafting a 1-page delegation brief for a real upcoming task, then role-playing a 5-minute peer coaching conversation using Situation-Behavior-Impact (SBI) feedback."
+            },
+            {
+              "id": "facilitation_style",
+              "label": "Activity-to-lecture ratio",
+              "type": "select",
+              "options": [
+                "70% active practice & discussion / 30% direct instruction",
+                "50% guided walkthrough / 50% hands-on lab",
+                "Fast-paced executive sprint (short bursts + Q&A)"
+              ],
+              "defaultValue": "70% active practice & discussion / 30% direct instruction"
+            }
+          ],
+          "sections": {
+            "role": "Act as a master corporate facilitator and instructional designer who builds energizing, practical workshops that never devolve into one-way slide lectures.",
+            "context": "Topic: {{topic}}.\nParticipants: {{learners}}.\nDuration & format: {{duration_format}}.\nCore practice activity: {{practice_focus}}.\nTarget balance: {{facilitation_style}}.",
+            "objective": "Create a minute-by-minute facilitator agenda and run-of-show where every segment sums cleanly to the exact total duration and drives real on-the-job transfer.",
+            "constraints": {
+              "concise": "- Ensure all segment timestamps sum strictly to the exact workshop duration—include buffer for tech transitions and breakout setup.\n- Cap any uninterrupted facilitator talk block at 8–10 minutes maximum.\n- Replace cheesy icebreakers with a 4-minute topic-relevant warm-up.\n- Include concrete debrief prompts and an explicit 5-minute \"Apply This Week\" commitment close.",
+              "detailed": "- Timestamps must sum strictly to total duration, including virtual breakout transition buffers and breaks where appropriate.\n- Enforce active-learning design: no lecture block longer than 8–10 minutes without an interactive check, poll, or exercise.\n- Provide exact facilitator instructions for the hands-on exercise, breakout group size (pairs or trios), debrief questions, and timing fallback if discussions run long.\n- Include a Pre-Work & Facilitator Tech Checklist."
+            },
+            "outputFormat": {
+              "concise": "1. Minute-by-Minute Run-of-Show Table (Time | Duration | Segment | Method & Modality | Facilitator Action & Learner Output).\n2. Breakout Exercise Instructions (ready to paste in chat).\n3. Materials & Pre-Work Checklist.",
+              "detailed": "1. Session Blueprint (Goal, Group Setup, Pre-Work).\n2. Full Minute-by-Minute Facilitator Run-of-Show Table.\n3. Copy-Ready Participant Breakout Prompt & Debrief Questions.\n4. Pacing Contingency Plan (what to trim if behind by 10 minutes).\n5. Post-Session Reinforcement Nudge (email/Slack follow-up 48 hours later)."
+            }
+          }
+        },
+        {
+          "id": "learning_objectives",
+          "label": "Learning Objectives Writer",
+          "summary": "Turn fuzzy training topics into measurable, Bloom's Taxonomy learning objectives aligned to real workplace tasks and assessments.",
+          "fields": [
+            {
+              "id": "course_topic",
+              "label": "Course or module topic",
+              "type": "text",
+              "hint": "Subject area",
+              "defaultValue": "Financial Literacy & Budget Ownership for Non-Finance Department Leads"
+            },
+            {
+              "id": "learners",
+              "label": "Learner role & baseline skill",
+              "type": "text",
+              "hint": "Who they are + current starting point",
+              "defaultValue": "Department managers (Engineering, Marketing, Ops) managing $500k–$2M annual budgets for the first time"
+            },
+            {
+              "id": "job_tasks",
+              "label": "Real on-the-job behaviors required",
+              "type": "textarea",
+              "hint": "What learners must actually DO back at their desk",
+              "defaultValue": "Read a monthly department P&L report, explain variances over 10% to Finance, distinguish CapEx from OpEx for vendor purchases, and build a realistic quarterly headcount/software reforecast."
+            },
+            {
+              "id": "bloom_level",
+              "label": "Target Bloom's Taxonomy level",
+              "type": "select",
+              "options": [
+                "Apply & Analyze (practical workplace execution)",
+                "Remember & Understand (foundational onboarding)",
+                "Evaluate & Create (advanced leadership / design)"
+              ],
+              "defaultValue": "Apply & Analyze (practical workplace execution)"
+            },
+            {
+              "id": "assessment_type",
+              "label": "How mastery will be verified",
+              "type": "select",
+              "options": [
+                "Practical scenario exercise / rubric check",
+                "Short knowledge check + case study",
+                "On-the-job artifact reviewed by manager"
+              ],
+              "defaultValue": "Practical scenario exercise / rubric check"
+            }
+          ],
+          "sections": {
+            "role": "Act as a Senior Instructional Designer who writes crisp, measurable learning objectives grounded in Bloom's Revised Taxonomy and backward design.",
+            "context": "Course topic: {{course_topic}}.\nLearners: {{learners}}.\nRequired on-the-job behaviors: {{job_tasks}}.\nTarget cognitive level: {{bloom_level}}.\nAssessment format: {{assessment_type}}.",
+            "objective": "Write 4–6 clear, measurable terminal and enabling learning objectives directly mapped to workplace tasks and aligned to the chosen assessment method.",
+            "constraints": {
+              "concise": "- STRICTLY BAN unmeasurable verbs: \"understand,\" \"know,\" \"learn,\" \"appreciate,\" \"be familiar with,\" or \"gain awareness of.\"\n- Start every objective with a single observable Bloom's action verb matched to {{bloom_level}} (e.g., calculate, diagnose, classify, draft, justify).\n- Include clear condition and performance standard (ABCD structure) without making sentences overly robotic.\n- Pair every objective with one matching assessment/practice check.",
+              "detailed": "- Strictly prohibit vague verbs (\"understand,\" \"know,\" \"learn about,\" \"grasp,\" \"appreciate\").\n- Apply backward design: map every objective to its Bloom's level, exact observable job behavior, recommended practice activity, and {{assessment_type}} verification criteria.\n- Include a 1-sentence learner-facing rewrite (\"By the end of this module, you will be able to...\") suitable for a course syllabus or LMS landing page.\n- Keep wording concise, jargon-free, and realistic for busy professionals."
+            },
+            "outputFormat": {
+              "concise": "1. Aligned Objectives Table (# | Measurable Learning Objective | Bloom's Level | Assessment / Practice Check).\n2. Clean bulleted \"What You'll Be Able to Do\" syllabus copy.",
+              "detailed": "1. Terminal Course Outcome (1 overarching statement).\n2. Module Objectives Alignment Matrix (# | Objective | Bloom's Level | Condition/Standard | Practice Activity | Mastery Check).\n3. Learner-Facing Syllabus Summary.\n4. Quick Quality Check confirming zero vague verbs and full job-task coverage."
+            }
+          }
+        },
+        {
+          "id": "evaluation_survey",
+          "label": "Post-Training Evaluation Survey",
+          "summary": "Build a short, bias-free training survey measuring learner reaction, skill confidence, and real behavior-transfer intent.",
+          "fields": [
+            {
+              "id": "program",
+              "label": "Program title, format & duration",
+              "type": "text",
+              "hint": "Workshop, e-learning, or cohort",
+              "defaultValue": "Practical AI Prompting for Operations Teams — 2-hour live virtual hands-on workshop"
+            },
+            {
+              "id": "objectives",
+              "label": "Core learning objectives to evaluate",
+              "type": "textarea",
+              "hint": "2–4 specific skills taught",
+              "defaultValue": "1) Write structured 5-part prompts for routine ops documents; 2) Apply data-privacy anonymization rules before using AI tools; 3) Verify AI outputs for accuracy before sharing externally."
+            },
+            {
+              "id": "eval_levels",
+              "label": "Evaluation depth (Kirkpatrick model)",
+              "type": "select",
+              "options": [
+                "Levels 1 & 2 + Transfer Intent (immediate post-session)",
+                "Immediate survey + 30-day Level 3 behavior follow-up",
+                "Ultra-lean 5-question pulse check"
+              ],
+              "defaultValue": "Immediate survey + 30-day Level 3 behavior follow-up"
+            },
+            {
+              "id": "survey_length",
+              "label": "Target completion time",
+              "type": "select",
+              "options": [
+                "Under 2 minutes (6–8 questions)",
+                "3–4 minutes (10–12 questions)",
+                "Under 60 seconds (5-question micro-survey)"
+              ],
+              "defaultValue": "Under 2 minutes (6–8 questions)"
+            },
+            {
+              "id": "action_use",
+              "label": "How L&D will use the results",
+              "type": "text",
+              "hint": "What decisions the data informs",
+              "defaultValue": "Refine exercises before rolling the workshop out to 200+ employees and report early business value to the COO"
+            }
+          ],
+          "sections": {
+            "role": "Act as a Learning Measurement & Survey Design Specialist who creates high-completion, bias-free training evaluations aligned with the Kirkpatrick model.",
+            "context": "Program: {{program}}.\nCore learning objectives: {{objectives}}.\nEvaluation depth: {{eval_levels}}.\nTarget completion time: {{survey_length}}.\nDecision use: {{action_use}}.",
+            "objective": "Design a clean, actionable post-training evaluation survey that yields reliable decision data rather than vanity \"smile sheet\" ratings.",
+            "constraints": {
+              "concise": "- Stay strictly within {{survey_length}} so response rates stay high.\n- Zero leading or double-barreled questions (never combine \"Was the facilitator clear and were the slides helpful?\" into one item).\n- Use consistent, balanced 5-point Likert anchors (e.g., 1 = Strongly Disagree to 5 = Strongly Agree) and tie confidence items directly to the stated objectives.\n- Include no more than 2 focused open-ended questions that uncover concrete improvement actions.",
+              "detailed": "- Adhere strictly to {{survey_length}} and map every question to its Kirkpatrick level (L1 Reaction/Relevance, L2 Learning Confidence, L3 Transfer Intent/Barriers).\n- Eliminate leading phrasing, double-barreled items, and vague satisfaction fluff.\n- Include a behavior-transfer barrier question (so L&D sees what might stop learners from using the skill on Monday).\n- If 30-day follow-up is requested, add a crisp 4-question Level 3 pulse survey ready to send one month later."
+            },
+            "outputFormat": {
+              "concise": "1. Survey Intro Copy (2 sentences setting time expectation and anonymity).\n2. Numbered Question List (grouped by section, with exact scale anchors and Kirkpatrick tag).\n3. 30-Day Follow-Up Pulse (if selected).",
+              "detailed": "1. Participant Survey Intro & Privacy Note.\n2. Immediate Post-Training Survey (Question | Type/Scale | Kirkpatrick Level | Decision Purpose).\n3. 30-Day Level 3 Behavior-Transfer Pulse (4 questions).\n4. Quick Analysis Guide (benchmark thresholds that signal when to redesign a module)."
+            }
+          }
+        }
+      ]
+    }
+    </script>
+
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Home</a> / <a href="../">Prompts</a> / <span>Training Design</span>
+      </nav>
+
+      <div class="page-intro">
+        <h1>Training Design Prompt Generator</h1>
+        <p class="intro-copy">Build structured instructional-design prompts for training needs analysis, interactive workshop agendas, measurable Bloom's learning objectives, and Kirkpatrick-aligned evaluation surveys. Customize your learner context and copy a ready-to-run prompt for ChatGPT or Claude.</p>
+      </div>
+    </div>
+
+    <section class="workspace-section" aria-label="Training Design Prompt Generator Tool">
+      <div class="container">
+        <div class="variant-bar" id="variant-bar" role="tablist" aria-label="Training design variants"></div>
+
+        <div class="gen-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">1. Customize fields</h2>
+              <button type="button" class="text-btn" id="reset-btn">Reset defaults</button>
+            </div>
+            <p class="variant-desc" id="variant-summary"></p>
+            <form id="prompt-form" novalidate></form>
+
+            <details class="advanced-box" id="advanced-box">
+              <summary>Advanced options (Model, Detail, Clarifying Qs)</summary>
+              <div class="advanced-body">
+                <div class="opt-row">
+                  <span class="opt-label">Target model format</span>
+                  <div class="segmented" role="group" aria-label="Target model format">
+                    <button type="button" class="seg-btn is-active" data-model="chatgpt">ChatGPT</button>
+                    <button type="button" class="seg-btn" data-model="claude">Claude (XML)</button>
+                  </div>
+                </div>
+                <div class="opt-row">
+                  <span class="opt-label">Prompt depth</span>
+                  <div class="segmented" role="group" aria-label="Prompt depth">
+                    <button type="button" class="seg-btn is-active" data-depth="concise">Concise</button>
+                    <button type="button" class="seg-btn" data-depth="detailed">Detailed</button>
+                  </div>
+                </div>
+                <label class="check-row">
+                  <input type="checkbox" id="opt-clarify">
+                  <span>Ask up to 3 clarifying questions before drafting if key context is missing</span>
+                </label>
+              </div>
+            </details>
+          </div>
+
+          <div class="panel preview-panel">
+            <div class="panel-head">
+              <h2 class="panel-title">2. Live prompt preview</h2>
+              <div class="preview-meta">
+                <span class="model-pill" id="model-pill">ChatGPT · Markdown</span>
+                <span id="word-count">0 words</span>
+              </div>
+            </div>
+            <pre class="preview-output" id="preview-output" aria-live="polite"></pre>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" id="copy-btn">Copy prompt</button>
+              <button type="button" class="btn btn-secondary" id="share-btn">Share link</button>
+            </div>
+
+            <div class="related-card" id="related-card" aria-label="Related Deskready tools">
+              <p class="related-eyebrow">Copied — Related Deskready prompts</p>
+              <div class="related-links">
+                <a class="related-link" href="../meeting-agenda/">
+                  <strong>Meeting Agenda Generator</strong>
+                  <span>Timeboxed kickoffs &amp; team syncs &rarr;</span>
+                </a>
+                <a class="related-link" href="../performance-review/">
+                  <strong>Performance Review Generator</strong>
+                  <span>Coaching &amp; SBI feedback frameworks &rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="example-heading">
+      <div class="container">
+        <h2 id="example-heading">Example output</h2>
+        <p class="prose" style="margin-bottom:18px;">Sample excerpt generated from the default <strong>Training Needs Analysis</strong> prompt above:</p>
+        <div class="sample-output">
+          <div class="sample-label">Sample AI Response · First-Line Manager TNA Split (Excerpt)</div>
+          <p><strong>1. Escalation Spikes (+28%):</strong> <em>Training fix:</em> 60-minute peer practice on decision triage and delegation guardrails. <em>Non-training fix:</em> Publish a 1-page Escalation Decision Matrix clarifying which customer exceptions team leads are empowered to approve without director sign-off.</p>
+          <p><strong>2. Canceled / Status-Only 1-on-1s:</strong> <em>Training fix:</em> Micro-lab practicing a 3-part coaching check-in structure. <em>Non-training fix:</em> Remove routine ticket-status tracking from 1-on-1s into an async Slack update and ask Directors to protect 30-minute weekly coaching blocks on schedules.</p>
+          <p><strong>3. Delayed Constructive Feedback:</strong> <em>Training fix:</em> Two 45-minute live role-play clinics using Situation-Behavior-Impact (SBI) scripts + a downloadable Slack job aid, fitting within the 3-hour/month constraint.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="howto-heading">
+      <div class="container">
+        <h2 id="howto-heading">How to use this prompt generator</h2>
+        <div class="prose">
+          <ol>
+            <li><strong>Pick your instructional-design stage:</strong> Training Needs Analysis, Workshop Agenda Design, Learning Objectives Writer, or Post-Training Evaluation Survey.</li>
+            <li><strong>Fill in your learner profile and constraints</strong>—real performance gaps, available seat time, group size, and on-the-job tasks learners need to master.</li>
+            <li><strong>Open Advanced options</strong> to switch between ChatGPT Markdown and Claude XML, or choose Detailed mode for full facilitator guides and 30-day follow-up surveys.</li>
+            <li><strong>Copy into ChatGPT or Claude</strong>, then refine examples and case studies with your internal subject-matter experts before launch.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="variants-heading">
+      <div class="container">
+        <h2 id="variants-heading">Prompt variants explained</h2>
+        <div class="variants-grid">
+          <div class="variant-info">
+            <h3>Training Needs Analysis</h3>
+            <p>Separates true skill and knowledge gaps from process, tooling, or incentive barriers so L&amp;D builds the right intervention within real constraints.</p>
+          </div>
+          <div class="variant-info">
+            <h3>Workshop Agenda Design</h3>
+            <p>Generates a minute-by-minute facilitator run-of-show with strict talk-time caps, hands-on breakouts, and transition buffers.</p>
+          </div>
+          <div class="variant-info">
+            <h3>Learning Objectives Writer</h3>
+            <p>Applies Bloom's Revised Taxonomy to produce observable, measurable objectives (banning vague verbs like "understand") tied directly to assessments.</p>
+          </div>
+          <div class="variant-info">
+            <h3>Post-Training Evaluation Survey</h3>
+            <p>Designs concise, Kirkpatrick-aligned surveys free of leading or double-barreled questions, with an optional 30-day behavior-transfer pulse.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="tips-heading">
+      <div class="container">
+        <h2 id="tips-heading">Tips for better results</h2>
+        <div class="prose">
+          <ul>
+            <li><strong>Describe observable job behaviors, not broad topics.</strong> "Diagnose a 10% P&amp;L variance" produces far sharper agendas and objectives than "learn finance."</li>
+            <li><strong>State hard seat-time limits honestly.</strong> Telling the model learners have 90 minutes on Zoom prevents bloated multi-day curricula you have to cut down manually.</li>
+            <li><strong>Pair workshops with one-page job aids.</strong> Ask for a copy-ready breakout worksheet or post-session Slack nudge in Detailed mode to boost on-the-job retention.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="faq-heading">
+      <div class="container">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>How does the Training Needs Analysis prompt avoid unnecessary courses?</h3>
+            <p>It forces a four-part root-cause split across Knowledge/Skill, Process, Tools, and Incentives so non-training blockers get addressed with job aids or workflow fixes instead of another slide deck.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What framework does the Learning Objectives Writer use?</h3>
+            <p>It applies Bloom's Revised Taxonomy and backward design—explicitly banning unmeasurable verbs such as "understand," "know," or "learn about" and tying every objective to a concrete mastery check.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can the Workshop Agenda prompt handle virtual and in-person sessions?</h3>
+            <p>Yes. Enter your delivery format (Zoom, Teams, hybrid, or in-person) and group size, and the run-of-show adapts breakout instructions, timing buffers, and collaboration tools automatically.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What evaluation model powers the Post-Training Evaluation Survey?</h3>
+            <p>Questions map cleanly to Kirkpatrick Levels 1–3 (Reaction/Relevance, Learning Confidence, and Behavior Transfer) while eliminating leading or double-barreled survey items.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclosure">
+        <strong>Disclosure:</strong> Deskready prompt tools are free and run locally in your browser. Our <a href="../../headshots/">AI Headshot Comparison</a> includes clearly labeled affiliate links. <a href="../../affiliate-disclosure/">Read our affiliate disclosure</a>.
+      </div>
+      <div class="footer-row">
+        <div class="footer-links">
+          <a href="../../">Home</a>
+          <a href="../">All Prompts</a>
+          <a href="../meeting-agenda/">Meeting Agenda</a>
+          <a href="../performance-review/">Performance Review</a>
+          <a href="../email/">Work Email</a>
+          <a href="../accounting/">Accounting</a>
+          <a href="../../headshots/">AI Headshots</a>
+          <a href="../../about/">About</a>
+          <a href="../../affiliate-disclosure/">Affiliate Disclosure</a>
+          <a href="../../privacy/">Privacy</a>
+        </div>
+        <span class="footer-meta">Last updated: Dec 29, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var scenario = JSON.parse(document.getElementById('scenario').textContent);
+      var state = {
+        variantId: scenario.defaultVariant,
+        model: 'chatgpt',
+        depth: 'concise',
+        clarify: false,
+        values: {}
+      };
+
+      var variantBar = document.getElementById('variant-bar');
+      var variantSummary = document.getElementById('variant-summary');
+      var formEl = document.getElementById('prompt-form');
+      var previewEl = document.getElementById('preview-output');
+      var modelPill = document.getElementById('model-pill');
+      var wordCountEl = document.getElementById('word-count');
+      var copyBtn = document.getElementById('copy-btn');
+      var shareBtn = document.getElementById('share-btn');
+      var resetBtn = document.getElementById('reset-btn');
+      var clarifyCheck = document.getElementById('opt-clarify');
+      var relatedCard = document.getElementById('related-card');
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      function getVariant(id) {
+        for (var i = 0; i < scenario.variants.length; i++) {
+          if (scenario.variants[i].id === id) return scenario.variants[i];
+        }
+        return scenario.variants[0];
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function initDefaults(variant, overwrite) {
+        if (!state.values[variant.id]) state.values[variant.id] = {};
+        variant.fields.forEach(function (f) {
+          if (overwrite || typeof state.values[variant.id][f.id] === 'undefined') {
+            state.values[variant.id][f.id] = f.defaultValue;
+          }
+        });
+      }
+
+      function getFieldVal(variant, field) {
+        var map = state.values[variant.id] || {};
+        var raw = typeof map[field.id] === 'string' ? map[field.id].trim() : '';
+        return raw.length ? raw : field.defaultValue;
+      }
+
+      function interpolate(template, variant, asHtml) {
+        var fieldMap = {};
+        variant.fields.forEach(function (f) { fieldMap[f.id] = f; });
+        if (!asHtml) {
+          return template.replace(/\{\{(\w+)\}\}/g, function (_, key) {
+            return fieldMap[key] ? getFieldVal(variant, fieldMap[key]) : '';
+          });
+        }
+        var out = '';
+        var lastIndex = 0;
+        var re = /\{\{(\w+)\}\}/g;
+        var m;
+        while ((m = re.exec(template)) !== null) {
+          out += escapeHtml(template.slice(lastIndex, m.index));
+          var val = fieldMap[m[1]] ? getFieldVal(variant, fieldMap[m[1]]) : '';
+          out += '<mark class="var-mark">' + escapeHtml(val) + '</mark>';
+          lastIndex = re.lastIndex;
+        }
+        out += escapeHtml(template.slice(lastIndex));
+        return out;
+      }
+
+      function buildPrompt(asHtml) {
+        var v = getVariant(state.variantId);
+        var sections = [
+          { key: 'role', title: 'Role', body: v.sections.role },
+          { key: 'context', title: 'Context', body: v.sections.context },
+          { key: 'objective', title: 'Objective', body: v.sections.objective },
+          { key: 'constraints', title: 'Constraints', body: v.sections.constraints[state.depth] },
+          { key: 'output_format', title: 'Output Format', body: v.sections.outputFormat[state.depth] }
+        ];
+
+        if (state.clarify) {
+          sections.push({
+            key: 'clarifying_questions',
+            title: 'Before You Draft',
+            body: 'If any critical detail is missing or ambiguous, ask up to 3 concise clarifying questions first and wait for my answers. Otherwise, proceed directly to the draft.'
+          });
+        }
+
+        return sections.map(function (sec) {
+          var content = interpolate(sec.body, v, asHtml);
+          if (state.model === 'claude') {
+            var openTag = '<' + sec.key + '>';
+            var closeTag = '</' + sec.key + '>';
+            if (asHtml) {
+              return escapeHtml(openTag) + '\n' + content + '\n' + escapeHtml(closeTag);
+            }
+            return openTag + '\n' + content + '\n' + closeTag;
+          } else {
+            var heading = '## ' + sec.title;
+            return (asHtml ? escapeHtml(heading) : heading) + '\n' + content;
+          }
+        }).join('\n\n');
+      }
+
+      function renderPreview() {
+        var plain = buildPrompt(false);
+        var html = buildPrompt(true);
+        previewEl.innerHTML = html;
+        var words = plain.trim() ? plain.trim().split(/\s+/).length : 0;
+        wordCountEl.textContent = words + ' words';
+        modelPill.textContent = state.model === 'claude' ? 'Claude · XML' : 'ChatGPT · Markdown';
+      }
+
+      function renderVariants() {
+        variantBar.innerHTML = '';
+        scenario.variants.forEach(function (v) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'variant-chip' + (v.id === state.variantId ? ' is-active' : '');
+          btn.textContent = v.label;
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', v.id === state.variantId ? 'true' : 'false');
+          btn.addEventListener('click', function () {
+            state.variantId = v.id;
+            initDefaults(v, false);
+            renderVariants();
+            renderForm();
+            renderPreview();
+          });
+          variantBar.appendChild(btn);
+        });
+      }
+
+      function renderForm() {
+        var v = getVariant(state.variantId);
+        initDefaults(v, false);
+        variantSummary.textContent = v.summary;
+        formEl.innerHTML = '';
+
+        v.fields.forEach(function (f) {
+          var group = document.createElement('div');
+          group.className = 'field-group';
+
+          var label = document.createElement('label');
+          label.className = 'field-label';
+          label.setAttribute('for', 'field-' + f.id);
+          label.innerHTML = '<span>' + escapeHtml(f.label) + '</span>' +
+            (f.hint ? '<span class="field-hint">' + escapeHtml(f.hint) + '</span>' : '');
+          group.appendChild(label);
+
+          var input;
+          var curVal = state.values[v.id][f.id];
+          if (f.type === 'textarea') {
+            input = document.createElement('textarea');
+            input.className = 'field-textarea';
+            input.rows = 3;
+            input.value = curVal;
+            input.placeholder = f.defaultValue;
+          } else if (f.type === 'select') {
+            input = document.createElement('select');
+            input.className = 'field-select';
+            f.options.forEach(function (opt) {
+              var o = document.createElement('option');
+              o.value = opt;
+              o.textContent = opt;
+              if (opt === curVal) o.selected = true;
+              input.appendChild(o);
+            });
+          } else {
+            input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'field-input';
+            input.value = curVal;
+            input.placeholder = f.defaultValue;
+          }
+          input.id = 'field-' + f.id;
+          input.addEventListener('input', function () {
+            state.values[v.id][f.id] = input.value;
+            renderPreview();
+          });
+          input.addEventListener('change', function () {
+            state.values[v.id][f.id] = input.value;
+            renderPreview();
+          });
+          group.appendChild(input);
+          formEl.appendChild(group);
+        });
+      }
+
+      function syncAdvancedUI() {
+        Array.prototype.slice.call(document.querySelectorAll('[data-model]')).forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-model') === state.model);
+        });
+        Array.prototype.slice.call(document.querySelectorAll('[data-depth]')).forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-depth') === state.depth);
+        });
+        clarifyCheck.checked = state.clarify;
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-show');
+        }, 2600);
+      }
+
+      function copyText(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onDone, function () {
+            fallbackCopy(text, onDone);
+          });
+        } else {
+          fallbackCopy(text, onDone);
+        }
+      }
+
+      function fallbackCopy(text, onDone) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        onDone();
+      }
+
+      function serializeHash() {
+        var v = getVariant(state.variantId);
+        var params = new URLSearchParams();
+        params.set('v', state.variantId);
+        params.set('m', state.model);
+        params.set('d', state.depth);
+        if (state.clarify) params.set('q', '1');
+        v.fields.forEach(function (f) {
+          var val = state.values[v.id][f.id];
+          if (typeof val === 'string' && val !== f.defaultValue) {
+            params.set('f_' + f.id, val);
+          }
+        });
+        return '#' + params.toString();
+      }
+
+      function loadFromHash() {
+        var raw = (window.location.hash || '').replace(/^#/, '');
+        if (!raw) return;
+        try {
+          var params = new URLSearchParams(raw);
+          var vParam = params.get('v');
+          if (vParam && scenario.variants.some(function (x) { return x.id === vParam; })) {
+            state.variantId = vParam;
+          }
+          var mParam = params.get('m');
+          if (mParam === 'chatgpt' || mParam === 'claude') state.model = mParam;
+          var dParam = params.get('d');
+          if (dParam === 'concise' || dParam === 'detailed') state.depth = dParam;
+          state.clarify = params.get('q') === '1';
+
+          var v = getVariant(state.variantId);
+          initDefaults(v, false);
+          v.fields.forEach(function (f) {
+            if (params.has('f_' + f.id)) {
+              state.values[v.id][f.id] = params.get('f_' + f.id);
+            }
+          });
+        } catch (e) {}
+      }
+
+      Array.prototype.slice.call(document.querySelectorAll('[data-model]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.model = btn.getAttribute('data-model');
+          syncAdvancedUI();
+          renderPreview();
+        });
+      });
+
+      Array.prototype.slice.call(document.querySelectorAll('[data-depth]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.depth = btn.getAttribute('data-depth');
+          syncAdvancedUI();
+          renderPreview();
+        });
+      });
+
+      clarifyCheck.addEventListener('change', function () {
+        state.clarify = clarifyCheck.checked;
+        renderPreview();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        var v = getVariant(state.variantId);
+        initDefaults(v, true);
+        renderForm();
+        renderPreview();
+        showToast('Defaults restored');
+      });
+
+      copyBtn.addEventListener('click', function () {
+        copyText(buildPrompt(false), function () {
+          showToast('Prompt copied to clipboard');
+          relatedCard.classList.add('is-visible');
+        });
+      });
+
+      shareBtn.addEventListener('click', function () {
+        var hash = serializeHash();
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', hash);
+        } else {
+          window.location.hash = hash;
+        }
+        var shareUrl = window.location.href;
+        copyText(shareUrl, function () {
+          showToast('Share link copied (saved in URL hash)');
+        });
+      });
+
+      window.addEventListener('hashchange', function () {
+        loadFromHash();
+        syncAdvancedUI();
+        renderVariants();
+        renderForm();
+        renderPreview();
+      });
+
+      initDefaults(getVariant(state.variantId), false);
+      loadFromHash();
+      syncAdvancedUI();
+      renderVariants();
+      renderForm();
+      renderPreview();
+    })();
+  </script>
+</body>
+</html>

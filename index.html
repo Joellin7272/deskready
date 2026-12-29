@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Deskready — Copy-Ready AI Prompts for Real Work (ChatGPT &amp; Claude)</title>
-  <meta name="description" content="Free AI prompt generators for work emails, meeting agendas, and performance reviews, plus a local LinkedIn photo cropper. No sign-up required.">
+  <meta name="description" content="Free AI prompt generators for email, meetings, reviews, accounting, tax, audit, and training design, plus a local LinkedIn photo cropper.">
   <link rel="canonical" href="https://joellin7272.github.io/deskready/">
   <meta property="og:title" content="Deskready — Copy-Ready AI Prompts for Real Work">
   <meta property="og:description" content="Free structured AI prompt builders for ChatGPT &amp; Claude, plus browser-only LinkedIn headshot tools. No sign-up, nothing leaves your browser.">
@@ -234,7 +234,7 @@
     /* Scenario Matrix */
     .matrix-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
     }
     .matrix-col {
@@ -620,7 +620,7 @@
         <div class="search-block">
           <div class="search-row">
             <label for="scenario-search" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search workplace scenarios</label>
-            <input id="scenario-search" class="search-input" type="search" placeholder="Filter scenarios (e.g. email, meeting, review, budget)..." autocomplete="off">
+            <input id="scenario-search" class="search-input" type="search" placeholder="Filter scenarios (e.g. email, accounting, tax, audit, training)..." autocomplete="off">
             <button type="button" id="search-clear" class="search-clear" hidden>Clear</button>
           </div>
           <div class="quick-row">
@@ -628,6 +628,10 @@
             <a class="quick-btn" href="prompts/email/">Work Email</a>
             <a class="quick-btn" href="prompts/meeting-agenda/">Meeting Agenda</a>
             <a class="quick-btn" href="prompts/performance-review/">Performance Review</a>
+            <a class="quick-btn" href="prompts/accounting/">Accounting</a>
+            <a class="quick-btn" href="prompts/tax/">Tax</a>
+            <a class="quick-btn" href="prompts/audit/">Audit</a>
+            <a class="quick-btn" href="prompts/training-design/">Training Design</a>
             <a class="quick-btn" href="headshots/linkedin-photo-cropper/">LinkedIn Cropper</a>
           </div>
         </div>
@@ -639,7 +643,7 @@
         <div class="section-head">
           <div>
             <h2 id="scenarios-heading">Prompt scenarios by function</h2>
-            <p class="section-sub">Phase 1 launches with three core workplace generators. Upcoming workflows are listed transparently—no placeholder pages or dead links.</p>
+            <p class="section-sub">Seven live workplace prompt generators across Finance, Management, Training, and Communication. Upcoming workflows are listed transparently—no placeholder pages or dead links.</p>
           </div>
           <a href="prompts/">Browse full directory &rarr;</a>
         </div>
@@ -691,32 +695,52 @@
           <div class="matrix-col" data-group="finance">
             <div class="col-heading">
               <h3>Finance</h3>
-              <span class="col-count">Phase 2</span>
+              <span class="col-count">3 live</span>
             </div>
 
-            <div class="scenario-card is-soon" data-keywords="budget variance narrative fp&a monthly close finance">
+            <a class="scenario-card" href="prompts/accounting/" data-keywords="accounting month end close checklist variance analysis journal entry financial statement summary gaap ifrs finance">
               <div class="card-top">
-                <h4 class="card-title">Budget Variance Narrative</h4>
-                <span class="badge-soon">Coming soon</span>
+                <h4 class="card-title">Accounting</h4>
+                <span class="badge-live">Live</span>
               </div>
-              <p class="card-desc">Turn actual-vs-plan numbers into concise executive commentary without exposing raw client data.</p>
+              <p class="card-desc">Month-end close checklists, variance analysis explanations, journal entry reviews, and plain-English financial summaries.</p>
+              <div class="card-meta">4 variants · ChatGPT &amp; Claude &rarr;</div>
+            </a>
+
+            <a class="scenario-card" href="prompts/tax/" data-keywords="tax research memo client question reply deduction eligibility law change summary cpa finance">
+              <div class="card-top">
+                <h4 class="card-title">Tax</h4>
+                <span class="badge-live">Live</span>
+              </div>
+              <p class="card-desc">Tax research memos, plain-English client replies, deduction checks, and tax law summaries—privacy-first.</p>
+              <div class="card-meta">4 variants · ChatGPT &amp; Claude &rarr;</div>
+            </a>
+
+            <a class="scenario-card" href="prompts/audit/" data-keywords="audit risk assessment control testing plan finding write up 5cs management letter sox internal audit finance">
+              <div class="card-top">
+                <h4 class="card-title">Audit</h4>
+                <span class="badge-live">Live</span>
+              </div>
+              <p class="card-desc">Audit risk assessments, control testing plans, 5Cs finding write-ups, and management letter drafts—privacy-first.</p>
+              <div class="card-meta">4 variants · ChatGPT &amp; Claude &rarr;</div>
+            </a>
+          </div>
+
+          <!-- Training -->
+          <div class="matrix-col" data-group="training">
+            <div class="col-heading">
+              <h3>Training</h3>
+              <span class="col-count">1 live</span>
             </div>
 
-            <div class="scenario-card is-soon" data-keywords="board financial summary executive memo kpi finance">
+            <a class="scenario-card" href="prompts/training-design/" data-keywords="training design needs analysis workshop agenda learning objectives bloom kirkpatrick evaluation survey l&d facilitation">
               <div class="card-top">
-                <h4 class="card-title">Board Financial Summary</h4>
-                <span class="badge-soon">Coming soon</span>
+                <h4 class="card-title">Training Design</h4>
+                <span class="badge-live">Live</span>
               </div>
-              <p class="card-desc">Structured quarterly narratives covering cash runway, unit economics, and forecast risks.</p>
-            </div>
-
-            <div class="scenario-card is-soon" data-keywords="vendor cost comparison procurement renewal negotiation finance">
-              <div class="card-top">
-                <h4 class="card-title">Vendor Renewal Memo</h4>
-                <span class="badge-soon">Coming soon</span>
-              </div>
-              <p class="card-desc">Side-by-side SaaS and supplier renewal briefs with negotiation levers and TCO summaries.</p>
-            </div>
+              <p class="card-desc">Training needs analysis, interactive workshop agendas, measurable Bloom's objectives, and post-training surveys.</p>
+              <div class="card-meta">4 variants · ChatGPT &amp; Claude &rarr;</div>
+            </a>
           </div>
 
           <!-- Communication -->
@@ -754,7 +778,7 @@
         </div>
 
         <div class="no-results" id="no-results" role="status">
-          No scenarios match that filter. Try searching for <strong>email</strong>, <strong>meeting</strong>, <strong>review</strong>, or <strong>finance</strong>.
+          No scenarios match that filter. Try searching for <strong>email</strong>, <strong>accounting</strong>, <strong>tax</strong>, <strong>audit</strong>, <strong>training</strong>, or <strong>review</strong>.
         </div>
       </div>
     </section>
@@ -906,6 +930,10 @@ Inform the client early, confirm what is already done, and lock in a revised May
           <a href="prompts/email/">Work Email</a>
           <a href="prompts/meeting-agenda/">Meeting Agenda</a>
           <a href="prompts/performance-review/">Performance Review</a>
+          <a href="prompts/accounting/">Accounting</a>
+          <a href="prompts/tax/">Tax</a>
+          <a href="prompts/audit/">Audit</a>
+          <a href="prompts/training-design/">Training Design</a>
           <a href="headshots/">AI Headshots</a>
           <a href="headshots/linkedin-photo-cropper/">LinkedIn Cropper</a>
           <a href="about/">About</a>

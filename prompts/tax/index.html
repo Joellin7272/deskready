@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tax Prompt Generator for ChatGPT &amp; Claude (Free) — Deskready</title>
+  <meta name="description" content="Free Tax Prompt Generator for ChatGPT &amp; Claude. Draft tax research memos, client replies, deduction checks, and tax law summaries privately.">
+  <link rel="canonical" href="https://joellin7272.github.io/deskready/prompts/tax/">
+  <meta property="og:title" content="Tax Prompt Generator for ChatGPT &amp; Claude (Free) — Deskready">
+  <meta property="og:description" content="Generate structured prompts for tax research memos, client tax replies, deduction eligibility checks, and tax law change summaries. Runs 100% locally.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://joellin7272.github.io/deskready/prompts/tax/">
+  <meta property="og:site_name" content="Deskready">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6F3EA;
+      --card: #FFFDF7;
+      --ink: #202522;
+      --ink-soft: #4A544E;
+      --sage: #84958A;
+      --rule: #E5E0D2;
+      --marker: #B9DC54;
+      --deep: #2F4A3E;
+      --deep-hover: #23382F;
+      --radius: 4px;
+      --radius-lg: 6px;
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    .site-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 60px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-stamp {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; background: var(--deep); color: var(--card);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500; border-radius: 3px;
+    }
+    .brand-name { font-family: var(--font-serif); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+    .site-nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .site-nav a { text-decoration: none; color: var(--ink-soft); font-size: 15px; font-weight: 500; }
+    .site-nav a:hover { color: var(--ink); }
+
+    .breadcrumb {
+      padding: 16px 0 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sage);
+    }
+    .breadcrumb a { color: var(--ink-soft); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--ink); text-decoration: underline; }
+
+    .page-intro { padding: 14px 0 20px; }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.8vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+    .intro-copy { max-width: 72ch; color: var(--ink-soft); font-size: 16px; margin: 0; }
+
+    .privacy-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      background: var(--card);
+      border: 1px solid var(--deep);
+      border-left-width: 4px;
+      border-radius: var(--radius);
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .privacy-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--deep);
+      color: var(--card);
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .workspace-section { padding: 0 0 48px; border-bottom: 1px solid var(--rule); }
+    .variant-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .variant-chip {
+      padding: 8px 14px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .variant-chip:hover { border-color: var(--ink); color: var(--ink); }
+    .variant-chip.is-active { background: var(--deep); border-color: var(--deep); color: var(--card); }
+
+    .gen-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .panel-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+    .text-btn {
+      background: none; border: none; padding: 0;
+      font-family: var(--font-mono); font-size: 12px; color: var(--sage);
+      cursor: pointer; text-decoration: underline;
+    }
+    .text-btn:hover { color: var(--ink); }
+
+    .variant-desc { font-size: 14px; color: var(--ink-soft); margin: -6px 0 18px; }
+    .field-group { margin-bottom: 15px; }
+    .field-label {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+      font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 5px;
+    }
+    .field-hint { font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: var(--sage); }
+    .field-input, .field-textarea, .field-select {
+      width: 100%; padding: 9px 11px;
+      background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius);
+      font-family: var(--font-sans); font-size: 14.5px; color: var(--ink); line-height: 1.45;
+    }
+    .field-textarea { resize: vertical; min-height: 70px; }
+    .field-input:focus, .field-textarea:focus, .field-select:focus {
+      outline: none; border-color: var(--deep); background: var(--card);
+    }
+
+    .advanced-box { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); }
+    .advanced-box summary {
+      font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--deep); cursor: pointer; user-select: none; list-style: none;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .advanced-box summary::-webkit-details-marker { display: none; }
+    .advanced-box summary::after { content: "+"; font-size: 15px; }
+    .advanced-box[open] summary::after { content: "−"; }
+    .advanced-body { padding-top: 14px; display: grid; gap: 14px; }
+    .opt-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .opt-label { font-size: 14px; font-weight: 500; color: var(--ink); }
+    .segmented {
+      display: inline-flex; border: 1px solid var(--rule); border-radius: var(--radius);
+      overflow: hidden; background: var(--paper);
+    }
+    .seg-btn {
+      padding: 6px 12px; border: 0; background: transparent;
+      font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); cursor: pointer;
+    }
+    .seg-btn + .seg-btn { border-left: 1px solid var(--rule); }
+    .seg-btn.is-active { background: var(--deep); color: var(--card); }
+    .check-row { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; color: var(--ink); cursor: pointer; }
+    .check-row input { margin-top: 4px; accent-color: var(--deep); }
+
+    .preview-panel { position: sticky; top: 76px; }
+    .preview-meta { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11.5px; color: var(--sage); }
+    .model-pill { padding: 2px 7px; border: 1px solid var(--rule); border-radius: 3px; color: var(--ink-soft); background: var(--paper); }
+    .preview-output {
+      margin: 0; padding: 18px;
+      background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius);
+      font-family: var(--font-mono); font-size: 13px; line-height: 1.65; color: var(--ink);
+      white-space: pre-wrap; word-break: break-word; max-height: 520px; overflow-y: auto;
+    }
+    /* Marker #B9DC54 used ONLY for highlighted variables in live preview */
+    .var-mark { background: var(--marker); color: var(--ink); padding: 0 3px; border-radius: 2px; }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: var(--radius); font-family: var(--font-sans);
+      font-size: 15px; font-weight: 600; cursor: pointer; border: 1px solid var(--deep); text-decoration: none;
+    }
+    .btn-primary { background: var(--deep); color: var(--card); flex: 1; min-width: 170px; }
+    .btn-primary:hover { background: var(--deep-hover); }
+    .btn-secondary { background: var(--card); color: var(--deep); }
+    .btn-secondary:hover { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+
+    .related-card {
+      display: none; margin-top: 16px; padding: 16px;
+      background: var(--paper); border: 1px solid var(--deep); border-radius: var(--radius);
+    }
+    .related-card.is-visible { display: block; }
+    .related-eyebrow {
+      font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--deep); margin: 0 0 8px;
+    }
+    .related-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .related-link {
+      display: block; padding: 10px 12px; background: var(--card); border: 1px solid var(--rule);
+      border-radius: var(--radius); text-decoration: none; color: var(--ink); font-size: 14px;
+    }
+    .related-link:hover { border-color: var(--deep); }
+    .related-link span { display: block; font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
+
+    .editorial-section { padding: 44px 0; border-bottom: 1px solid var(--rule); }
+    h2 {
+      font-family: var(--font-serif); font-size: clamp(24px, 2.8vw, 30px);
+      line-height: 1.2; letter-spacing: -0.015em; font-weight: 600; margin: 0 0 16px;
+    }
+    .prose { max-width: 76ch; color: var(--ink-soft); }
+    .prose p { margin: 0 0 14px; }
+    .prose ol, .prose ul { margin: 0 0 14px; padding-left: 20px; }
+    .prose li { margin-bottom: 8px; }
+
+    .sample-output {
+      background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius-lg);
+      padding: 24px; max-width: 76ch;
+    }
+    .sample-label {
+      font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--sage); padding-bottom: 10px;
+      margin-bottom: 14px; border-bottom: 1px solid var(--rule);
+    }
+    .sample-output p { margin: 0 0 12px; font-size: 15px; }
+    .sample-output p:last-child { margin-bottom: 0; }
+
+    .variants-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 900px; }
+    .variant-info { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px; }
+    .variant-info h3 { font-family: var(--font-serif); font-size: 18px; margin: 0 0 6px; }
+    .variant-info p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
+    .faq-list { display: grid; gap: 12px; max-width: 76ch; }
+    .faq-item { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; }
+    .faq-item h3 { font-family: var(--font-serif); font-size: 18px; margin: 0 0 6px; }
+    .faq-item p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--ink); color: var(--card);
+      font-family: var(--font-mono); font-size: 13px; padding: 12px 16px; border-radius: var(--radius);
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease; z-index: 80;
+    }
+    .toast.is-show { opacity: 1; transform: translateY(0); }
+
+    .site-footer { padding: 36px 0 48px; font-size: 14px; color: var(--ink-soft); }
+    .footer-disclosure {
+      padding: 14px 16px; background: var(--card); border: 1px solid var(--rule);
+      border-radius: var(--radius); margin-bottom: 22px; font-size: 13.5px;
+    }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { text-decoration: none; color: var(--ink-soft); }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    .footer-meta { font-family: var(--font-mono); font-size: 12px; color: var(--sage); }
+
+    @media (max-width: 860px) {
+      .gen-grid, .variants-grid, .related-links { grid-template-columns: 1fr; }
+      .preview-panel { position: static; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Tax Prompt Generator",
+        "url": "https://joellin7272.github.io/deskready/prompts/tax/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free structured AI prompt generator for tax professionals covering tax research memos, client tax question replies, deduction eligibility checks, and tax law change summaries."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://joellin7272.github.io/deskready/" },
+          { "@type": "ListItem", "position": 2, "name": "Prompts", "item": "https://joellin7272.github.io/deskready/prompts/" },
+          { "@type": "ListItem", "position": 3, "name": "Tax", "item": "https://joellin7272.github.io/deskready/prompts/tax/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should I enter real taxpayer names, SSNs, or EINs into this generator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. While Deskready runs 100% locally in your browser without sending data to a server, you will copy the prompt into ChatGPT or Claude. Always use anonymized placeholders like [Taxpayer A] or rounded figures and verify all output locally."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do these prompts prevent ChatGPT or Claude from hallucinating tax citations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every tax prompt explicitly instructs the model not to fabricate statute sections, regulations, or court rulings and to mark items requiring primary-source verification. However, you must always independently confirm citations against authoritative tax law."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are outputs from these prompts considered formal tax advice?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Deskready prompts are drafting and research-structuring aids for professionals and teams. They do not replace licensed CPA, EA, or tax attorney judgment or authoritative research databases."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I adapt these prompts for non-US tax jurisdictions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Simply replace the jurisdiction field with your country, state, or treaty context (for example, UK HMRC, Canada CRA, or EU VAT) and the prompt updates automatically."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="Deskready home">
+        <span class="brand-stamp" aria-hidden="true">DR</span>
+        <span class="brand-name">Deskready</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../">Prompts</a>
+        <a href="../../headshots/">Headshots</a>
+        <a href="../../headshots/linkedin-photo-cropper/">LinkedIn Cropper</a>
+        <a href="../../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <script type="application/json" id="scenario">
+    {
+      "id": "tax",
+      "title": "Tax Prompt Generator",
+      "defaultVariant": "research_memo",
+      "variants": [
+        {
+          "id": "research_memo",
+          "label": "Tax Research Memo",
+          "summary": "Structure a rigorous, reviewer-ready tax research memo with facts, issues, authority checkpoints, risk analysis, and conclusion.",
+          "fields": [
+            {
+              "id": "jurisdiction",
+              "label": "Jurisdiction & tax year",
+              "type": "text",
+              "hint": "Federal, state, or international",
+              "defaultValue": "US Federal income tax (Tax Year 2026)"
+            },
+            {
+              "id": "taxpayer_profile",
+              "label": "Taxpayer profile (placeholder only)",
+              "type": "text",
+              "hint": "Entity type & method—no real names",
+              "defaultValue": "[Taxpayer A], calendar-year accrual-basis C-Corporation (software development, $18M gross receipts)"
+            },
+            {
+              "id": "facts",
+              "label": "Relevant facts & transaction details",
+              "type": "textarea",
+              "hint": "Use anonymized placeholders & rounded figures",
+              "defaultValue": "[Taxpayer A] paid $180k to a US contractor and $75k to a foreign contractor for custom product engineering in 2026. The company has not previously capitalized domestic software costs under the updated rules."
+            },
+            {
+              "id": "question",
+              "label": "Core tax question to analyze",
+              "type": "textarea",
+              "hint": "Specific technical issue",
+              "defaultValue": "Determine current deductibility vs. mandatory amortization treatment for the domestic vs. foreign engineering payments, and identify accounting method change considerations."
+            },
+            {
+              "id": "authority_focus",
+              "label": "Authority & verification stance",
+              "type": "select",
+              "options": [
+                "Conservative — flag every citation for primary-source verification",
+                "Balanced — outline primary position plus audit risk",
+                "Issue-spotting outline for partner review"
+              ],
+              "defaultValue": "Conservative — flag every citation for primary-source verification"
+            }
+          ],
+          "sections": {
+            "role": "Act as a Senior Tax Manager preparing an internal technical tax research memorandum for Tax Partner review.",
+            "context": "Jurisdiction & year: {{jurisdiction}}.\nTaxpayer profile: {{taxpayer_profile}}.\nTransaction facts: {{facts}}.\nReview stance: {{authority_focus}}.",
+            "objective": "Draft a structured tax research memo analyzing the following question: {{question}}",
+            "constraints": {
+              "concise": "- Follow formal tax memo structure: Facts, Issues, Executive Conclusion, Applicable Authority to Verify, Analysis, and Open Fact Questions.\n- Keep all client placeholders intact—never request or invent real taxpayer identifiers.\n- NEVER fabricate IRC section numbers, Treasury Regulations, revenue procedures, or court case citations; if exact sub-citations or effective-date amendments require confirmation, explicitly mark them [VERIFY IN PRIMARY SOURCE].\n- Separate settled baseline principles from areas with legislative or IRS guidance uncertainty.",
+              "detailed": "- Use rigorous internal tax memo structure: (1) Relevant Facts, (2) Issues Presented, (3) Short Conclusion, (4) Statutory & Regulatory Framework to Verify, (5) Detailed Application to Facts, (6) Filing / Form & Method-Change Considerations, and (7) Risk Assessment & Open Questions.\n- Strictly prohibit invented citations, outdated thresholds presented as current, or unverified effective dates—tag every statutory/guidance reference requiring lookup as [VERIFY IN PRIMARY SOURCE].\n- Highlight both the primary position and potential IRS/tax-authority counterarguments.\n- Maintain anonymized placeholders throughout."
+            },
+            "outputFormat": {
+              "concise": "1. Header block (To / From / Date / Subject / Tax Year).\n2. Concise structured memo (Facts, Issues, Short Answer, Authority Checkpoints, Analysis, Next Research Steps).",
+              "detailed": "1. Formal Memo Header Block.\n2. Complete 7-section Tax Research Memo.\n3. Verification Checklist (exact primary sources, forms, and factual documents the preparer must confirm before signing off)."
+            }
+          }
+        },
+        {
+          "id": "client_reply",
+          "label": "Client Tax Question Reply",
+          "summary": "Answer a client's tax question clearly and accurately in plain English—with clean scope boundaries and a document checklist.",
+          "fields": [
+            {
+              "id": "client_type",
+              "label": "Client profile (placeholder, no name)",
+              "type": "text",
+              "hint": "Entity type + familiarity with tax",
+              "defaultValue": "[Client A], founder of a single-member LLC considering S-Corp election (smart operator, non-CPA)"
+            },
+            {
+              "id": "question",
+              "label": "Client's question",
+              "type": "textarea",
+              "hint": "Paraphrase without PII",
+              "defaultValue": "Heard from a peer that electing S-Corp status saves thousands in self-employment tax immediately. Should we file the election this month for 2026?"
+            },
+            {
+              "id": "key_answer",
+              "label": "Core conclusion & key trade-offs",
+              "type": "textarea",
+              "hint": "What you want communicated",
+              "defaultValue": "Net profit (~$140k projected) is right near the break-even zone once reasonable W-2 salary, payroll compliance costs, and state S-Corp fees are factored in; we should run a quick projection before filing Form 2553."
+            },
+            {
+              "id": "next_steps",
+              "label": "Documents needed or next step",
+              "type": "text",
+              "hint": "Concrete action + target timing",
+              "defaultValue": "Send YTD P&L through Q3 and target owner draw so we can run a side-by-side tax projection before our 20-minute call next week"
+            },
+            {
+              "id": "tone",
+              "label": "Tone & voice",
+              "type": "select",
+              "options": [
+                "Clear, consultative, and reassuring",
+                "Concise executive email",
+                "Formal advisory summary"
+              ],
+              "defaultValue": "Clear, consultative, and reassuring"
+            }
+          ],
+          "sections": {
+            "role": "Act as a trusted CPA / Tax Advisor who explains complex tax trade-offs to business owners in plain, calm English without overwhelming jargon or overpromising savings.",
+            "context": "Client profile: {{client_type}}.\nClient's question: {{question}}.\nCore technical points to convey: {{key_answer}}.\nRequested next step: {{next_steps}}.",
+            "objective": "Draft a clear, helpful client email answering their question directly in the opening paragraph, outlining the real trade-offs, and guiding them to the next step.",
+            "constraints": {
+              "concise": "- Tone: {{tone}}.\n- Lead with a clear, direct takeaway (no burying the answer beneath three paragraphs of caveats).\n- Translate tax terms into plain business language.\n- Include a brief, natural scope note clarifying that final recommendations depend on reviewing their complete numbers and state rules.\n- Keep under 220 words; do not fabricate dollar savings or deadlines.",
+              "detailed": "- Tone: {{tone}}.\n- Open with a 2-sentence bottom-line answer, then present a balanced \"When It Helps vs. Added Costs/Compliance\" breakdown.\n- Use placeholders only—no real names, TINs, or unverified statutory citations.\n- End with a numbered list of exact items needed from the client and a crisp scheduling CTA.\n- Include a concise, professional non-reliance / projection-required note at the bottom."
+            },
+            "outputFormat": {
+              "concise": "1. Two clear subject line options.\n2. Ready-to-send client email body (with anonymized placeholders).",
+              "detailed": "1. Two subject line options.\n2. Complete client email draft with bulleted trade-offs and document request list.\n3. Two likely client follow-up questions with 1-sentence plain-English answers."
+            }
+          }
+        },
+        {
+          "id": "deduction_check",
+          "label": "Deduction Eligibility Check",
+          "summary": "Screen a business or individual expense against deductibility criteria, statutory limits, and audit substantiation requirements.",
+          "fields": [
+            {
+              "id": "jurisdiction_year",
+              "label": "Jurisdiction & tax year",
+              "type": "text",
+              "hint": "Country/state + year",
+              "defaultValue": "US Federal (Tax Year 2026)"
+            },
+            {
+              "id": "taxpayer_type",
+              "label": "Taxpayer / entity type (placeholder)",
+              "type": "text",
+              "hint": "Schedule C, S-Corp, C-Corp, Individual",
+              "defaultValue": "[Client B], consulting S-Corporation (2 shareholder-employees)"
+            },
+            {
+              "id": "expense_details",
+              "label": "Expense description, amount & business purpose",
+              "type": "textarea",
+              "hint": "Use rounded figures, no vendor/client PII",
+              "defaultValue": "Combined 5-day conference and client dinner trip ($4,800 total): 3 days industry conference + client meetings, 2 extra weekend days sightseeing with spouse; includes $650 client meal and $420 sporting event tickets."
+            },
+            {
+              "id": "documentation",
+              "label": "Current substantiation on file",
+              "type": "textarea",
+              "hint": "Receipts, logs, policies",
+              "defaultValue": "Credit card statements for flights and hotel, conference registration email, and meal receipt without attendee names or business topic written down."
+            },
+            {
+              "id": "risk_stance",
+              "label": "Evaluation lens",
+              "type": "select",
+              "options": [
+                "Audit-defensible (strict substantiation check)",
+                "Balanced practical review",
+                "Book-to-tax M-1/M-3 adjustment focus"
+              ],
+              "defaultValue": "Audit-defensible (strict substantiation check)"
+            }
+          ],
+          "sections": {
+            "role": "Act as a Tax Reviewer specializing in expense deductibility, mixed-purpose allocations, and audit substantiation documentation.",
+            "context": "Jurisdiction & year: {{jurisdiction_year}}.\nTaxpayer type: {{taxpayer_type}}.\nExpense details: {{expense_details}}.\nDocumentation currently available: {{documentation}}.\nReview lens: {{risk_stance}}.",
+            "objective": "Break down each component of the expense into fully deductible, partially limited, or nondeductible buckets, and identify every documentation gap that must be fixed before deducting.",
+            "constraints": {
+              "concise": "- Evaluate each expense component separately (e.g., travel, lodging, meals, entertainment, personal extension days).\n- Apply ordinary/necessary, primary-purpose, allocation, and strict substantiation principles without inventing statutory citations (tag rules needing lookup as [VERIFY]).\n- Explicitly state what happens if missing documentation is not obtained.\n- Keep anonymized placeholders intact.",
+              "detailed": "- Itemize every cost element into a clear eligibility matrix (100% Deductible / Limited % / Nondeductible / Capitalize).\n- Flag specific mixed business-personal allocation issues, shareholder reimbursement/accountable-plan considerations, and book-to-tax adjustments.\n- Provide an exact \"Missing Evidence Request\" list to send to the client or accounting team.\n- Mark any threshold or jurisdiction-specific limitation requiring current-year lookup as [VERIFY]."
+            },
+            "outputFormat": {
+              "concise": "1. Eligibility Summary Table (Component | Likely Treatment | Key Condition / Limit | Missing Proof).\n2. Concise 3-bullet action list to cure documentation gaps.",
+              "detailed": "1. Component-by-Component Eligibility Matrix.\n2. Mixed-Purpose Allocation & Accountable-Plan Notes.\n3. Audit Substantiation Checklist (what to collect and retain in workpapers).\n4. Short client-facing request note asking for the missing details."
+            }
+          }
+        },
+        {
+          "id": "law_change_summary",
+          "label": "Tax Law Change Summary",
+          "summary": "Turn a new statute, regulation, or tax agency notice into a clear Before-vs-After brief with client planning steps.",
+          "fields": [
+            {
+              "id": "legislation",
+              "label": "Law, ruling, or guidance update",
+              "type": "text",
+              "hint": "Paste title or summary of the enacted change",
+              "defaultValue": "Updated state economic nexus & digital goods sales tax threshold guidance (effective Jan 1, 2027)"
+            },
+            {
+              "id": "effective_dates",
+              "label": "Effective dates & transition rules",
+              "type": "text",
+              "hint": "Start date, retroactivity, phase-in",
+              "defaultValue": "Applies prospectively starting Jan 1, 2027; removes the 200-transaction count test and keeps $100,000 gross sales threshold; adds SaaS subscriptions to taxable base."
+            },
+            {
+              "id": "affected_group",
+              "label": "Target audience / client segment",
+              "type": "text",
+              "hint": "Who needs to act on this",
+              "defaultValue": "Remote B2B SaaS and digital-product companies selling nationwide without physical offices in the state"
+            },
+            {
+              "id": "key_changes",
+              "label": "Key facts / provisions to summarize",
+              "type": "textarea",
+              "hint": "Paste verified bullet points from official notice",
+              "defaultValue": "1) 200-transaction threshold eliminated, reducing filing burdens for low-dollar sellers. 2) SaaS and API access fees become taxable unless buyer supplies a valid resale/exemption certificate. 3) Quarterly filing required once nexus is crossed."
+            },
+            {
+              "id": "output_use",
+              "label": "Intended deliverable",
+              "type": "select",
+              "options": [
+                "Client alert email / newsletter brief",
+                "Internal tax team training summary",
+                "Executive CFO impact memo"
+              ],
+              "defaultValue": "Client alert email / newsletter brief"
+            }
+          ],
+          "sections": {
+            "role": "Act as a Tax Policy & Advisory Lead who translates legislative and administrative tax updates into crisp, accurate action briefs without legalistic bloat.",
+            "context": "Update: {{legislation}}.\nEffective dates & transition: {{effective_dates}}.\nTarget audience: {{affected_group}}.\nVerified provisions supplied: {{key_changes}}.\nDeliverable format: {{output_use}}.",
+            "objective": "Summarize the tax law change cleanly using a Before-vs-After comparison, explain who is actually impacted, and outline immediate compliance and planning steps.",
+            "constraints": {
+              "concise": "- Base every rule strictly on the verified provisions provided above—do NOT invent additional thresholds, penalties, or statutory citations.\n- Highlight effective dates and exceptions prominently at the top.\n- Use plain, scannable prose suited for {{output_use}}; stay under 320 words.\n- Include a 1-sentence general-information disclaimer.",
+              "detailed": "- Rely strictly on the facts supplied above; flag any open implementation questions (e.g., exemption certificate forms or registration grace periods) as [CONFIRM WITH OFFICIAL GUIDANCE].\n- Structure clearly: Headline Impact, Before vs. After Table, Who Is Affected (and Who Isn't), Immediate 30/60/90-Day Action Checklist.\n- Tailor vocabulary and level of detail for {{output_use}}.\n- Close with a crisp advisory disclaimer."
+            },
+            "outputFormat": {
+              "concise": "1. Headline & Effective Date Callout.\n2. Before vs. After Comparison Table.\n3. Who Needs to Act & Next 3 Steps.\n4. Brief informational disclaimer.",
+              "detailed": "1. Subject Line / Alert Title + 3-Bullet Executive Summary.\n2. Before vs. After Rule Comparison Table.\n3. Segment Impact Breakdown (High Impact vs. Relief/Unaffected).\n4. Prioritized Compliance & Planning Checklist.\n5. Standard general-information disclaimer."
+            }
+          }
+        }
+      ]
+    }
+    </script>
+
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Home</a> / <a href="../">Prompts</a> / <span>Tax</span>
+      </nav>
+
+      <div class="page-intro">
+        <h1>Tax Prompt Generator</h1>
+        <p class="intro-copy">Create structured, citation-safe prompts for tax research memos, plain-English client tax replies, deduction eligibility checks, and tax law change summaries. Built to enforce rigorous structure while keeping confidential taxpayer data out of external AI chats.</p>
+      </div>
+
+      <div class="privacy-banner" role="note" aria-label="Privacy and verification reminder">
+        <span class="privacy-tag">Privacy</span>
+        <div><strong>Don't paste SSNs, EINs, real client names, account numbers, or tax returns.</strong> Use neutral placeholders such as <code>[Taxpayer A]</code> or <code>$XXk</code>—Deskready runs 100% locally in your browser, and placeholders protect confidential data in external AI chats. Always verify tax citations against authoritative sources.</div>
+      </div>
+    </div>
+
+    <section class="workspace-section" aria-label="Tax Prompt Generator Tool">
+      <div class="container">
+        <div class="variant-bar" id="variant-bar" role="tablist" aria-label="Tax scenario variants"></div>
+
+        <div class="gen-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">1. Customize fields</h2>
+              <button type="button" class="text-btn" id="reset-btn">Reset defaults</button>
+            </div>
+            <p class="variant-desc" id="variant-summary"></p>
+            <form id="prompt-form" novalidate></form>
+
+            <details class="advanced-box" id="advanced-box">
+              <summary>Advanced options (Model, Detail, Clarifying Qs)</summary>
+              <div class="advanced-body">
+                <div class="opt-row">
+                  <span class="opt-label">Target model format</span>
+                  <div class="segmented" role="group" aria-label="Target model format">
+                    <button type="button" class="seg-btn is-active" data-model="chatgpt">ChatGPT</button>
+                    <button type="button" class="seg-btn" data-model="claude">Claude (XML)</button>
+                  </div>
+                </div>
+                <div class="opt-row">
+                  <span class="opt-label">Prompt depth</span>
+                  <div class="segmented" role="group" aria-label="Prompt depth">
+                    <button type="button" class="seg-btn is-active" data-depth="concise">Concise</button>
+                    <button type="button" class="seg-btn" data-depth="detailed">Detailed</button>
+                  </div>
+                </div>
+                <label class="check-row">
+                  <input type="checkbox" id="opt-clarify">
+                  <span>Ask up to 3 clarifying questions before drafting if key context is missing</span>
+                </label>
+              </div>
+            </details>
+          </div>
+
+          <div class="panel preview-panel">
+            <div class="panel-head">
+              <h2 class="panel-title">2. Live prompt preview</h2>
+              <div class="preview-meta">
+                <span class="model-pill" id="model-pill">ChatGPT · Markdown</span>
+                <span id="word-count">0 words</span>
+              </div>
+            </div>
+            <pre class="preview-output" id="preview-output" aria-live="polite"></pre>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" id="copy-btn">Copy prompt</button>
+              <button type="button" class="btn btn-secondary" id="share-btn">Share link</button>
+            </div>
+
+            <div class="related-card" id="related-card" aria-label="Related Deskready tools">
+              <p class="related-eyebrow">Copied — Related Deskready prompts</p>
+              <div class="related-links">
+                <a class="related-link" href="../accounting/">
+                  <strong>Accounting Prompt Generator</strong>
+                  <span>Close checklists, variance &amp; JE reviews &rarr;</span>
+                </a>
+                <a class="related-link" href="../audit/">
+                  <strong>Audit Prompt Generator</strong>
+                  <span>Risk assessments, testing plans &amp; findings &rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="example-heading">
+      <div class="container">
+        <h2 id="example-heading">Example output</h2>
+        <p class="prose" style="margin-bottom:18px;">Sample memo outline generated from the default <strong>Tax Research Memo</strong> prompt (with verification tags intact):</p>
+        <div class="sample-output">
+          <div class="sample-label">Sample AI Response · Internal Tax Research Memo (Excerpt)</div>
+          <p><strong>To:</strong> Tax Partner · <strong>From:</strong> Senior Tax Manager · <strong>Subject:</strong> Domestic vs. Foreign Software Engineering Costs — [Taxpayer A] (TY 2026)</p>
+          <p><strong>Executive Conclusion:</strong> [Taxpayer A] must evaluate domestic ($180k) and foreign ($75k) contractor costs separately under applicable research and experimental expenditure rules. Foreign-performed engineering generally remains subject to longer amortization periods, whereas domestic treatment depends on the exact statutory effective dates and elections in force for 2026 <code>[VERIFY IN PRIMARY SOURCE]</code>.</p>
+          <p><strong>Open Factual Questions Before Sign-Off:</strong><br>
+          • Do contractor agreements place financial risk of development failure on [Taxpayer A] and grant substantial IP rights?<br>
+          • Were any portions of the $255k routine maintenance or bug fixes rather than qualifying experimental development?<br>
+          • Does changing prior-year treatment require a formal accounting method change filing (Form 3115) <code>[VERIFY IN PRIMARY SOURCE]</code>?</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="howto-heading">
+      <div class="container">
+        <h2 id="howto-heading">How to use this prompt generator</h2>
+        <div class="prose">
+          <ol>
+            <li><strong>Select your tax scenario:</strong> Tax Research Memo, Client Tax Question Reply, Deduction Eligibility Check, or Tax Law Change Summary.</li>
+            <li><strong>Replace the default details</strong> using anonymized placeholders (<code>[Taxpayer A]</code>, <code>[Client B]</code>) and rounded dollar figures—never real TINs, SSNs, or client identifiers.</li>
+            <li><strong>Toggle Detailed mode or Claude XML</strong> in Advanced Options when structuring multi-issue memos or client alerts.</li>
+            <li><strong>Copy into ChatGPT or Claude</strong>, verify every statutory reference and threshold against primary tax authority, and restore client specifics locally inside your firm's workpapers.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="variants-heading">
+      <div class="container">
+        <h2 id="variants-heading">Prompt variants explained</h2>
+        <div class="variants-grid">
+          <div class="variant-info">
+            <h3>Tax Research Memo</h3>
+            <p>Produces a reviewer-ready Facts-Issues-Authority-Analysis memo that explicitly flags statutory references for primary-source verification.</p>
+          </div>
+          <div class="variant-info">
+            <h3>Client Tax Question Reply</h3>
+            <p>Translates technical tax trade-offs into calm, jargon-free client emails with clear scope notes and a concrete document request list.</p>
+          </div>
+          <div class="variant-info">
+            <h3>Deduction Eligibility Check</h3>
+            <p>Splits mixed-purpose expenses into deductible, limited, and nondeductible buckets while calling out audit substantiation gaps.</p>
+          </div>
+          <div class="variant-info">
+            <h3>Tax Law Change Summary</h3>
+            <p>Turns verified legislative or agency updates into a Before-vs-After table and prioritized compliance checklist without hallucinating extra rules.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="tips-heading">
+      <div class="container">
+        <h2 id="tips-heading">Tips for better results</h2>
+        <div class="prose">
+          <ul>
+            <li><strong>Always supply the exact tax year and jurisdiction.</strong> Thresholds, phase-outs, and state conformity rules shift annually; specifying both avoids stale generalities.</li>
+            <li><strong>Paste verified provisions for law summaries.</strong> For brand-new legislation or state notices, include the key enacted bullets in the form so the model summarizes your exact facts instead of guessing.</li>
+            <li><strong>Treat AI output as a drafting scaffold, never final tax advice.</strong> Check every <code>[VERIFY IN PRIMARY SOURCE]</code> flag in your authoritative tax research platform before advising a client.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="faq-heading">
+      <div class="container">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Should I enter real taxpayer names, SSNs, or EINs?</h3>
+            <p>Never. Although Deskready processes everything locally in your browser, you will paste the prompt into an external AI chat. Keep placeholders like <code>[Taxpayer A]</code> and insert real identifiers only inside your internal tax software.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Do these prompts prevent hallucinated tax citations?</h3>
+            <p>Every variant instructs the model never to invent IRC sections, regulations, or rulings and to tag references needing confirmation as <code>[VERIFY IN PRIMARY SOURCE]</code>. Always double-check citations against authoritative sources.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Is AI output from these prompts formal tax advice?</h3>
+            <p>No. These prompts help tax professionals and finance teams structure memos, checklists, and client explanations faster; they do not replace licensed CPA, EA, or legal review.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I use these prompts outside the United States?</h3>
+            <p>Yes. Change the jurisdiction field to your relevant authority—such as UK HMRC, Canada CRA, Australia ATO, or EU VAT—and the structure adapts cleanly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclosure">
+        <strong>Disclosure:</strong> Deskready prompt tools are free and run locally in your browser. Our <a href="../../headshots/">AI Headshot Comparison</a> includes clearly labeled affiliate links. <a href="../../affiliate-disclosure/">Read our affiliate disclosure</a>.
+      </div>
+      <div class="footer-row">
+        <div class="footer-links">
+          <a href="../../">Home</a>
+          <a href="../">All Prompts</a>
+          <a href="../accounting/">Accounting</a>
+          <a href="../audit/">Audit</a>
+          <a href="../email/">Work Email</a>
+          <a href="../performance-review/">Performance Review</a>
+          <a href="../../headshots/">AI Headshots</a>
+          <a href="../../about/">About</a>
+          <a href="../../affiliate-disclosure/">Affiliate Disclosure</a>
+          <a href="../../privacy/">Privacy</a>
+        </div>
+        <span class="footer-meta">Last updated: Dec 29, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var scenario = JSON.parse(document.getElementById('scenario').textContent);
+      var state = {
+        variantId: scenario.defaultVariant,
+        model: 'chatgpt',
+        depth: 'concise',
+        clarify: false,
+        values: {}
+      };
+
+      var variantBar = document.getElementById('variant-bar');
+      var variantSummary = document.getElementById('variant-summary');
+      var formEl = document.getElementById('prompt-form');
+      var previewEl = document.getElementById('preview-output');
+      var modelPill = document.getElementById('model-pill');
+      var wordCountEl = document.getElementById('word-count');
+      var copyBtn = document.getElementById('copy-btn');
+      var shareBtn = document.getElementById('share-btn');
+      var resetBtn = document.getElementById('reset-btn');
+      var clarifyCheck = document.getElementById('opt-clarify');
+      var relatedCard = document.getElementById('related-card');
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      function getVariant(id) {
+        for (var i = 0; i < scenario.variants.length; i++) {
+          if (scenario.variants[i].id === id) return scenario.variants[i];
+        }
+        return scenario.variants[0];
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function initDefaults(variant, overwrite) {
+        if (!state.values[variant.id]) state.values[variant.id] = {};
+        variant.fields.forEach(function (f) {
+          if (overwrite || typeof state.values[variant.id][f.id] === 'undefined') {
+            state.values[variant.id][f.id] = f.defaultValue;
+          }
+        });
+      }
+
+      function getFieldVal(variant, field) {
+        var map = state.values[variant.id] || {};
+        var raw = typeof map[field.id] === 'string' ? map[field.id].trim() : '';
+        return raw.length ? raw : field.defaultValue;
+      }
+
+      function interpolate(template, variant, asHtml) {
+        var fieldMap = {};
+        variant.fields.forEach(function (f) { fieldMap[f.id] = f; });
+        if (!asHtml) {
+          return template.replace(/\{\{(\w+)\}\}/g, function (_, key) {
+            return fieldMap[key] ? getFieldVal(variant, fieldMap[key]) : '';
+          });
+        }
+        var out = '';
+        var lastIndex = 0;
+        var re = /\{\{(\w+)\}\}/g;
+        var m;
+        while ((m = re.exec(template)) !== null) {
+          out += escapeHtml(template.slice(lastIndex, m.index));
+          var val = fieldMap[m[1]] ? getFieldVal(variant, fieldMap[m[1]]) : '';
+          out += '<mark class="var-mark">' + escapeHtml(val) + '</mark>';
+          lastIndex = re.lastIndex;
+        }
+        out += escapeHtml(template.slice(lastIndex));
+        return out;
+      }
+
+      function buildPrompt(asHtml) {
+        var v = getVariant(state.variantId);
+        var sections = [
+          { key: 'role', title: 'Role', body: v.sections.role },
+          { key: 'context', title: 'Context', body: v.sections.context },
+          { key: 'objective', title: 'Objective', body: v.sections.objective },
+          { key: 'constraints', title: 'Constraints', body: v.sections.constraints[state.depth] },
+          { key: 'output_format', title: 'Output Format', body: v.sections.outputFormat[state.depth] }
+        ];
+
+        if (state.clarify) {
+          sections.push({
+            key: 'clarifying_questions',
+            title: 'Before You Draft',
+            body: 'If any critical detail is missing or ambiguous, ask up to 3 concise clarifying questions first and wait for my answers. Otherwise, proceed directly to the draft.'
+          });
+        }
+
+        return sections.map(function (sec) {
+          var content = interpolate(sec.body, v, asHtml);
+          if (state.model === 'claude') {
+            var openTag = '<' + sec.key + '>';
+            var closeTag = '</' + sec.key + '>';
+            if (asHtml) {
+              return escapeHtml(openTag) + '\n' + content + '\n' + escapeHtml(closeTag);
+            }
+            return openTag + '\n' + content + '\n' + closeTag;
+          } else {
+            var heading = '## ' + sec.title;
+            return (asHtml ? escapeHtml(heading) : heading) + '\n' + content;
+          }
+        }).join('\n\n');
+      }
+
+      function renderPreview() {
+        var plain = buildPrompt(false);
+        var html = buildPrompt(true);
+        previewEl.innerHTML = html;
+        var words = plain.trim() ? plain.trim().split(/\s+/).length : 0;
+        wordCountEl.textContent = words + ' words';
+        modelPill.textContent = state.model === 'claude' ? 'Claude · XML' : 'ChatGPT · Markdown';
+      }
+
+      function renderVariants() {
+        variantBar.innerHTML = '';
+        scenario.variants.forEach(function (v) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'variant-chip' + (v.id === state.variantId ? ' is-active' : '');
+          btn.textContent = v.label;
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', v.id === state.variantId ? 'true' : 'false');
+          btn.addEventListener('click', function () {
+            state.variantId = v.id;
+            initDefaults(v, false);
+            renderVariants();
+            renderForm();
+            renderPreview();
+          });
+          variantBar.appendChild(btn);
+        });
+      }
+
+      function renderForm() {
+        var v = getVariant(state.variantId);
+        initDefaults(v, false);
+        variantSummary.textContent = v.summary;
+        formEl.innerHTML = '';
+
+        v.fields.forEach(function (f) {
+          var group = document.createElement('div');
+          group.className = 'field-group';
+
+          var label = document.createElement('label');
+          label.className = 'field-label';
+          label.setAttribute('for', 'field-' + f.id);
+          label.innerHTML = '<span>' + escapeHtml(f.label) + '</span>' +
+            (f.hint ? '<span class="field-hint">' + escapeHtml(f.hint) + '</span>' : '');
+          group.appendChild(label);
+
+          var input;
+          var curVal = state.values[v.id][f.id];
+          if (f.type === 'textarea') {
+            input = document.createElement('textarea');
+            input.className = 'field-textarea';
+            input.rows = 3;
+            input.value = curVal;
+            input.placeholder = f.defaultValue;
+          } else if (f.type === 'select') {
+            input = document.createElement('select');
+            input.className = 'field-select';
+            f.options.forEach(function (opt) {
+              var o = document.createElement('option');
+              o.value = opt;
+              o.textContent = opt;
+              if (opt === curVal) o.selected = true;
+              input.appendChild(o);
+            });
+          } else {
+            input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'field-input';
+            input.value = curVal;
+            input.placeholder = f.defaultValue;
+          }
+          input.id = 'field-' + f.id;
+          input.addEventListener('input', function () {
+            state.values[v.id][f.id] = input.value;
+            renderPreview();
+          });
+          input.addEventListener('change', function () {
+            state.values[v.id][f.id] = input.value;
+            renderPreview();
+          });
+          group.appendChild(input);
+          formEl.appendChild(group);
+        });
+      }
+
+      function syncAdvancedUI() {
+        Array.prototype.slice.call(document.querySelectorAll('[data-model]')).forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-model') === state.model);
+        });
+        Array.prototype.slice.call(document.querySelectorAll('[data-depth]')).forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-depth') === state.depth);
+        });
+        clarifyCheck.checked = state.clarify;
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-show');
+        }, 2600);
+      }
+
+      function copyText(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onDone, function () {
+            fallbackCopy(text, onDone);
+          });
+        } else {
+          fallbackCopy(text, onDone);
+        }
+      }
+
+      function fallbackCopy(text, onDone) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        onDone();
+      }
+
+      function serializeHash() {
+        var v = getVariant(state.variantId);
+        var params = new URLSearchParams();
+        params.set('v', state.variantId);
+        params.set('m', state.model);
+        params.set('d', state.depth);
+        if (state.clarify) params.set('q', '1');
+        v.fields.forEach(function (f) {
+          var val = state.values[v.id][f.id];
+          if (typeof val === 'string' && val !== f.defaultValue) {
+            params.set('f_' + f.id, val);
+          }
+        });
+        return '#' + params.toString();
+      }
+
+      function loadFromHash() {
+        var raw = (window.location.hash || '').replace(/^#/, '');
+        if (!raw) return;
+        try {
+          var params = new URLSearchParams(raw);
+          var vParam = params.get('v');
+          if (vParam && scenario.variants.some(function (x) { return x.id === vParam; })) {
+            state.variantId = vParam;
+          }
+          var mParam = params.get('m');
+          if (mParam === 'chatgpt' || mParam === 'claude') state.model = mParam;
+          var dParam = params.get('d');
+          if (dParam === 'concise' || dParam === 'detailed') state.depth = dParam;
+          state.clarify = params.get('q') === '1';
+
+          var v = getVariant(state.variantId);
+          initDefaults(v, false);
+          v.fields.forEach(function (f) {
+            if (params.has('f_' + f.id)) {
+              state.values[v.id][f.id] = params.get('f_' + f.id);
+            }
+          });
+        } catch (e) {}
+      }
+
+      Array.prototype.slice.call(document.querySelectorAll('[data-model]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.model = btn.getAttribute('data-model');
+          syncAdvancedUI();
+          renderPreview();
+        });
+      });
+
+      Array.prototype.slice.call(document.querySelectorAll('[data-depth]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.depth = btn.getAttribute('data-depth');
+          syncAdvancedUI();
+          renderPreview();
+        });
+      });
+
+      clarifyCheck.addEventListener('change', function () {
+        state.clarify = clarifyCheck.checked;
+        renderPreview();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        var v = getVariant(state.variantId);
+        initDefaults(v, true);
+        renderForm();
+        renderPreview();
+        showToast('Defaults restored');
+      });
+
+      copyBtn.addEventListener('click', function () {
+        copyText(buildPrompt(false), function () {
+          showToast('Prompt copied to clipboard');
+          relatedCard.classList.add('is-visible');
+        });
+      });
+
+      shareBtn.addEventListener('click', function () {
+        var hash = serializeHash();
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', hash);
+        } else {
+          window.location.hash = hash;
+        }
+        var shareUrl = window.location.href;
+        copyText(shareUrl, function () {
+          showToast('Share link copied (saved in URL hash)');
+        });
+      });
+
+      window.addEventListener('hashchange', function () {
+        loadFromHash();
+        syncAdvancedUI();
+        renderVariants();
+        renderForm();
+        renderPreview();
+      });
+
+      initDefaults(getVariant(state.variantId), false);
+      loadFromHash();
+      syncAdvancedUI();
+      renderVariants();
+      renderForm();
+      renderPreview();
+    })();
+  </script>
+</body>
+</html>

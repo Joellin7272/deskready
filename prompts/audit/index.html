@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audit Prompt Generator for ChatGPT &amp; Claude (Free) — Deskready</title>
+  <meta name="description" content="Free Audit Prompt Generator for ChatGPT &amp; Claude. Build audit risk assessments, control testing plans, findings, and management letters privately.">
+  <link rel="canonical" href="https://joellin7272.github.io/deskready/prompts/audit/">
+  <meta property="og:title" content="Audit Prompt Generator for ChatGPT &amp; Claude (Free) — Deskready">
+  <meta property="og:description" content="Generate structured prompts for audit risk assessments, control testing plans, 5Cs audit finding write-ups, and management letter drafts. Runs 100% locally.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://joellin7272.github.io/deskready/prompts/audit/">
+  <meta property="og:site_name" content="Deskready">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6F3EA;
+      --card: #FFFDF7;
+      --ink: #202522;
+      --ink-soft: #4A544E;
+      --sage: #84958A;
+      --rule: #E5E0D2;
+      --marker: #B9DC54;
+      --deep: #2F4A3E;
+      --deep-hover: #23382F;
+      --radius: 4px;
+      --radius-lg: 6px;
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    .site-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 60px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-stamp {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; background: var(--deep); color: var(--card);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500; border-radius: 3px;
+    }
+    .brand-name { font-family: var(--font-serif); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+    .site-nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .site-nav a { text-decoration: none; color: var(--ink-soft); font-size: 15px; font-weight: 500; }
+    .site-nav a:hover { color: var(--ink); }
+
+    .breadcrumb {
+      padding: 16px 0 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sage);
+    }
+    .breadcrumb a { color: var(--ink-soft); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--ink); text-decoration: underline; }
+
+    .page-intro { padding: 14px 0 20px; }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.8vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+    .intro-copy { max-width: 72ch; color: var(--ink-soft); font-size: 16px; margin: 0; }
+
+    .privacy-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      background: var(--card);
+      border: 1px solid var(--deep);
+      border-left-width: 4px;
+      border-radius: var(--radius);
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .privacy-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--deep);
+      color: var(--card);
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .workspace-section { padding: 0 0 48px; border-bottom: 1px solid var(--rule); }
+    .variant-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .variant-chip {
+      padding: 8px 14px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .variant-chip:hover { border-color: var(--ink); color: var(--ink); }
+    .variant-chip.is-active { background: var(--deep); border-color: var(--deep); color: var(--card); }
+
+    .gen-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .panel-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+    .text-btn {
+      background: none; border: none; padding: 0;
+      font-family: var(--font-mono); font-size: 12px; color: var(--sage);
+      cursor: pointer; text-decoration: underline;
+    }
+    .text-btn:hover { color: var(--ink); }
+
+    .variant-desc { font-size: 14px; color: var(--ink-soft); margin: -6px 0 18px; }
+    .field-group { margin-bottom: 15px; }
+    .field-label {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+      font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 5px;
+    }
+    .field-hint { font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: var(--sage); }
+    .field-input, .field-textarea, .field-select {
+      width: 100%; padding: 9px 11px;
+      background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius);
+      font-family: var(--font-sans); font-size: 14.5px; color: var(--ink); line-height: 1.45;
+    }
+    .field-textarea { resize: vertical; min-height: 70px; }
+    .field-input:focus, .field-textarea:focus, .field-select:focus {
+      outline: none; border-color: var(--deep); background: var(--card);
+    }
+
+    .advanced-box { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); }
+    .advanced-box summary {
+      font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--deep); cursor: pointer; user-select: none; list-style: none;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .advanced-box summary::-webkit-details-marker { display: none; }
+    .advanced-box summary::after { content: "+"; font-size: 15px; }
+    .advanced-box[open] summary::after { content: "−"; }
+    .advanced-body { padding-top: 14px; display: grid; gap: 14px; }
+    .opt-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .opt-label { font-size: 14px; font-weight: 500; color: var(--ink); }
+    .segmented {
+      display: inline-flex; border: 1px solid var(--rule); border-radius: var(--radius);
+      overflow: hidden; background: var(--paper);
+    }
+    .seg-btn {
+      padding: 6px 12px; border: 0; background: transparent;
+      font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); cursor: pointer;
+    }
+    .seg-btn + .seg-btn { border-left: 1px solid var(--rule); }
+    .seg-btn.is-active { background: var(--deep); color: var(--card); }
+    .check-row { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; color: var(--ink); cursor: pointer; }
+    .check-row input { margin-top: 4px; accent-color: var(--deep); }
+
+    .preview-panel { position: sticky; top: 76px; }
+    .preview-meta { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11.5px; color: var(--sage); }
+    .model-pill { padding: 2px 7px; border: 1px solid var(--rule); border-radius: 3px; color: var(--ink-soft); background: var(--paper); }
+    .preview-output {
+      margin: 0; padding: 18px;
+      background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius);
+      font-family: var(--font-mono); font-size: 13px; line-height: 1.65; color: var(--ink);
+      white-space: pre-wrap; word-break: break-word; max-height: 520px; overflow-y: auto;
+    }
+    /* Marker #B9DC54 used ONLY for highlighted variables in live preview */
+    .var-mark { background: var(--marker); color: var(--ink); padding: 0 3px; border-radius: 2px; }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: var(--radius); font-family: var(--font-sans);
+      font-size: 15px; font-weight: 600; cursor: pointer; border: 1px solid var(--deep); text-decoration: none;
+    }
+    .btn-primary { background: var(--deep); color: var(--card); flex: 1; min-width: 170px; }
+    .btn-primary:hover { background: var(--deep-hover); }
+    .btn-secondary { background: var(--card); color: var(--deep); }
+    .btn-secondary:hover { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+
+    .related-card {
+      display: none; margin-top: 16px; padding: 16px;
+      background: var(--paper); border: 1px solid var(--deep); border-radius: var(--radius);
+    }
+    .related-card.is-visible { display: block; }
+    .related-eyebrow {
+      font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--deep); margin: 0 0 8px;
+    }
+    .related-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .related-link {
+      display: block; padding: 10px 12px; background: var(--card); border: 1px solid var(--rule);
+      border-radius: var(--radius); text-decoration: none; color: var(--ink); font-size: 14px;
+    }
+    .related-link:hover { border-color: var(--deep); }
+    .related-link span { display: block; font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
+
+    .editorial-section { padding: 44px 0; border-bottom: 1px solid var(--rule); }
+    h2 {
+      font-family: var(--font-serif); font-size: clamp(24px, 2.8vw, 30px);
+      line-height: 1.2; letter-spacing: -0.015em; font-weight: 600; margin: 0 0 16px;
+    }
+    .prose { max-width: 76ch; color: var(--ink-soft); }
+    .prose p { margin: 0 0 14px; }
+    .prose ol, .prose ul { margin: 0 0 14px; padding-left: 20px; }
+    .prose li { margin-bottom: 8px; }
+
+    .sample-output {
+      background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius-lg);
+      padding: 24px; max-width: 76ch;
+    }
+    .sample-label {
+      font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--sage); padding-bottom: 10px;
+      margin-bottom: 14px; border-bottom: 1px solid var(--rule);
+    }
+    .sample-output p { margin: 0 0 12px; font-size: 15px; }
+    .sample-output p:last-child { margin-bottom: 0; }
+
+    .variants-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 900px; }
+    .variant-info { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px; }
+    .variant-info h3 { font-family: var(--font-serif); font-size: 18px; margin: 0 0 6px; }
+    .variant-info p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
+    .faq-list { display: grid; gap: 12px; max-width: 76ch; }
+    .faq-item { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; }
+    .faq-item h3 { font-family: var(--font-serif); font-size: 18px; margin: 0 0 6px; }
+    .faq-item p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--ink); color: var(--card);
+      font-family: var(--font-mono); font-size: 13px; padding: 12px 16px; border-radius: var(--radius);
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease; z-index: 80;
+    }
+    .toast.is-show { opacity: 1; transform: translateY(0); }
+
+    .site-footer { padding: 36px 0 48px; font-size: 14px; color: var(--ink-soft); }
+    .footer-disclosure {
+      padding: 14px 16px; background: var(--card); border: 1px solid var(--rule);
+      border-radius: var(--radius); margin-bottom: 22px; font-size: 13.5px;
+    }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { text-decoration: none; color: var(--ink-soft); }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    .footer-meta { font-family: var(--font-mono); font-size: 12px; color: var(--sage); }
+
+    @media (max-width: 860px) {
+      .gen-grid, .variants-grid, .related-links { grid-template-columns: 1fr; }
+      .preview-panel { position: static; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Audit Prompt Generator",
+        "url": "https://joellin7272.github.io/deskready/prompts/audit/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free structured AI prompt generator for internal and external auditors covering audit risk assessments, control testing plans, audit finding write-ups, and management letter drafts."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://joellin7272.github.io/deskready/" },
+          { "@type": "ListItem", "position": 2, "name": "Prompts", "item": "https://joellin7272.github.io/deskready/prompts/" },
+          { "@type": "ListItem", "position": 3, "name": "Audit", "item": "https://joellin7272.github.io/deskready/prompts/audit/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should I enter real client names or confidential workpaper figures into this generator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. While Deskready operates strictly inside your browser with zero server storage, you will paste the prompt into ChatGPT or Claude. Always anonymize engagement names, employee identities, and unreleased financial balances using placeholders like [Entity A] and Control C-04."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What framework does the Audit Finding Write-Up variant follow?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It follows the standard 5Cs audit reporting structure—Criteria, Condition, Cause, Consequence (Effect), and Corrective Action / Recommendation—written in objective, non-accusatory language suited for management and Audit Committee review."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this work for both internal audit and external financial audit engagements?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can select IIA Internal Audit, SOX 404 / ICFR, External Financial Audit (AICPA/PCAOB/ISA), or SOC 2 / ITGC frameworks inside the fields so assertions, terminology, and evidence expectations match your engagement."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can AI decide sample sizes or materiality thresholds automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Use the generated testing plans and risk matrices as structured workpaper drafts, then confirm sample sizes, tolerable error, and deficiency classifications under your firm's official audit methodology."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="Deskready home">
+        <span class="brand-stamp" aria-hidden="true">DR</span>
+        <span class="brand-name">Deskready</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../">Prompts</a>
+        <a href="../../headshots/">Headshots</a>
+        <a href="../../headshots/linkedin-photo-cropper/">LinkedIn Cropper</a>
+        <a href="../../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <script type="application/json" id="scenario">
+    {
+      "id": "audit",
+      "title": "Audit Prompt Generator",
+      "defaultVariant": "risk_assessment",
+      "variants": [
+        {
+          "id": "risk_assessment",
+          "label": "Audit Risk Assessment",
+          "summary": "Map inherent risks, control gaps, relevant assertions, and targeted audit responses for a process or account cycle.",
+          "fields": [
+            {
+              "id": "entity_scope",
+              "label": "Entity profile & scope (placeholder only)",
+              "type": "text",
+              "hint": "Industry + period—no real client names",
+              "defaultValue": "[Entity A], mid-market multi-site manufacturing company ($120M revenue), FY 2026 audit cycle"
+            },
+            {
+              "id": "audit_type",
+              "label": "Audit type & standards",
+              "type": "select",
+              "options": [
+                "Internal Audit (IIA Global Internal Audit Standards)",
+                "SOX 404 / ICFR Control Assessment",
+                "External Financial Audit (AICPA / ISA assertions)",
+                "SOC 2 / ITGC Readiness Review"
+              ],
+              "defaultValue": "Internal Audit (IIA Global Internal Audit Standards)"
+            },
+            {
+              "id": "process_area",
+              "label": "Process or account cycle in scope",
+              "type": "text",
+              "hint": "e.g. Procure-to-Pay, Revenue, Payroll, IT Access",
+              "defaultValue": "Procure-to-Pay (vendor master onboarding, purchase orders, three-way match, and wire disbursements)"
+            },
+            {
+              "id": "risk_factors",
+              "label": "Recent changes & known risk indicators",
+              "type": "textarea",
+              "hint": "Turnover, ERP migration, manual workarounds",
+              "defaultValue": "Migrated AP workflow to a new ERP module in Q2; 30% AP staff turnover; emergency rush-wire requests increased after adding 18 overseas suppliers; prior-year review noted inconsistent vendor bank-change callbacks."
+            },
+            {
+              "id": "rating_scale",
+              "label": "Risk rating scale",
+              "type": "select",
+              "options": [
+                "High / Medium / Low (with rationale)",
+                "1–5 Likelihood × Impact matrix",
+                "Significant Risk vs. Standard Risk (financial audit)"
+              ],
+              "defaultValue": "High / Medium / Low (with rationale)"
+            }
+          ],
+          "sections": {
+            "role": "Act as a Senior Audit Manager designing a disciplined, risk-based planning assessment aligned with {{audit_type}}.",
+            "context": "Entity & scope: {{entity_scope}}.\nProcess / cycle: {{process_area}}.\nChange events & risk indicators: {{risk_factors}}.\nRating scale: {{rating_scale}}.",
+            "objective": "Identify the top inherent, operational, and fraud risks for the process above, map each risk to relevant audit assertions or control objectives, and recommend focused audit procedures.",
+            "constraints": {
+              "concise": "- Preserve anonymized placeholders strictly; never request real client names or account numbers.\n- Tie every identified risk directly to the process and change events listed above—avoid generic boilerplate risks.\n- Include at least 2 targeted fraud or management-override risk scenarios (e.g., fictitious vendor or payment diversion).\n- Rate each risk using {{rating_scale}} and specify whether the planned response relies on controls testing, substantive analytics, or targeted sampling.",
+              "detailed": "- Follow a structured planning methodology aligned with {{audit_type}}.\n- For every risk, specify: Risk Event, Trigger / Change Driver, Relevant Assertion or Control Objective, Inherent Risk Rating ({{rating_scale}}), Fraud Risk Flag, Key Expected Control, and Recommended Audit Response.\n- Highlight IT dependency and Information Produced by the Entity (IPE) risks created by the listed system or staffing changes.\n- Keep workpaper prose objective, precise, and free of unverified standard paragraph numbers."
+            },
+            "outputFormat": {
+              "concise": "1. Top 6–8 Risk Matrix Table (Risk ID | Risk Description | Assertion / Objective | Rating | Fraud Flag | Planned Audit Response).\n2. Top 3 scoping questions to ask the [Process Owner] during the kickoff walkthrough.",
+              "detailed": "1. Planning Executive Summary (key risk drivers and focus areas).\n2. Detailed Risk & Response Matrix Table (8–10 prioritized risks).\n3. Fraud & Management Override Focus (2–3 concrete scenarios + detection procedures).\n4. Kickoff Walkthrough Interview Guide (5 targeted questions for [Process Owner])."
+            }
+          }
+        },
+        {
+          "id": "control_testing",
+          "label": "Control Testing Plan",
+          "summary": "Build a workpaper-ready walkthrough and operating effectiveness testing plan with attributes, IPE checks, and PBC requests.",
+          "fields": [
+            {
+              "id": "control_id",
+              "label": "Control ID, owner & frequency (placeholder)",
+              "type": "text",
+              "hint": "No real employee names",
+              "defaultValue": "Control P2P-07 · Owner: [AP Manager] · Frequency: Event-driven (every vendor bank-detail change)"
+            },
+            {
+              "id": "control_desc",
+              "label": "Control objective & activity description",
+              "type": "textarea",
+              "hint": "What the control is supposed to prevent/detect",
+              "defaultValue": "Before updating vendor bank routing details in ERP, an AP Specialist verifies the request via an independently sourced phone callback to the vendor, attaches callback proof to the ticket, and [AP Manager] reviews and approves the change in the system prior to next payment run."
+            },
+            {
+              "id": "audit_framework",
+              "label": "Framework & testing phase",
+              "type": "select",
+              "options": [
+                "SOX 404 — Test of Design (TOD) + Test of Operating Effectiveness (TOE)",
+                "Internal Audit — Operational control testing",
+                "SOC 2 Type II — Period-of-time operating effectiveness"
+              ],
+              "defaultValue": "SOX 404 — Test of Design (TOD) + Test of Operating Effectiveness (TOE)"
+            },
+            {
+              "id": "population",
+              "label": "Population source, period & IT dependencies",
+              "type": "textarea",
+              "hint": "System report, audit window, IPE considerations",
+              "defaultValue": "Audit window: Jan 1 – Dec 31, 2026. Population pulled from ERP Vendor Master Audit Log (~65 bank-detail changes) plus Ticketing System approval export."
+            },
+            {
+              "id": "sample_approach",
+              "label": "Testing rigor & exception guidance",
+              "type": "select",
+              "options": [
+                "PCAOB / high-rigor precision & IPE completeness steps",
+                "Standard risk-based internal audit testing",
+                "Lean walkthrough + key attribute checklist"
+              ],
+              "defaultValue": "PCAOB / high-rigor precision & IPE completeness steps"
+            }
+          ],
+          "sections": {
+            "role": "Act as an Audit Manager specializing in internal controls testing, IPE validation, and defensible workpaper documentation.",
+            "context": "Control details: {{control_id}}.\nControl activity: {{control_desc}}.\nFramework & phase: {{audit_framework}}.\nPopulation & IT sources: {{population}}.\nRigor level: {{sample_approach}}.",
+            "objective": "Design a complete, repeatable control testing plan covering walkthrough (design), population completeness/accuracy (IPE), exact pass/fail testing attributes, PBC evidence requests, and exception handling.",
+            "constraints": {
+              "concise": "- Separate Test of Design (walkthrough) clearly from Test of Operating Effectiveness.\n- Include concrete IPE completeness & accuracy validation steps for the population report before sampling.\n- Define binary, observable testing attributes (A, B, C...) with clear Pass/Fail evidence rules—no vague steps like \"verify approval looks reasonable.\"\n- Flag sample-size selection as [CONFIRM PER FIRM SAMPLING POLICY] rather than asserting a mandatory universal number.",
+              "detailed": "- Build a full workpaper-ready plan covering: (1) Control Design & Segregation-of-Duties Assessment, (2) IPE Completeness & Accuracy Procedures, (3) Sampling Plan Placeholder [CONFIRM PER FIRM POLICY], (4) Granular Testing Attributes (A–F) with exact evidence required, (5) Exception & Compensating Control Evaluation Steps, and (6) Clean PBC Request List for [Process Owner].\n- Keep all references anonymized and objective."
+            },
+            "outputFormat": {
+              "concise": "1. Walkthrough & IPE Validation Steps (numbered list).\n2. Testing Attributes Table (Attr # | Test Step | Required Documentary Evidence | Exception Trigger).\n3. Concise PBC Request List to send to the control owner.",
+              "detailed": "1. Workpaper Header & Control Precision Summary.\n2. Walkthrough (TOD) & Segregation-of-Duties Checklist.\n3. Population & IPE Completeness/Accuracy Procedures.\n4. Operating Effectiveness (TOE) Attribute Matrix.\n5. Exception Escalation & Deficiency Evaluation Prompts.\n6. Copy-ready PBC Email Request for [Process Owner]."
+            }
+          }
+        },
+        {
+          "id": "finding_writeup",
+          "label": "Audit Finding Write-Up",
+          "summary": "Turn raw testing exceptions into a crisp, objective 5Cs audit finding ready for management review and Audit Committee reporting.",
+          "fields": [
+            {
+              "id": "finding_title",
+              "label": "Process area & issue headline (placeholder)",
+              "type": "text",
+              "hint": "Concise issue label—no real names",
+              "defaultValue": "Untimely Revocation of Terminated User Access to ERP Financial Modules — [Entity A]"
+            },
+            {
+              "id": "criteria",
+              "label": "Criteria (policy, standard, or control requirement)",
+              "type": "textarea",
+              "hint": "What should happen",
+              "defaultValue": "Corporate IT Access Policy Section 4.2 requires HR to trigger offboarding tickets on the termination date and IT Ops to revoke ERP access within 24 hours (same day for involuntary departures)."
+            },
+            {
+              "id": "condition",
+              "label": "Condition (what testing actually found)",
+              "type": "textarea",
+              "hint": "Sample size, exception count, dates",
+              "defaultValue": "Out of 25 sampled terminated employees in FY 2026, 4 users retained active ERP posting access between 6 and 19 days past their termination date. Post-termination activity log review showed no unauthorized transactions posted by those accounts."
+            },
+            {
+              "id": "cause_effect",
+              "label": "Root cause & actual/potential impact",
+              "type": "textarea",
+              "hint": "Why it happened + risk exposure",
+              "defaultValue": "Cause: HR offboarding notices for regional contractors were emailed manually rather than integrated with the IT ticketing queue, and quarterly user-access recertifications did not cross-check contractor lists. Effect: Elevated risk of unauthorized journal entries, vendor changes, or data exfiltration."
+            },
+            {
+              "id": "severity",
+              "label": "Preliminary rating & report audience",
+              "type": "select",
+              "options": [
+                "Medium / Significant Deficiency — Management & Audit Committee",
+                "High / Material Weakness watch — Executive & Audit Committee",
+                "Low / Process Improvement — Operational Management"
+              ],
+              "defaultValue": "Medium / Significant Deficiency — Management & Audit Committee"
+            }
+          ],
+          "sections": {
+            "role": "Act as a Chief Audit Executive / Senior Audit Manager who writes crisp, balanced, indisputable audit findings grounded strictly in observed evidence.",
+            "context": "Finding title: {{finding_title}}.\nCriteria: {{criteria}}.\nCondition (testing evidence): {{condition}}.\nRoot cause & impact: {{cause_effect}}.\nRating & audience: {{severity}}.",
+            "objective": "Draft a polished 5Cs audit finding write-up (Criteria, Condition, Cause, Consequence/Effect, and Corrective Action Recommendation) that management can agree with and remediate promptly.",
+            "constraints": {
+              "concise": "- Follow the exact 5Cs structure with clear subheadings.\n- Write in objective, factual, non-accusatory language (focus on process and control design, never blame individuals).\n- Stick strictly to the sample counts, dates, and mitigating check results provided—never exaggerate actual loss when none occurred.\n- Make recommendations SMART (specific control fix, accountable owner role, and realistic target remediation timeline placeholder).\n- Keep under 320 words.",
+              "detailed": "- Present an Executive Summary Sentence followed by full 5Cs sections (Criteria, Condition, Cause, Consequence/Effect, Corrective Action Recommendations) plus a Management Action Plan placeholder block.\n- Clearly distinguish actual observed impact (e.g., zero unauthorized transactions detected) from residual unmitigated risk exposure.\n- Address both immediate tactical remediation (fixing open exceptions) and systemic root-cause remediation (automating the broken handoff).\n- Preserve anonymized placeholders throughout."
+            },
+            "outputFormat": {
+              "concise": "1. Finding Title & Risk Rating Header.\n2. Structured 5Cs Write-Up (Criteria, Condition, Cause, Consequence, Recommendation).\n3. Management Response Placeholder (Agreed Action | Owner Role | Target Date).",
+              "detailed": "1. Audit Committee Executive Summary (2 sentences).\n2. Full 5Cs Audit Finding Report.\n3. Short-Term vs. Root-Cause Remediation Recommendations.\n4. Structured Management Action Plan Table (Action | Owner | Deliverable Evidence | Target Date)."
+            }
+          }
+        },
+        {
+          "id": "management_letter",
+          "label": "Management Letter Draft",
+          "summary": "Compose a constructive, executive-grade Management Letter summarizing control observations, priorities, and practical recommendations.",
+          "fields": [
+            {
+              "id": "recipient",
+              "label": "Addressee & governance body (placeholder)",
+              "type": "text",
+              "hint": "Audit Committee, CFO, Board—no real names",
+              "defaultValue": "Audit Committee and Executive Management of [Entity A]"
+            },
+            {
+              "id": "engagement_scope",
+              "label": "Engagement scope & period",
+              "type": "text",
+              "hint": "Audit period + scope boundary",
+              "defaultValue": "FY 2026 Financial Statement & Internal Controls Review (ended December 31, 2026)"
+            },
+            {
+              "id": "observations",
+              "label": "Key observations & priority tiers",
+              "type": "textarea",
+              "hint": "Summarize 2–4 findings with anonymized labels",
+              "defaultValue": "1) High Priority: Manual spreadsheet revenue deferral schedules lack locked formulas and documented secondary review. 2) Medium Priority: Delayed ERP access revocation for offboarded regional contractors (4 of 25 sampled). 3) Process Opportunity: Formalize quarterly vendor master cleanup for inactive suppliers."
+            },
+            {
+              "id": "positive_notes",
+              "label": "Constructive context / prior-year progress",
+              "type": "textarea",
+              "hint": "Balanced acknowledgment of improvements",
+              "defaultValue": "Management fully remediated two prior-year observations (bank reconciliation timeliness and fixed-asset tagging) and cooperated openly throughout fieldwork."
+            },
+            {
+              "id": "tone",
+              "label": "Letter tone & formality",
+              "type": "select",
+              "options": [
+                "Formal, constructive external-audit style",
+                "Executive internal-audit advisory tone",
+                "Concise board-ready summary letter"
+              ],
+              "defaultValue": "Formal, constructive external-audit style"
+            }
+          ],
+          "sections": {
+            "role": "Act as an Audit Partner / Chief Audit Executive drafting a formal, constructive Management Letter that helps leadership strengthen internal controls while maintaining clear professional scope boundaries.",
+            "context": "Addressee: {{recipient}}.\nScope & period: {{engagement_scope}}.\nSummary of observations: {{observations}}.\nPrior-year progress & cooperation context: {{positive_notes}}.",
+            "objective": "Draft a complete Management Letter containing an opening scope/purpose framing, executive summary of observations grouped by priority, practical recommendations, and management response blocks.",
+            "constraints": {
+              "concise": "- Tone: {{tone}}.\n- Include a clear, standard scope note clarifying that observations arose during audit procedures and the engagement was not designed to identify every possible control deficiency.\n- Acknowledge prior-year remediation progress briefly to maintain a constructive partnership tone.\n- Present every observation neutrally with Observation, Business Risk, and Practical Recommendation.\n- Keep anonymized placeholders intact; mark firm-specific legal disclaimer language as [INSERT FIRM STANDARD DISCLAIMER].",
+              "detailed": "- Tone: {{tone}}.\n- Structure cleanly: Formal Opening & Scope Disclaimer, Executive Dashboard Table of Observations, Prior-Year Remediation Status, Detailed Observations by Priority Tier (Observation | Risk | Recommendation | Management Response Placeholder), and Professional Closing.\n- Keep language calm, direct, and executive-ready—zero lecturing or speculative claims.\n- Flag exact professional-standards citation wording as [CONFIRM AGAINST FIRM TEMPLATE]."
+            },
+            "outputFormat": {
+              "concise": "1. Formal Letter Header & Scope Opening.\n2. Prior-Year Progress Note.\n3. Prioritized Observations & Recommendations (with Management Response placeholders).\n4. Professional Closing.",
+              "detailed": "1. Formal Letter Opening & Standard Scope Boundary.\n2. Executive Summary Table (Ref | Observation | Priority | Target Owner).\n3. Prior-Year Remediation Update.\n4. Detailed Observation & Recommendation Sections with Management Response Blocks.\n5. Closing & Standard Restricted-Use Notice Placeholder."
+            }
+          }
+        }
+      ]
+    }
+    </script>
+
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Home</a> / <a href="../">Prompts</a> / <span>Audit</span>
+      </nav>
+
+      <div class="page-intro">
+        <h1>Audit Prompt Generator</h1>
+        <p class="intro-copy">Generate structured, workpaper-ready prompts for audit risk assessments, control testing plans, 5Cs audit finding write-ups, and management letter drafts. Designed for internal and external audit teams who want disciplined structure without exposing confidential engagement data.</p>
+      </div>
+
+      <div class="privacy-banner" role="note" aria-label="Privacy reminder">
+        <span class="privacy-tag">Privacy</span>
+        <div><strong>Don't paste client names, confidential workpapers, account numbers, or unreleased financials.</strong> Use neutral placeholders such as <code>[Entity A]</code>, <code>[Process Owner]</code>, or <code>Control P2P-07</code>—Deskready runs 100% locally in your browser, keeping engagement details out of external AI chats.</div>
+      </div>
+    </div>
+
+    <section class="workspace-section" aria-label="Audit Prompt Generator Tool">
+      <div class="container">
+        <div class="variant-bar" id="variant-bar" role="tablist" aria-label="Audit scenario variants"></div>
+
+        <div class="gen-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">1. Customize fields</h2>
+              <button type="button" class="text-btn" id="reset-btn">Reset defaults</button>
+            </div>
+            <p class="variant-desc" id="variant-summary"></p>
+            <form id="prompt-form" novalidate></form>
+
+            <details class="advanced-box" id="advanced-box">
+              <summary>Advanced options (Model, Detail, Clarifying Qs)</summary>
+              <div class="advanced-body">
+                <div class="opt-row">
+                  <span class="opt-label">Target model format</span>
+                  <div class="segmented" role="group" aria-label="Target model format">
+                    <button type="button" class="seg-btn is-active" data-model="chatgpt">ChatGPT</button>
+                    <button type="button" class="seg-btn" data-model="claude">Claude (XML)</button>
+                  </div>
+                </div>
+                <div class="opt-row">
+                  <span class="opt-label">Prompt depth</span>
+                  <div class="segmented" role="group" aria-label="Prompt depth">
+                    <button type="button" class="seg-btn is-active" data-depth="concise">Concise</button>
+                    <button type="button" class="seg-btn" data-depth="detailed">Detailed</button>
+                  </div>
+                </div>
+                <label class="check-row">
+                  <input type="checkbox" id="opt-clarify">
+                  <span>Ask up to 3 clarifying questions before drafting if key context is missing</span>
+                </label>
+              </div>
+            </details>
+          </div>
+
+          <div class="panel preview-panel">
+            <div class="panel-head">
+              <h2 class="panel-title">2. Live prompt preview</h2>
+              <div class="preview-meta">
+                <span class="model-pill" id="model-pill">ChatGPT · Markdown</span>
+                <span id="word-count">0 words</span>
+              </div>
+            </div>
+            <pre class="preview-output" id="preview-output" aria-live="polite"></pre>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" id="copy-btn">Copy prompt</button>
+              <button type="button" class="btn btn-secondary" id="share-btn">Share link</button>
+            </div>
+
+            <div class="related-card" id="related-card" aria-label="Related Deskready tools">
+              <p class="related-eyebrow">Copied — Related Deskready prompts</p>
+              <div class="related-links">
+                <a class="related-link" href="../accounting/">
+                  <strong>Accounting Prompt Generator</strong>
+                  <span>Close checklists, variance &amp; JE reviews &rarr;</span>
+                </a>
+                <a class="related-link" href="../tax/">
+                  <strong>Tax Prompt Generator</strong>
+                  <span>Research memos, client replies &amp; deductions &rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="example-heading">
+      <div class="container">
+        <h2 id="example-heading">Example output</h2>
+        <p class="prose" style="margin-bottom:18px;">Sample planning excerpt generated from the default <strong>Audit Risk Assessment</strong> prompt above:</p>
+        <div class="sample-output">
+          <div class="sample-label">Sample AI Response · Procure-to-Pay Risk Assessment ([Entity A], Excerpt)</div>
+          <p><strong>R-01 · Unauthorized Vendor Bank-Detail Modification (High · Fraud Risk):</strong> Inconsistent callback verification combined with 18 newly onboarded overseas suppliers creates elevated payment-diversion risk (Occurrence / Cutoff). <em>Planned response:</em> 100% population extraction of vendor bank-detail changes from ERP audit logs paired with targeted testing of callback documentation and manager approval timestamps.</p>
+          <p><strong>R-02 · Post-Migration ERP Three-Way Match Bypass (High):</strong> Q2 AP module migration and 30% staff turnover increase the risk of misconfigured tolerance rules or manual overrides on purchase orders (Accuracy / Completeness). <em>Planned response:</em> Walkthrough of ERP automated match tolerances plus substantive analytics comparing PO prices against invoice postings.</p>
+          <p><strong>R-03 · Rush-Wire Segregation-of-Duties Override (Medium · Fraud Risk):</strong> Surge in emergency wire requests can bypass standard dual approval. <em>Planned response:</em> Review wire disbursement log for same-user initiator/approver exceptions and trace sampled rush wires to authorized executive approvals.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="howto-heading">
+      <div class="container">
+        <h2 id="howto-heading">How to use this prompt generator</h2>
+        <div class="prose">
+          <ol>
+            <li><strong>Select the audit deliverable:</strong> Audit Risk Assessment, Control Testing Plan, Audit Finding Write-Up, or Management Letter Draft.</li>
+            <li><strong>Enter anonymized engagement details</strong>—using placeholders like <code>[Entity A]</code>, <code>[Process Owner]</code>, and generic control IDs instead of real client names or confidential financials.</li>
+            <li><strong>Choose Concise or Detailed</strong> and optionally toggle Claude XML tags when drafting multi-section workpapers or formal letters.</li>
+            <li><strong>Copy into ChatGPT or Claude</strong>, then review every risk rating, sample-size policy, and deficiency classification against your firm's official audit methodology.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="variants-heading">
+      <div class="container">
+        <h2 id="variants-heading">Prompt variants explained</h2>
+        <div class="variants-grid">
+          <div class="variant-info">
+            <h3>Audit Risk Assessment</h3>
+            <p>Maps process changes, turnover, and ERP shifts into prioritized inherent and fraud risks tied directly to assertions and planned procedures.</p>
+          </div>
+          <div class="variant-info">
+            <h3>Control Testing Plan</h3>
+            <p>Structures walkthroughs, IPE completeness checks, binary testing attributes, and clean PBC requests without inventing sampling rules.</p>
+          </div>
+          <div class="variant-info">
+            <h3>Audit Finding Write-Up</h3>
+            <p>Applies the 5Cs framework (Criteria, Condition, Cause, Consequence, Corrective Action) in factual, non-accusatory audit prose.</p>
+          </div>
+          <div class="variant-info">
+            <h3>Management Letter Draft</h3>
+            <p>Organizes prioritized control observations, prior-year remediation acknowledgments, and management response blocks into a board-ready letter.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="tips-heading">
+      <div class="container">
+        <h2 id="tips-heading">Tips for better results</h2>
+        <div class="prose">
+          <ul>
+            <li><strong>Include actual change drivers, not just process names.</strong> Mentioning ERP migrations, staff turnover, or new overseas vendors yields specific audit risks instead of textbook generic tables.</li>
+            <li><strong>Distinguish actual impact from potential exposure.</strong> When writing findings, explicitly state if post-exception testing found zero unauthorized transactions so your write-up stays fair and credible.</li>
+            <li><strong>Keep firm methodology in the driver's seat.</strong> Always validate sample sizes, materiality thresholds, and significant-deficiency conclusions under your firm's official audit standards.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="faq-heading">
+      <div class="container">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Should I enter real client names or confidential workpaper figures?</h3>
+            <p>No. Even though Deskready runs locally in your browser with zero server uploads, you will paste the prompt into an external AI tool. Keep placeholders such as <code>[Entity A]</code> and replace them inside your internal audit software.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What framework powers the Audit Finding Write-Up variant?</h3>
+            <p>It enforces the standard 5Cs audit structure—Criteria, Condition, Cause, Consequence (Effect), and Corrective Action—focused strictly on observable facts and process controls.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does this support both internal audit and external financial audit teams?</h3>
+            <p>Yes. You can choose IIA Internal Audit, SOX 404 / ICFR, External Financial Audit, or SOC 2 frameworks inside the form so terminology and assertion mapping align with your engagement.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can AI determine sample sizes or materiality thresholds automatically?</h3>
+            <p>No. Treat the generated output as a structured workpaper scaffold, then apply your firm's exact sampling tables, materiality calculations, and deficiency evaluation guidance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclosure">
+        <strong>Disclosure:</strong> Deskready prompt tools are free and run locally in your browser. Our <a href="../../headshots/">AI Headshot Comparison</a> includes clearly labeled affiliate links. <a href="../../affiliate-disclosure/">Read our affiliate disclosure</a>.
+      </div>
+      <div class="footer-row">
+        <div class="footer-links">
+          <a href="../../">Home</a>
+          <a href="../">All Prompts</a>
+          <a href="../accounting/">Accounting</a>
+          <a href="../tax/">Tax</a>
+          <a href="../email/">Work Email</a>
+          <a href="../performance-review/">Performance Review</a>
+          <a href="../../headshots/">AI Headshots</a>
+          <a href="../../about/">About</a>
+          <a href="../../affiliate-disclosure/">Affiliate Disclosure</a>
+          <a href="../../privacy/">Privacy</a>
+        </div>
+        <span class="footer-meta">Last updated: Dec 29, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var scenario = JSON.parse(document.getElementById('scenario').textContent);
+      var state = {
+        variantId: scenario.defaultVariant,
+        model: 'chatgpt',
+        depth: 'concise',
+        clarify: false,
+        values: {}
+      };
+
+      var variantBar = document.getElementById('variant-bar');
+      var variantSummary = document.getElementById('variant-summary');
+      var formEl = document.getElementById('prompt-form');
+      var previewEl = document.getElementById('preview-output');
+      var modelPill = document.getElementById('model-pill');
+      var wordCountEl = document.getElementById('word-count');
+      var copyBtn = document.getElementById('copy-btn');
+      var shareBtn = document.getElementById('share-btn');
+      var resetBtn = document.getElementById('reset-btn');
+      var clarifyCheck = document.getElementById('opt-clarify');
+      var relatedCard = document.getElementById('related-card');
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      function getVariant(id) {
+        for (var i = 0; i < scenario.variants.length; i++) {
+          if (scenario.variants[i].id === id) return scenario.variants[i];
+        }
+        return scenario.variants[0];
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function initDefaults(variant, overwrite) {
+        if (!state.values[variant.id]) state.values[variant.id] = {};
+        variant.fields.forEach(function (f) {
+          if (overwrite || typeof state.values[variant.id][f.id] === 'undefined') {
+            state.values[variant.id][f.id] = f.defaultValue;
+          }
+        });
+      }
+
+      function getFieldVal(variant, field) {
+        var map = state.values[variant.id] || {};
+        var raw = typeof map[field.id] === 'string' ? map[field.id].trim() : '';
+        return raw.length ? raw : field.defaultValue;
+      }
+
+      function interpolate(template, variant, asHtml) {
+        var fieldMap = {};
+        variant.fields.forEach(function (f) { fieldMap[f.id] = f; });
+        if (!asHtml) {
+          return template.replace(/\{\{(\w+)\}\}/g, function (_, key) {
+            return fieldMap[key] ? getFieldVal(variant, fieldMap[key]) : '';
+          });
+        }
+        var out = '';
+        var lastIndex = 0;
+        var re = /\{\{(\w+)\}\}/g;
+        var m;
+        while ((m = re.exec(template)) !== null) {
+          out += escapeHtml(template.slice(lastIndex, m.index));
+          var val = fieldMap[m[1]] ? getFieldVal(variant, fieldMap[m[1]]) : '';
+          out += '<mark class="var-mark">' + escapeHtml(val) + '</mark>';
+          lastIndex = re.lastIndex;
+        }
+        out += escapeHtml(template.slice(lastIndex));
+        return out;
+      }
+
+      function buildPrompt(asHtml) {
+        var v = getVariant(state.variantId);
+        var sections = [
+          { key: 'role', title: 'Role', body: v.sections.role },
+          { key: 'context', title: 'Context', body: v.sections.context },
+          { key: 'objective', title: 'Objective', body: v.sections.objective },
+          { key: 'constraints', title: 'Constraints', body: v.sections.constraints[state.depth] },
+          { key: 'output_format', title: 'Output Format', body: v.sections.outputFormat[state.depth] }
+        ];
+
+        if (state.clarify) {
+          sections.push({
+            key: 'clarifying_questions',
+            title: 'Before You Draft',
+            body: 'If any critical detail is missing or ambiguous, ask up to 3 concise clarifying questions first and wait for my answers. Otherwise, proceed directly to the draft.'
+          });
+        }
+
+        return sections.map(function (sec) {
+          var content = interpolate(sec.body, v, asHtml);
+          if (state.model === 'claude') {
+            var openTag = '<' + sec.key + '>';
+            var closeTag = '</' + sec.key + '>';
+            if (asHtml) {
+              return escapeHtml(openTag) + '\n' + content + '\n' + escapeHtml(closeTag);
+            }
+            return openTag + '\n' + content + '\n' + closeTag;
+          } else {
+            var heading = '## ' + sec.title;
+            return (asHtml ? escapeHtml(heading) : heading) + '\n' + content;
+          }
+        }).join('\n\n');
+      }
+
+      function renderPreview() {
+        var plain = buildPrompt(false);
+        var html = buildPrompt(true);
+        previewEl.innerHTML = html;
+        var words = plain.trim() ? plain.trim().split(/\s+/).length : 0;
+        wordCountEl.textContent = words + ' words';
+        modelPill.textContent = state.model === 'claude' ? 'Claude · XML' : 'ChatGPT · Markdown';
+      }
+
+      function renderVariants() {
+        variantBar.innerHTML = '';
+        scenario.variants.forEach(function (v) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'variant-chip' + (v.id === state.variantId ? ' is-active' : '');
+          btn.textContent = v.label;
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', v.id === state.variantId ? 'true' : 'false');
+          btn.addEventListener('click', function () {
+            state.variantId = v.id;
+            initDefaults(v, false);
+            renderVariants();
+            renderForm();
+            renderPreview();
+          });
+          variantBar.appendChild(btn);
+        });
+      }
+
+      function renderForm() {
+        var v = getVariant(state.variantId);
+        initDefaults(v, false);
+        variantSummary.textContent = v.summary;
+        formEl.innerHTML = '';
+
+        v.fields.forEach(function (f) {
+          var group = document.createElement('div');
+          group.className = 'field-group';
+
+          var label = document.createElement('label');
+          label.className = 'field-label';
+          label.setAttribute('for', 'field-' + f.id);
+          label.innerHTML = '<span>' + escapeHtml(f.label) + '</span>' +
+            (f.hint ? '<span class="field-hint">' + escapeHtml(f.hint) + '</span>' : '');
+          group.appendChild(label);
+
+          var input;
+          var curVal = state.values[v.id][f.id];
+          if (f.type === 'textarea') {
+            input = document.createElement('textarea');
+            input.className = 'field-textarea';
+            input.rows = 3;
+            input.value = curVal;
+            input.placeholder = f.defaultValue;
+          } else if (f.type === 'select') {
+            input = document.createElement('select');
+            input.className = 'field-select';
+            f.options.forEach(function (opt) {
+              var o = document.createElement('option');
+              o.value = opt;
+              o.textContent = opt;
+              if (opt === curVal) o.selected = true;
+              input.appendChild(o);
+            });
+          } else {
+            input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'field-input';
+            input.value = curVal;
+            input.placeholder = f.defaultValue;
+          }
+          input.id = 'field-' + f.id;
+          input.addEventListener('input', function () {
+            state.values[v.id][f.id] = input.value;
+            renderPreview();
+          });
+          input.addEventListener('change', function () {
+            state.values[v.id][f.id] = input.value;
+            renderPreview();
+          });
+          group.appendChild(input);
+          formEl.appendChild(group);
+        });
+      }
+
+      function syncAdvancedUI() {
+        Array.prototype.slice.call(document.querySelectorAll('[data-model]')).forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-model') === state.model);
+        });
+        Array.prototype.slice.call(document.querySelectorAll('[data-depth]')).forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-depth') === state.depth);
+        });
+        clarifyCheck.checked = state.clarify;
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-show');
+        }, 2600);
+      }
+
+      function copyText(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onDone, function () {
+            fallbackCopy(text, onDone);
+          });
+        } else {
+          fallbackCopy(text, onDone);
+        }
+      }
+
+      function fallbackCopy(text, onDone) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        onDone();
+      }
+
+      function serializeHash() {
+        var v = getVariant(state.variantId);
+        var params = new URLSearchParams();
+        params.set('v', state.variantId);
+        params.set('m', state.model);
+        params.set('d', state.depth);
+        if (state.clarify) params.set('q', '1');
+        v.fields.forEach(function (f) {
+          var val = state.values[v.id][f.id];
+          if (typeof val === 'string' && val !== f.defaultValue) {
+            params.set('f_' + f.id, val);
+          }
+        });
+        return '#' + params.toString();
+      }
+
+      function loadFromHash() {
+        var raw = (window.location.hash || '').replace(/^#/, '');
+        if (!raw) return;
+        try {
+          var params = new URLSearchParams(raw);
+          var vParam = params.get('v');
+          if (vParam && scenario.variants.some(function (x) { return x.id === vParam; })) {
+            state.variantId = vParam;
+          }
+          var mParam = params.get('m');
+          if (mParam === 'chatgpt' || mParam === 'claude') state.model = mParam;
+          var dParam = params.get('d');
+          if (dParam === 'concise' || dParam === 'detailed') state.depth = dParam;
+          state.clarify = params.get('q') === '1';
+
+          var v = getVariant(state.variantId);
+          initDefaults(v, false);
+          v.fields.forEach(function (f) {
+            if (params.has('f_' + f.id)) {
+              state.values[v.id][f.id] = params.get('f_' + f.id);
+            }
+          });
+        } catch (e) {}
+      }
+
+      Array.prototype.slice.call(document.querySelectorAll('[data-model]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.model = btn.getAttribute('data-model');
+          syncAdvancedUI();
+          renderPreview();
+        });
+      });
+
+      Array.prototype.slice.call(document.querySelectorAll('[data-depth]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.depth = btn.getAttribute('data-depth');
+          syncAdvancedUI();
+          renderPreview();
+        });
+      });
+
+      clarifyCheck.addEventListener('change', function () {
+        state.clarify = clarifyCheck.checked;
+        renderPreview();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        var v = getVariant(state.variantId);
+        initDefaults(v, true);
+        renderForm();
+        renderPreview();
+        showToast('Defaults restored');
+      });
+
+      copyBtn.addEventListener('click', function () {
+        copyText(buildPrompt(false), function () {
+          showToast('Prompt copied to clipboard');
+          relatedCard.classList.add('is-visible');
+        });
+      });
+
+      shareBtn.addEventListener('click', function () {
+        var hash = serializeHash();
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', hash);
+        } else {
+          window.location.hash = hash;
+        }
+        var shareUrl = window.location.href;
+        copyText(shareUrl, function () {
+          showToast('Share link copied (saved in URL hash)');
+        });
+      });
+
+      window.addEventListener('hashchange', function () {
+        loadFromHash();
+        syncAdvancedUI();
+        renderVariants();
+        renderForm();
+        renderPreview();
+      });
+
+      initDefaults(getVariant(state.variantId), false);
+      loadFromHash();
+      syncAdvancedUI();
+      renderVariants();
+      renderForm();
+      renderPreview();
+    })();
+  </script>
+</body>
+</html>

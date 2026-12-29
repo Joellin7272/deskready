@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accounting Prompt Generator for ChatGPT &amp; Claude (Free) — Deskready</title>
+  <meta name="description" content="Free Accounting Prompt Generator for ChatGPT &amp; Claude. Draft month-end checklists, variance narratives, JE reviews, and financial summaries.">
+  <link rel="canonical" href="https://joellin7272.github.io/deskready/prompts/accounting/">
+  <meta property="og:title" content="Accounting Prompt Generator for ChatGPT &amp; Claude (Free) — Deskready">
+  <meta property="og:description" content="Generate structured prompts for month-end close checklists, variance analysis explanations, journal entry reviews, and manager financial summaries. 100% local.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://joellin7272.github.io/deskready/prompts/accounting/">
+  <meta property="og:site_name" content="Deskready">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6F3EA;
+      --card: #FFFDF7;
+      --ink: #202522;
+      --ink-soft: #4A544E;
+      --sage: #84958A;
+      --rule: #E5E0D2;
+      --marker: #B9DC54;
+      --deep: #2F4A3E;
+      --deep-hover: #23382F;
+      --radius: 4px;
+      --radius-lg: 6px;
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    .site-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 60px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-stamp {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; background: var(--deep); color: var(--card);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500; border-radius: 3px;
+    }
+    .brand-name { font-family: var(--font-serif); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+    .site-nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .site-nav a { text-decoration: none; color: var(--ink-soft); font-size: 15px; font-weight: 500; }
+    .site-nav a:hover { color: var(--ink); }
+
+    .breadcrumb {
+      padding: 16px 0 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sage);
+    }
+    .breadcrumb a { color: var(--ink-soft); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--ink); text-decoration: underline; }
+
+    .page-intro { padding: 14px 0 24px; }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.8vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+    .intro-copy {
+      max-width: 72ch;
+      color: var(--ink-soft);
+      font-size: 16px;
+      margin: 0;
+    }
+
+    /* Generator Workspace */
+    .workspace-section {
+      padding: 0 0 48px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .variant-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .variant-chip {
+      padding: 8px 14px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .variant-chip:hover { border-color: var(--ink); color: var(--ink); }
+    .variant-chip.is-active {
+      background: var(--deep);
+      border-color: var(--deep);
+      color: var(--card);
+    }
+
+    .gen-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .panel-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+    .text-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sage);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .text-btn:hover { color: var(--ink); }
+
+    .variant-desc {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin: -6px 0 18px;
+    }
+    .field-group { margin-bottom: 15px; }
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+    .field-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--sage);
+    }
+    .field-input, .field-textarea, .field-select {
+      width: 100%;
+      padding: 9px 11px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .field-textarea { resize: vertical; min-height: 70px; }
+    .field-input:focus, .field-textarea:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--deep);
+      background: var(--card);
+    }
+
+    /* Advanced collapsible */
+    .advanced-box {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+    .advanced-box summary {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--deep);
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .advanced-box summary::-webkit-details-marker { display: none; }
+    .advanced-box summary::after { content: "+"; font-size: 15px; }
+    .advanced-box[open] summary::after { content: "−"; }
+    .advanced-body {
+      padding-top: 14px;
+      display: grid;
+      gap: 14px;
+    }
+    .opt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .opt-label { font-size: 14px; font-weight: 500; color: var(--ink); }
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .seg-btn {
+      padding: 6px 12px;
+      border: 0;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .seg-btn + .seg-btn { border-left: 1px solid var(--rule); }
+    .seg-btn.is-active { background: var(--deep); color: var(--card); }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .check-row input { margin-top: 4px; accent-color: var(--deep); }
+
+    /* Preview Pane */
+    .preview-panel { position: sticky; top: 76px; }
+    .preview-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--sage);
+    }
+    .model-pill {
+      padding: 2px 7px;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      color: var(--ink-soft);
+      background: var(--paper);
+    }
+    .preview-output {
+      margin: 0;
+      padding: 18px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    /* Marker #B9DC54 used ONLY for highlighted variables in live preview */
+    .var-mark {
+      background: var(--marker);
+      color: var(--ink);
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--deep);
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--deep); color: var(--card); flex: 1; min-width: 170px; }
+    .btn-primary:hover { background: var(--deep-hover); }
+    .btn-secondary { background: var(--card); color: var(--deep); }
+    .btn-secondary:hover { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+
+    .related-card {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      background: var(--paper);
+      border: 1px solid var(--deep);
+      border-radius: var(--radius);
+    }
+    .related-card.is-visible { display: block; }
+    .related-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--deep);
+      margin: 0 0 8px;
+    }
+    .related-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .related-link {
+      display: block;
+      padding: 10px 12px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .related-link:hover { border-color: var(--deep); }
+    .related-link span { display: block; font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
+
+    /* Editorial SEO Sections */
+    .editorial-section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 2.8vw, 30px);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      font-weight: 600;
+      margin: 0 0 16px;
+    }
+    .prose { max-width: 76ch; color: var(--ink-soft); }
+    .prose p { margin: 0 0 14px; }
+    .prose ol, .prose ul { margin: 0 0 14px; padding-left: 20px; }
+    .prose li { margin-bottom: 8px; }
+
+    .sample-output {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      max-width: 76ch;
+    }
+    .sample-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sage);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .sample-output p { margin: 0 0 12px; font-size: 15px; }
+    .sample-output p:last-child { margin-bottom: 0; }
+
+    .variants-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 900px;
+    }
+    .variant-info {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .variant-info h3 { font-family: var(--font-serif); font-size: 18px; margin: 0 0 6px; }
+    .variant-info p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
+    .faq-list { display: grid; gap: 12px; max-width: 76ch; }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .faq-item h3 { font-family: var(--font-serif); font-size: 18px; margin: 0 0 6px; }
+    .faq-item p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: var(--card);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 80;
+    }
+    .toast.is-show { opacity: 1; transform: translateY(0); }
+
+    .site-footer { padding: 36px 0 48px; font-size: 14px; color: var(--ink-soft); }
+    .footer-disclosure {
+      padding: 14px 16px; background: var(--card); border: 1px solid var(--rule);
+      border-radius: var(--radius); margin-bottom: 22px; font-size: 13.5px;
+    }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { text-decoration: none; color: var(--ink-soft); }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    .footer-meta { font-family: var(--font-mono); font-size: 12px; color: var(--sage); }
+
+    @media (max-width: 860px) {
+      .gen-grid, .variants-grid, .related-links { grid-template-columns: 1fr; }
+      .preview-panel { position: static; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Accounting Prompt Generator",
+        "url": "https://joellin7272.github.io/deskready/prompts/accounting/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free structured AI prompt generator for accounting workflows including month-end close checklists, variance analysis explanations, journal entry reviews, and financial summaries for non-finance managers."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://joellin7272.github.io/deskready/" },
+          { "@type": "ListItem", "position": 2, "name": "Prompts", "item": "https://joellin7272.github.io/deskready/prompts/" },
+          { "@type": "ListItem", "position": 3, "name": "Accounting", "item": "https://joellin7272.github.io/deskready/prompts/accounting/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should I paste raw general ledger exports or proprietary financials into AI tools?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Even though Deskready runs 100% locally in your browser, you paste the generated prompt into ChatGPT or Claude. Use rounded figures, indexed percentages, or neutral placeholders like [Entity A] and replace exact numbers locally in your final workbook or memo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can these accounting prompts handle both US GAAP and IFRS workflows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Each accounting variant lets you specify your accounting basis (US GAAP, IFRS, or cash/tax basis) so close checklists, journal entry reviews, and financial summaries use the right terminology and cut-off checks."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Variance Analysis prompt avoid vague commentary?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It explicitly bans circular phrases like 'expenses increased due to higher spend' and requires the model to separate volume, rate, timing, and one-time accrual drivers tied directly to the facts you supply."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ChatGPT or Claude verify math and accounting standards automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Treat AI output as a structured first draft or review checklist. Always tie out numbers directly to your trial balance and confirm technical accounting conclusions against authoritative GAAP or IFRS guidance."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="Deskready home">
+        <span class="brand-stamp" aria-hidden="true">DR</span>
+        <span class="brand-name">Deskready</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../">Prompts</a>
+        <a href="../../headshots/">Headshots</a>
+        <a href="../../headshots/linkedin-photo-cropper/">LinkedIn Cropper</a>
+        <a href="../../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <script type="application/json" id="scenario">
+    {
+      "id": "accounting",
+      "title": "Accounting Prompt Generator",
+      "defaultVariant": "month_end_close",
+      "variants": [
+        {
+          "id": "month_end_close",
+          "label": "Month-End Close Checklist Prompt",
+          "summary": "Build a sequenced, owner-assigned month-end close calendar with reconciliation tie-outs, dependencies, and sign-off gates.",
+          "fields": [
+            {
+              "id": "entity_profile",
+              "label": "Company profile & ERP stack",
+              "type": "text",
+              "hint": "Industry, entity count, key systems",
+              "defaultValue": "B2B SaaS company ($25M ARR, 2 legal entities) running NetSuite, Stripe, Ramp, and Rippling"
+            },
+            {
+              "id": "close_target",
+              "label": "Target close timeline & team roles",
+              "type": "text",
+              "hint": "Business days + preparer/reviewer roles",
+              "defaultValue": "5-business-day close (Day -1 to Day +5) with Controller, Senior Accountant, and Staff Accountant"
+            },
+            {
+              "id": "bottlenecks",
+              "label": "Complex areas or recurring bottlenecks",
+              "type": "textarea",
+              "hint": "Where close typically slips",
+              "defaultValue": "Deferred revenue schedules from Stripe billings, multi-currency intercompany eliminations, late vendor invoices for marketing accruals, and payroll commission true-ups."
+            },
+            {
+              "id": "standards",
+              "label": "Accounting basis & reporting package",
+              "type": "select",
+              "options": [
+                "US GAAP — full accrual close & management pack",
+                "IFRS — consolidated monthly reporting",
+                "Modified accrual — lean startup reporting",
+                "Cash-to-accrual quarterly board close"
+              ],
+              "defaultValue": "US GAAP — full accrual close & management pack"
+            },
+            {
+              "id": "checklist_style",
+              "label": "Output structure",
+              "type": "select",
+              "options": [
+                "Day-by-day task table with owners & dependencies",
+                "Grouped by balance sheet / P&L cycle",
+                "Lean controller review & sign-off tracker"
+              ],
+              "defaultValue": "Day-by-day task table with owners & dependencies"
+            }
+          ],
+          "sections": {
+            "role": "Act as a hands-on Corporate Controller who designs fast, audit-ready month-end close calendars with clear preparer/reviewer segregation of duties.",
+            "context": "Entity & systems: {{entity_profile}}.\nClose target & staffing: {{close_target}}.\nComplex areas & bottlenecks: {{bottlenecks}}.\nAccounting basis: {{standards}}.",
+            "objective": "Design a practical, sequenced month-end close checklist formatted as: {{checklist_style}}, so the team hits the target close date without sacrificing reconciliation accuracy.",
+            "constraints": {
+              "concise": "- Organize tasks chronologically (Pre-close, Day +1 through final lock) with explicit dependencies.\n- Assign a Preparer role and a separate Reviewer role for every key reconciliation or accrual.\n- Include concrete tie-out criteria (e.g., subledger to GL variance = $0) rather than vague steps like \"review accounts.\"\n- Address every bottleneck listed above directly in the schedule.\n- Keep descriptions crisp and import-ready for Excel, Notion, or FloQast.",
+              "detailed": "- Organize chronologically from Day -2 pre-close prep through Day +N post-close lock and flux review.\n- Enforce preparer/reviewer segregation of duties, list exact upstream dependencies, and define objective completion/tie-out evidence for each line.\n- Explicitly design controls and cut-off deadlines for the listed bottlenecks (accruals, deferred revenue, intercompany, or payroll).\n- Add a dedicated Hard-Close Lock & Flux Review gate before issuing management financials.\n- Keep formatting clean and directly pasteable into a spreadsheet tracker."
+            },
+            "outputFormat": {
+              "concise": "1. Markdown checklist table with columns: Close Day | Cycle/Area | Task & Tie-Out Criteria | Dependency | Preparer | Reviewer.\n2. Top 3 process tweaks to eliminate the listed close bottlenecks.",
+              "detailed": "1. Pre-Close Cut-Off Reminders (3–5 bullets to send to department heads on Day -2).\n2. Full Close Checklist Table: Close Day | Cycle | Task Description | Source System / Tie-Out Proof | Dependency | Preparer | Reviewer.\n3. Controller Final Sign-Off Gate (5 sanity checks before locking the period).\n4. Bottleneck Compression Plan (how to shave 1–2 days off future closes)."
+            }
+          }
+        },
+        {
+          "id": "variance_analysis",
+          "label": "Variance Analysis Explanation",
+          "summary": "Turn raw actual-vs-budget or prior-period numbers into crisp, driver-based flux commentary executives can act on.",
+          "fields": [
+            {
+              "id": "account_period",
+              "label": "Account / P&L line & period",
+              "type": "text",
+              "hint": "Line item + month or quarter",
+              "defaultValue": "Cloud Hosting & Infrastructure COGS — Q3 2026 vs. Budget"
+            },
+            {
+              "id": "comparison",
+              "label": "Headline numbers & variance",
+              "type": "text",
+              "hint": "Actual, benchmark, $ and % delta",
+              "defaultValue": "Actual $412k vs. Budget $355k (+$57k or +16.1% unfavorable); prior quarter was $348k"
+            },
+            {
+              "id": "drivers",
+              "label": "Known operational & accounting drivers",
+              "type": "textarea",
+              "hint": "Volume, rate, timing, or one-time items",
+              "defaultValue": "+$28k from 22% higher enterprise API usage tied to 3 new customer launches; +$19k one-time parallel staging cluster during database migration (decommissioned Sept 25); +$10k late August data-warehouse invoice accrued in Sept."
+            },
+            {
+              "id": "audience",
+              "label": "Audience & decision context",
+              "type": "text",
+              "hint": "CFO, board, or budget owner",
+              "defaultValue": "CFO and VP of Engineering reviewing gross margin ahead of Q4 forecast lock"
+            },
+            {
+              "id": "tone",
+              "label": "Commentary style",
+              "type": "select",
+              "options": [
+                "Crisp CFO flux memo (quantified & neutral)",
+                "Board-pack executive bullet style",
+                "Department budget-owner review note"
+              ],
+              "defaultValue": "Crisp CFO flux memo (quantified & neutral)"
+            }
+          ],
+          "sections": {
+            "role": "Act as an Accounting & FP&A Manager who writes razor-sharp, driver-based variance commentary that separates recurring run-rate shifts from one-time timing items.",
+            "context": "Account & period: {{account_period}}.\nHeadline variance: {{comparison}}.\nUnderlying drivers: {{drivers}}.\nAudience: {{audience}}.",
+            "objective": "Draft a clear, quantified variance explanation that reconciles 100% of the headline delta to concrete business and accounting drivers and clarifies Q4/run-rate implications.",
+            "constraints": {
+              "concise": "- Style: {{tone}}.\n- Strictly ban circular filler such as \"costs increased due to higher spend\" or \"favorable variance driven by lower expenses.\"\n- Ensure driver dollar amounts sum accurately to the headline variance—never invent numbers not supplied above.\n- Distinguish clearly between recurring volume/rate drivers vs. one-time or timing items.\n- Keep the main narrative under 180 words.",
+              "detailed": "- Style: {{tone}}.\n- Never fabricate figures, percentages, or operational assumptions; flag any unexplained residual dollar amount explicitly.\n- Break down drivers into Volume/Growth, Rate/Price, One-Time Non-Recurring, and Accounting Timing/Cut-Off.\n- Highlight gross margin or forecast run-rate impact so leadership knows what carries forward into next period.\n- Keep prose neutral, audit-defensible, and scannable under 250 words."
+            },
+            "outputFormat": {
+              "concise": "1. One-sentence executive headline (Actual vs. Budget, $ and %).\n2. Driver bridge table (Driver | Type: Recurring/One-Time/Timing | $ Impact | % of Variance).\n3. Concise narrative paragraph + 1-sentence run-rate outlook.",
+              "detailed": "1. Executive Headline (BLUF).\n2. Quantified Variance Bridge Table (reconciling to total variance).\n3. Full Flux Commentary Narrative ready for a monthly reporting pack.\n4. Run-Rate & Forecast Implication (what repeats next quarter vs. drops off).\n5. Two likely CFO follow-up questions with 1-sentence answers."
+            }
+          }
+        },
+        {
+          "id": "je_review",
+          "label": "Journal Entry Review",
+          "summary": "Evaluate proposed manual or adjusting journal entries for GAAP/IFRS compliance, cut-off accuracy, and documentation sufficiency.",
+          "fields": [
+            {
+              "id": "entry_type",
+              "label": "Entry type & materiality",
+              "type": "text",
+              "hint": "Accrual, prepaid, reclass, revenue, etc.",
+              "defaultValue": "Month-end accrued legal & software implementation expense ($48,500 — above $25k review threshold)"
+            },
+            {
+              "id": "entry_details",
+              "label": "Proposed debits, credits & memo",
+              "type": "textarea",
+              "hint": "Accounts, amounts, auto-reversal flag",
+              "defaultValue": "Dr. Professional Fees – Legal $26,000; Dr. Software Implementation Expense $22,500; Cr. Accrued Liabilities $48,500. Marked as manual (non-reversing). Memo: 'Est. Sept unbilled vendor work.'"
+            },
+            {
+              "id": "support_docs",
+              "label": "Supporting documentation provided",
+              "type": "textarea",
+              "hint": "Workpapers, emails, invoices, SOWs",
+              "defaultValue": "Email from external counsel estimating $25k–$27k for Sept contract work; SOW for ERP implementation ($90k total over 4 months, go-live Dec 1) with no vendor hours log attached."
+            },
+            {
+              "id": "accounting_basis",
+              "label": "Accounting framework & policy focus",
+              "type": "select",
+              "options": [
+                "US GAAP (focus on ASC 350-40, cut-off & accruals)",
+                "IFRS (IAS 37 / IAS 38 capitalization & accruals)",
+                "Internal audit & SOX control readiness"
+              ],
+              "defaultValue": "US GAAP (focus on ASC 350-40, cut-off & accruals)"
+            },
+            {
+              "id": "review_depth",
+              "label": "Reviewer persona",
+              "type": "select",
+              "options": [
+                "Constructive Controller coaching a staff accountant",
+                "Strict technical accounting reviewer",
+                "Pre-audit external-readiness check"
+              ],
+              "defaultValue": "Constructive Controller coaching a staff accountant"
+            }
+          ],
+          "sections": {
+            "role": "Act as a {{review_depth}} conducting a thorough technical and control review of a manual journal entry prior to posting.",
+            "context": "Entry type & materiality: {{entry_type}}.\nProposed entry & memo: {{entry_details}}.\nSupporting evidence attached: {{support_docs}}.\nFramework & policy focus: {{accounting_basis}}.",
+            "objective": "Review the proposed journal entry for accounting accuracy, classification (expense vs. capitalization), period cut-off, reversal mechanics, and audit-trail documentation—and return concrete approval conditions.",
+            "constraints": {
+              "concise": "- Check five dimensions explicitly: (1) Debits = Credits & account mapping, (2) Expense vs. Capitalization/Prepaid treatment, (3) Period cut-off & estimation basis, (4) Auto-reversal risk (double-counting next month), and (5) Documentation sufficiency.\n- Do not fabricate authoritative citations; reference applicable guidance areas clearly and flag technical judgments for controller sign-off.\n- Keep review comments specific, respectful, and immediately actionable for the preparer.",
+              "detailed": "- Perform a systematic review across: Mathematical balance, Classification & capitalization rules, Cut-off & estimation support, Reversal / duplicate-posting risk, and Audit-ready workpaper completeness.\n- Separate \"Blocking Issues (Do Not Post Yet)\" from \"Minor Documentation Improvements.\"\n- Draft clear, polite review notes the reviewer can paste directly into an ERP approval comment or Slack message.\n- Never invent facts or authoritative paragraph numbers not verified."
+            },
+            "outputFormat": {
+              "concise": "1. Review Verdict (Approve / Hold for Revision) with 1-sentence rationale.\n2. Issue Checklist (Issue | Risk | Required Fix).\n3. Exact 3–4 follow-up questions to send back to the preparer.",
+              "detailed": "1. Review Verdict & Executive Summary.\n2. Five-Point Technical & Control Assessment (Classification, Cut-Off, Estimation Basis, Reversal Flag, Workpaper Evidence).\n3. Suggested Revised Journal Entry Structure (if adjustments or auto-reversals are needed).\n4. Copy-ready Review Note for the preparer with clear sign-off conditions."
+            }
+          }
+        },
+        {
+          "id": "non_finance_summary",
+          "label": "Financial Statement Summary for Non-Finance Managers",
+          "summary": "Translate monthly P&L, margin, and cash metrics into plain-English business insights department heads can act on.",
+          "fields": [
+            {
+              "id": "audience",
+              "label": "Target manager / department",
+              "type": "text",
+              "hint": "Who is reading this",
+              "defaultValue": "VP of Operations, Product Leads, and Regional Sales Directors (non-finance leaders)"
+            },
+            {
+              "id": "period_scope",
+              "label": "Reporting period & statements covered",
+              "type": "text",
+              "hint": "Month/quarter + P&L/Cash/KPIs",
+              "defaultValue": "October 2026 Monthly Financial Results (P&L, Gross Margin, Operating Cash Flow)"
+            },
+            {
+              "id": "headline_numbers",
+              "label": "Key numbers to explain",
+              "type": "textarea",
+              "hint": "Revenue, margin, OpEx, cash, DSO",
+              "defaultValue": "Revenue $2.40M (+4% vs. plan); Gross Margin 68% (down 2 pts from 70% plan due to overtime & expediting freight); OpEx $1.52M (on plan); Operating Cash Flow -$95k because AR DSO stretched from 38 to 51 days."
+            },
+            {
+              "id": "action_items",
+              "label": "Operational decisions or focus areas needed",
+              "type": "textarea",
+              "hint": "What managers can actually influence",
+              "defaultValue": "Ops to tighten rush-freight approvals; Sales & Account Management to help clear 4 overdue enterprise invoices totaling $310k before month-end."
+            },
+            {
+              "id": "jargon_level",
+              "label": "Plain-English depth",
+              "type": "select",
+              "options": [
+                "Zero accounting jargon — pure business impact",
+                "Light financial literacy (briefly define terms like DSO/margin)",
+                "Concise 1-minute team meeting talking points"
+              ],
+              "defaultValue": "Light financial literacy (briefly define terms like DSO/margin)"
+            }
+          ],
+          "sections": {
+            "role": "Act as a business-partner Finance Director who excels at translating financial statements into clear, motivating operational takeaways for non-finance leaders.",
+            "context": "Audience: {{audience}}.\nPeriod & scope: {{period_scope}}.\nKey financial results: {{headline_numbers}}.\nDesired operational actions: {{action_items}}.",
+            "objective": "Summarize the period's financial performance in plain English so department leaders immediately understand what went well, why profit and cash moved differently, and what concrete actions they own next month.",
+            "constraints": {
+              "concise": "- Style: {{jargon_level}}.\n- Translate every financial metric into operational cause-and-effect (e.g., explain why strong revenue still resulted in negative cash flow).\n- Avoid dense accounting jargon (no unexplained accruals, working-capital deltas, or EBITDA adjustments).\n- Keep the entire summary under 250 words with crisp headings and bullets.",
+              "detailed": "- Style: {{jargon_level}}.\n- Open with a 3-line \"The Bottom Line\" scoreboard before explaining the details.\n- Clearly explain the Profit vs. Cash gap in everyday terms without sounding lecturing or condescending.\n- Tie every action item to a specific functional owner and measurable operational lever.\n- Never fabricate figures outside the numbers provided above."
+            },
+            "outputFormat": {
+              "concise": "1. The Bottom Line (3 bullets: What's strong, What to watch, Cash reality).\n2. Why It Happened (plain-English breakdown).\n3. What Each Team Can Do This Month (actionable bullets).",
+              "detailed": "1. 30-Second Scoreboard (Metric | Result | Plain-English Meaning).\n2. Narrative Summary: Growth, Margin, and Why Cash Lagged Profit.\n3. Action Plan by Department (Owner | Action | Expected Financial Impact).\n4. Two simple Q&A responses in case managers ask \"If revenue beat plan, why is cash down?\""
+            }
+          }
+        }
+      ]
+    }
+    </script>
+
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Home</a> / <a href="../">Prompts</a> / <span>Accounting</span>
+      </nav>
+
+      <div class="page-intro">
+        <h1>Accounting Prompt Generator</h1>
+        <p class="intro-copy">Build structured, audit-ready prompts for month-end close checklists, variance analysis explanations, journal entry reviews, and plain-English financial summaries. Customize the fields below (using rounded or placeholder figures) and copy a clean prompt for ChatGPT or Claude.</p>
+      </div>
+    </div>
+
+    <section class="workspace-section" aria-label="Accounting Prompt Generator Tool">
+      <div class="container">
+        <div class="variant-bar" id="variant-bar" role="tablist" aria-label="Accounting scenario variants"></div>
+
+        <div class="gen-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">1. Customize fields</h2>
+              <button type="button" class="text-btn" id="reset-btn">Reset defaults</button>
+            </div>
+            <p class="variant-desc" id="variant-summary"></p>
+            <form id="prompt-form" novalidate></form>
+
+            <details class="advanced-box" id="advanced-box">
+              <summary>Advanced options (Model, Detail, Clarifying Qs)</summary>
+              <div class="advanced-body">
+                <div class="opt-row">
+                  <span class="opt-label">Target model format</span>
+                  <div class="segmented" role="group" aria-label="Target model format">
+                    <button type="button" class="seg-btn is-active" data-model="chatgpt">ChatGPT</button>
+                    <button type="button" class="seg-btn" data-model="claude">Claude (XML)</button>
+                  </div>
+                </div>
+                <div class="opt-row">
+                  <span class="opt-label">Prompt depth</span>
+                  <div class="segmented" role="group" aria-label="Prompt depth">
+                    <button type="button" class="seg-btn is-active" data-depth="concise">Concise</button>
+                    <button type="button" class="seg-btn" data-depth="detailed">Detailed</button>
+                  </div>
+                </div>
+                <label class="check-row">
+                  <input type="checkbox" id="opt-clarify">
+                  <span>Ask up to 3 clarifying questions before drafting if key context is missing</span>
+                </label>
+              </div>
+            </details>
+          </div>
+
+          <div class="panel preview-panel">
+            <div class="panel-head">
+              <h2 class="panel-title">2. Live prompt preview</h2>
+              <div class="preview-meta">
+                <span class="model-pill" id="model-pill">ChatGPT · Markdown</span>
+                <span id="word-count">0 words</span>
+              </div>
+            </div>
+            <pre class="preview-output" id="preview-output" aria-live="polite"></pre>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" id="copy-btn">Copy prompt</button>
+              <button type="button" class="btn btn-secondary" id="share-btn">Share link</button>
+            </div>
+
+            <div class="related-card" id="related-card" aria-label="Related Deskready tools">
+              <p class="related-eyebrow">Copied — Related Deskready prompts</p>
+              <div class="related-links">
+                <a class="related-link" href="../tax/">
+                  <strong>Tax Prompt Generator</strong>
+                  <span>Research memos, client replies &amp; deductions &rarr;</span>
+                </a>
+                <a class="related-link" href="../audit/">
+                  <strong>Audit Prompt Generator</strong>
+                  <span>Risk assessments, testing plans &amp; findings &rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="example-heading">
+      <div class="container">
+        <h2 id="example-heading">Example output</h2>
+        <p class="prose" style="margin-bottom:18px;">Sample excerpt generated by ChatGPT or Claude from the default <strong>Month-End Close Checklist Prompt</strong> above:</p>
+        <div class="sample-output">
+          <div class="sample-label">Sample AI Response · 5-Day SaaS Month-End Close Schedule (Excerpt)</div>
+          <p><strong>Day -1 (Pre-Close):</strong> Send vendor cut-off reminder to Marketing &amp; Engineering leads for unbilled services over $2,500; lock Ramp corporate card coding deadline. <em>(Preparer: Staff Accountant · Reviewer: Senior Accountant)</em></p>
+          <p><strong>Day +1 (Cash &amp; Subledgers):</strong> Reconcile operating bank feeds and Stripe payout clearing accounts to $0 variance; export Rippling payroll register and post monthly commission true-up accrual. <em>(Preparer: Staff Accountant · Reviewer: Senior Accountant)</em></p>
+          <p><strong>Day +2 (Revenue &amp; Accruals):</strong> Tie Stripe billing report to NetSuite deferred revenue roll-forward (variance = $0); book marketing accrual log from confirmed vendor estimates with auto-reversal flagged for Day +1 of next month. <em>(Preparer: Senior Accountant · Reviewer: Controller)</em></p>
+          <p><strong>Day +3–5 (Intercompany &amp; Lock):</strong> Reconcile multi-currency intercompany balances, post FX remeasurement and eliminations, run P&amp;L flux review on variances &gt;$10k or &gt;10%, and obtain Controller lock sign-off.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="howto-heading">
+      <div class="container">
+        <h2 id="howto-heading">How to use this prompt generator</h2>
+        <div class="prose">
+          <ol>
+            <li><strong>Pick the accounting workflow</strong> you need: Month-End Close Checklist, Variance Analysis Explanation, Journal Entry Review, or Financial Statement Summary for Non-Finance Managers.</li>
+            <li><strong>Customize the inputs</strong> with your accounting basis, ERP stack, rounded numbers, and operational drivers—avoiding raw customer names or confidential GL exports.</li>
+            <li><strong>Choose Concise or Detailed</strong> in Advanced Options, and switch to Claude XML if you prefer structured XML boundaries for technical reviews.</li>
+            <li><strong>Copy into ChatGPT or Claude</strong>, then tie out every figure and accounting conclusion against your actual trial balance and accounting policy before finalizing.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="variants-heading">
+      <div class="container">
+        <h2 id="variants-heading">Prompt variants explained</h2>
+        <div class="variants-grid">
+          <div class="variant-info">
+            <h3>Month-End Close Checklist Prompt</h3>
+            <p>Generates a day-by-day close calendar with preparer/reviewer separation, explicit tie-out criteria, and targeted fixes for close bottlenecks.</p>
+          </div>
+          <div class="variant-info">
+            <h3>Variance Analysis Explanation</h3>
+            <p>Converts raw budget-vs-actual deltas into quantified driver bridges distinguishing volume, rate, timing, and one-time accruals.</p>
+          </div>
+          <div class="variant-info">
+            <h3>Journal Entry Review</h3>
+            <p>Applies a five-point controller check covering classification, capitalization, cut-off, auto-reversal risk, and audit-trail documentation.</p>
+          </div>
+          <div class="variant-info">
+            <h3>Financial Statement Summary for Non-Finance Managers</h3>
+            <p>Translates P&amp;L, gross margin, and cash flow dynamics into jargon-free takeaways and concrete actions for operational leaders.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="tips-heading">
+      <div class="container">
+        <h2 id="tips-heading">Tips for better results</h2>
+        <div class="prose">
+          <ul>
+            <li><strong>Supply the dollar bridge up front.</strong> For variance narratives, listing each driver's approximate dollar impact prevents the model from guessing or padding with generic filler.</li>
+            <li><strong>Keep sensitive entity data anonymized.</strong> Use rounded figures or placeholders such as <code>[Entity A]</code> before pasting into external AI tools, then restore exact numbers locally.</li>
+            <li><strong>Always verify technical judgments and arithmetic.</strong> Language models draft clear checklists and narratives quickly, but your team must independently verify GAAP/IFRS treatment and trial-balance tie-outs.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="faq-heading">
+      <div class="container">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Should I paste raw general ledger exports or proprietary financials into AI tools?</h3>
+            <p>No. Although Deskready runs 100% locally in your browser, you will paste the prompt into ChatGPT or Claude. Use rounded figures, percentages, or placeholders like <code>[Entity A]</code> and insert exact numbers inside your internal workbook.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can these accounting prompts handle both US GAAP and IFRS workflows?</h3>
+            <p>Yes. Each relevant variant lets you select or enter your accounting framework (US GAAP, IFRS, or lean accrual) so terminology, capitalization checks, and close steps match your reporting basis.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How does the Variance Analysis prompt avoid vague commentary?</h3>
+            <p>It explicitly bans circular phrases like "expenses rose due to higher spend" and forces the output to reconcile the headline delta across volume, rate, one-time, and timing drivers.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does ChatGPT or Claude verify math and accounting standards automatically?</h3>
+            <p>No. Always treat AI output as a structured draft or review aid—tie every figure back to your general ledger and confirm technical accounting treatment against authoritative guidance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclosure">
+        <strong>Disclosure:</strong> Deskready prompt tools are free and run locally in your browser. Our <a href="../../headshots/">AI Headshot Comparison</a> includes clearly labeled affiliate links. <a href="../../affiliate-disclosure/">Read our affiliate disclosure</a>.
+      </div>
+      <div class="footer-row">
+        <div class="footer-links">
+          <a href="../../">Home</a>
+          <a href="../">All Prompts</a>
+          <a href="../tax/">Tax</a>
+          <a href="../audit/">Audit</a>
+          <a href="../email/">Work Email</a>
+          <a href="../meeting-agenda/">Meeting Agenda</a>
+          <a href="../../headshots/">AI Headshots</a>
+          <a href="../../about/">About</a>
+          <a href="../../affiliate-disclosure/">Affiliate Disclosure</a>
+          <a href="../../privacy/">Privacy</a>
+        </div>
+        <span class="footer-meta">Last updated: Dec 29, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var scenario = JSON.parse(document.getElementById('scenario').textContent);
+      var state = {
+        variantId: scenario.defaultVariant,
+        model: 'chatgpt',
+        depth: 'concise',
+        clarify: false,
+        values: {}
+      };
+
+      var variantBar = document.getElementById('variant-bar');
+      var variantSummary = document.getElementById('variant-summary');
+      var formEl = document.getElementById('prompt-form');
+      var previewEl = document.getElementById('preview-output');
+      var modelPill = document.getElementById('model-pill');
+      var wordCountEl = document.getElementById('word-count');
+      var copyBtn = document.getElementById('copy-btn');
+      var shareBtn = document.getElementById('share-btn');
+      var resetBtn = document.getElementById('reset-btn');
+      var clarifyCheck = document.getElementById('opt-clarify');
+      var relatedCard = document.getElementById('related-card');
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      function getVariant(id) {
+        for (var i = 0; i < scenario.variants.length; i++) {
+          if (scenario.variants[i].id === id) return scenario.variants[i];
+        }
+        return scenario.variants[0];
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function initDefaults(variant, overwrite) {
+        if (!state.values[variant.id]) state.values[variant.id] = {};
+        variant.fields.forEach(function (f) {
+          if (overwrite || typeof state.values[variant.id][f.id] === 'undefined') {
+            state.values[variant.id][f.id] = f.defaultValue;
+          }
+        });
+      }
+
+      function getFieldVal(variant, field) {
+        var map = state.values[variant.id] || {};
+        var raw = typeof map[field.id] === 'string' ? map[field.id].trim() : '';
+        return raw.length ? raw : field.defaultValue;
+      }
+
+      function interpolate(template, variant, asHtml) {
+        var fieldMap = {};
+        variant.fields.forEach(function (f) { fieldMap[f.id] = f; });
+        if (!asHtml) {
+          return template.replace(/\{\{(\w+)\}\}/g, function (_, key) {
+            return fieldMap[key] ? getFieldVal(variant, fieldMap[key]) : '';
+          });
+        }
+        var out = '';
+        var lastIndex = 0;
+        var re = /\{\{(\w+)\}\}/g;
+        var m;
+        while ((m = re.exec(template)) !== null) {
+          out += escapeHtml(template.slice(lastIndex, m.index));
+          var val = fieldMap[m[1]] ? getFieldVal(variant, fieldMap[m[1]]) : '';
+          out += '<mark class="var-mark">' + escapeHtml(val) + '</mark>';
+          lastIndex = re.lastIndex;
+        }
+        out += escapeHtml(template.slice(lastIndex));
+        return out;
+      }
+
+      function buildPrompt(asHtml) {
+        var v = getVariant(state.variantId);
+        var sections = [
+          { key: 'role', title: 'Role', body: v.sections.role },
+          { key: 'context', title: 'Context', body: v.sections.context },
+          { key: 'objective', title: 'Objective', body: v.sections.objective },
+          { key: 'constraints', title: 'Constraints', body: v.sections.constraints[state.depth] },
+          { key: 'output_format', title: 'Output Format', body: v.sections.outputFormat[state.depth] }
+        ];
+
+        if (state.clarify) {
+          sections.push({
+            key: 'clarifying_questions',
+            title: 'Before You Draft',
+            body: 'If any critical detail is missing or ambiguous, ask up to 3 concise clarifying questions first and wait for my answers. Otherwise, proceed directly to the draft.'
+          });
+        }
+
+        return sections.map(function (sec) {
+          var content = interpolate(sec.body, v, asHtml);
+          if (state.model === 'claude') {
+            var openTag = '<' + sec.key + '>';
+            var closeTag = '</' + sec.key + '>';
+            if (asHtml) {
+              return escapeHtml(openTag) + '\n' + content + '\n' + escapeHtml(closeTag);
+            }
+            return openTag + '\n' + content + '\n' + closeTag;
+          } else {
+            var heading = '## ' + sec.title;
+            return (asHtml ? escapeHtml(heading) : heading) + '\n' + content;
+          }
+        }).join('\n\n');
+      }
+
+      function renderPreview() {
+        var plain = buildPrompt(false);
+        var html = buildPrompt(true);
+        previewEl.innerHTML = html;
+        var words = plain.trim() ? plain.trim().split(/\s+/).length : 0;
+        wordCountEl.textContent = words + ' words';
+        modelPill.textContent = state.model === 'claude' ? 'Claude · XML' : 'ChatGPT · Markdown';
+      }
+
+      function renderVariants() {
+        variantBar.innerHTML = '';
+        scenario.variants.forEach(function (v) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'variant-chip' + (v.id === state.variantId ? ' is-active' : '');
+          btn.textContent = v.label;
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', v.id === state.variantId ? 'true' : 'false');
+          btn.addEventListener('click', function () {
+            state.variantId = v.id;
+            initDefaults(v, false);
+            renderVariants();
+            renderForm();
+            renderPreview();
+          });
+          variantBar.appendChild(btn);
+        });
+      }
+
+      function renderForm() {
+        var v = getVariant(state.variantId);
+        initDefaults(v, false);
+        variantSummary.textContent = v.summary;
+        formEl.innerHTML = '';
+
+        v.fields.forEach(function (f) {
+          var group = document.createElement('div');
+          group.className = 'field-group';
+
+          var label = document.createElement('label');
+          label.className = 'field-label';
+          label.setAttribute('for', 'field-' + f.id);
+          label.innerHTML = '<span>' + escapeHtml(f.label) + '</span>' +
+            (f.hint ? '<span class="field-hint">' + escapeHtml(f.hint) + '</span>' : '');
+          group.appendChild(label);
+
+          var input;
+          var curVal = state.values[v.id][f.id];
+          if (f.type === 'textarea') {
+            input = document.createElement('textarea');
+            input.className = 'field-textarea';
+            input.rows = 3;
+            input.value = curVal;
+            input.placeholder = f.defaultValue;
+          } else if (f.type === 'select') {
+            input = document.createElement('select');
+            input.className = 'field-select';
+            f.options.forEach(function (opt) {
+              var o = document.createElement('option');
+              o.value = opt;
+              o.textContent = opt;
+              if (opt === curVal) o.selected = true;
+              input.appendChild(o);
+            });
+          } else {
+            input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'field-input';
+            input.value = curVal;
+            input.placeholder = f.defaultValue;
+          }
+          input.id = 'field-' + f.id;
+          input.addEventListener('input', function () {
+            state.values[v.id][f.id] = input.value;
+            renderPreview();
+          });
+          input.addEventListener('change', function () {
+            state.values[v.id][f.id] = input.value;
+            renderPreview();
+          });
+          group.appendChild(input);
+          formEl.appendChild(group);
+        });
+      }
+
+      function syncAdvancedUI() {
+        Array.prototype.slice.call(document.querySelectorAll('[data-model]')).forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-model') === state.model);
+        });
+        Array.prototype.slice.call(document.querySelectorAll('[data-depth]')).forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-depth') === state.depth);
+        });
+        clarifyCheck.checked = state.clarify;
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-show');
+        }, 2600);
+      }
+
+      function copyText(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onDone, function () {
+            fallbackCopy(text, onDone);
+          });
+        } else {
+          fallbackCopy(text, onDone);
+        }
+      }
+
+      function fallbackCopy(text, onDone) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        onDone();
+      }
+
+      function serializeHash() {
+        var v = getVariant(state.variantId);
+        var params = new URLSearchParams();
+        params.set('v', state.variantId);
+        params.set('m', state.model);
+        params.set('d', state.depth);
+        if (state.clarify) params.set('q', '1');
+        v.fields.forEach(function (f) {
+          var val = state.values[v.id][f.id];
+          if (typeof val === 'string' && val !== f.defaultValue) {
+            params.set('f_' + f.id, val);
+          }
+        });
+        return '#' + params.toString();
+      }
+
+      function loadFromHash() {
+        var raw = (window.location.hash || '').replace(/^#/, '');
+        if (!raw) return;
+        try {
+          var params = new URLSearchParams(raw);
+          var vParam = params.get('v');
+          if (vParam && scenario.variants.some(function (x) { return x.id === vParam; })) {
+            state.variantId = vParam;
+          }
+          var mParam = params.get('m');
+          if (mParam === 'chatgpt' || mParam === 'claude') state.model = mParam;
+          var dParam = params.get('d');
+          if (dParam === 'concise' || dParam === 'detailed') state.depth = dParam;
+          state.clarify = params.get('q') === '1';
+
+          var v = getVariant(state.variantId);
+          initDefaults(v, false);
+          v.fields.forEach(function (f) {
+            if (params.has('f_' + f.id)) {
+              state.values[v.id][f.id] = params.get('f_' + f.id);
+            }
+          });
+        } catch (e) {}
+      }
+
+      Array.prototype.slice.call(document.querySelectorAll('[data-model]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.model = btn.getAttribute('data-model');
+          syncAdvancedUI();
+          renderPreview();
+        });
+      });
+
+      Array.prototype.slice.call(document.querySelectorAll('[data-depth]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.depth = btn.getAttribute('data-depth');
+          syncAdvancedUI();
+          renderPreview();
+        });
+      });
+
+      clarifyCheck.addEventListener('change', function () {
+        state.clarify = clarifyCheck.checked;
+        renderPreview();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        var v = getVariant(state.variantId);
+        initDefaults(v, true);
+        renderForm();
+        renderPreview();
+        showToast('Defaults restored');
+      });
+
+      copyBtn.addEventListener('click', function () {
+        copyText(buildPrompt(false), function () {
+          showToast('Prompt copied to clipboard');
+          relatedCard.classList.add('is-visible');
+        });
+      });
+
+      shareBtn.addEventListener('click', function () {
+        var hash = serializeHash();
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', hash);
+        } else {
+          window.location.hash = hash;
+        }
+        var shareUrl = window.location.href;
+        copyText(shareUrl, function () {
+          showToast('Share link copied (saved in URL hash)');
+        });
+      });
+
+      window.addEventListener('hashchange', function () {
+        loadFromHash();
+        syncAdvancedUI();
+        renderVariants();
+        renderForm();
+        renderPreview();
+      });
+
+      initDefaults(getVariant(state.variantId), false);
+      loadFromHash();
+      syncAdvancedUI();
+      renderVariants();
+      renderForm();
+      renderPreview();
+    })();
+  </script>
+</body>
+</html>
