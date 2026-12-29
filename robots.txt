@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joellin7272.github.io/deskready/sitemap.xml

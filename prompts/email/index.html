@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Work Email Prompt Generator for ChatGPT &amp; Claude (Free) — Deskready</title>
+  <meta name="description" content="Free Work Email Prompt Generator for ChatGPT &amp; Claude. Build follow-ups, delay notices, pushback, and executive updates locally. No sign-up.">
+  <link rel="canonical" href="https://joellin7272.github.io/deskready/prompts/email/">
+  <meta property="og:title" content="Work Email Prompt Generator for ChatGPT &amp; Claude (Free) — Deskready">
+  <meta property="og:description" content="Generate structured, send-ready prompts for workplace follow-ups, delay notices, scope pushback, and executive updates. Runs 100% locally.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://joellin7272.github.io/deskready/prompts/email/">
+  <meta property="og:site_name" content="Deskready">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6F3EA;
+      --card: #FFFDF7;
+      --ink: #202522;
+      --ink-soft: #4A544E;
+      --sage: #84958A;
+      --rule: #E5E0D2;
+      --marker: #B9DC54;
+      --deep: #2F4A3E;
+      --deep-hover: #23382F;
+      --radius: 4px;
+      --radius-lg: 6px;
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    .site-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 60px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-stamp {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; background: var(--deep); color: var(--card);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500; border-radius: 3px;
+    }
+    .brand-name { font-family: var(--font-serif); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+    .site-nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .site-nav a { text-decoration: none; color: var(--ink-soft); font-size: 15px; font-weight: 500; }
+    .site-nav a:hover { color: var(--ink); }
+
+    .breadcrumb {
+      padding: 16px 0 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sage);
+    }
+    .breadcrumb a { color: var(--ink-soft); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--ink); text-decoration: underline; }
+
+    .page-intro { padding: 14px 0 24px; }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.8vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+    .intro-copy {
+      max-width: 72ch;
+      color: var(--ink-soft);
+      font-size: 16px;
+      margin: 0;
+    }
+
+    /* Generator Workspace */
+    .workspace-section {
+      padding: 0 0 48px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .variant-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .variant-chip {
+      padding: 8px 14px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .variant-chip:hover { border-color: var(--ink); color: var(--ink); }
+    .variant-chip.is-active {
+      background: var(--deep);
+      border-color: var(--deep);
+      color: var(--card);
+    }
+
+    .gen-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .panel-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+    .text-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sage);
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .text-btn:hover { color: var(--ink); }
+
+    .variant-desc {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin: -6px 0 18px;
+    }
+    .field-group { margin-bottom: 15px; }
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+    .field-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--sage);
+    }
+    .field-input, .field-textarea, .field-select {
+      width: 100%;
+      padding: 9px 11px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .field-textarea { resize: vertical; min-height: 70px; }
+    .field-input:focus, .field-textarea:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--deep);
+      background: var(--card);
+    }
+
+    /* Advanced collapsible */
+    .advanced-box {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+    .advanced-box summary {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--deep);
+      cursor: pointer;
+      user-select: none;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .advanced-box summary::-webkit-details-marker { display: none; }
+    .advanced-box summary::after { content: "+"; font-size: 15px; }
+    .advanced-box[open] summary::after { content: "−"; }
+    .advanced-body {
+      padding-top: 14px;
+      display: grid;
+      gap: 14px;
+    }
+    .opt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .opt-label { font-size: 14px; font-weight: 500; color: var(--ink); }
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .seg-btn {
+      padding: 6px 12px;
+      border: 0;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .seg-btn + .seg-btn { border-left: 1px solid var(--rule); }
+    .seg-btn.is-active { background: var(--deep); color: var(--card); }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .check-row input { margin-top: 4px; accent-color: var(--deep); }
+
+    /* Preview Pane */
+    .preview-panel { position: sticky; top: 76px; }
+    .preview-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--sage);
+    }
+    .model-pill {
+      padding: 2px 7px;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      color: var(--ink-soft);
+      background: var(--paper);
+    }
+    .preview-output {
+      margin: 0;
+      padding: 18px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+    /* Marker #B9DC54 used ONLY for highlighted variables in live preview */
+    .var-mark {
+      background: var(--marker);
+      color: var(--ink);
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--deep);
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--deep); color: var(--card); flex: 1; min-width: 170px; }
+    .btn-primary:hover { background: var(--deep-hover); }
+    .btn-secondary { background: var(--card); color: var(--deep); }
+    .btn-secondary:hover { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+
+    .related-card {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      background: var(--paper);
+      border: 1px solid var(--deep);
+      border-radius: var(--radius);
+    }
+    .related-card.is-visible { display: block; }
+    .related-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--deep);
+      margin: 0 0 8px;
+    }
+    .related-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .related-link {
+      display: block;
+      padding: 10px 12px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 14px;
+    }
+    .related-link:hover { border-color: var(--deep); }
+    .related-link span { display: block; font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
+
+    /* Editorial SEO Sections */
+    .editorial-section {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 2.8vw, 30px);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      font-weight: 600;
+      margin: 0 0 16px;
+    }
+    .prose { max-width: 76ch; color: var(--ink-soft); }
+    .prose p { margin: 0 0 14px; }
+    .prose ol, .prose ul { margin: 0 0 14px; padding-left: 20px; }
+    .prose li { margin-bottom: 8px; }
+
+    .sample-output {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      max-width: 76ch;
+    }
+    .sample-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sage);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .sample-output p { margin: 0 0 12px; font-size: 15px; }
+    .sample-output p:last-child { margin-bottom: 0; }
+
+    .variants-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 900px;
+    }
+    .variant-info {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .variant-info h3 { font-family: var(--font-serif); font-size: 18px; margin: 0 0 6px; }
+    .variant-info p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
+    .faq-list { display: grid; gap: 12px; max-width: 76ch; }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .faq-item h3 { font-family: var(--font-serif); font-size: 18px; margin: 0 0 6px; }
+    .faq-item p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: var(--card);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 80;
+    }
+    .toast.is-show { opacity: 1; transform: translateY(0); }
+
+    .site-footer { padding: 36px 0 48px; font-size: 14px; color: var(--ink-soft); }
+    .footer-disclosure {
+      padding: 14px 16px; background: var(--card); border: 1px solid var(--rule);
+      border-radius: var(--radius); margin-bottom: 22px; font-size: 13.5px;
+    }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { text-decoration: none; color: var(--ink-soft); }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    .footer-meta { font-family: var(--font-mono); font-size: 12px; color: var(--sage); }
+
+    @media (max-width: 860px) {
+      .gen-grid, .variants-grid, .related-links { grid-template-columns: 1fr; }
+      .preview-panel { position: static; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Work Email Prompt Generator",
+        "url": "https://joellin7272.github.io/deskready/prompts/email/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free structured AI prompt generator for work emails including follow-ups, delay notices, scope pushback, and executive updates."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://joellin7272.github.io/deskready/" },
+          { "@type": "ListItem", "position": 2, "name": "Prompts", "item": "https://joellin7272.github.io/deskready/prompts/" },
+          { "@type": "ListItem", "position": 3, "name": "Work Email", "item": "https://joellin7272.github.io/deskready/prompts/email/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why use a structured prompt instead of asking ChatGPT to write an email directly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One-line email prompts force the model to guess your relationship with the recipient, acceptable word count, and tone boundaries, which leads to stiff clichés like 'I hope this email finds you well.' Structured prompts eliminate filler on the first draft."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between the ChatGPT and Claude output toggle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The ChatGPT option formats sections with clean Markdown headings, while the Claude option wraps each section in semantic XML tags such as <role>, <context>, and <constraints>, which Claude follows with high precision."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I copy a prompt without filling out every field?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every field ships with a realistic workplace default so you can copy immediately to test the structure, or edit only the details that apply to your situation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Share link work without an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Share link stores your selected variant, options, and field text inside the URL hash fragment. Nothing is uploaded to a server; whoever opens the link restores the exact form state in their browser."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="Deskready home">
+        <span class="brand-stamp" aria-hidden="true">DR</span>
+        <span class="brand-name">Deskready</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../">Prompts</a>
+        <a href="../../headshots/">Headshots</a>
+        <a href="../../headshots/linkedin-photo-cropper/">LinkedIn Cropper</a>
+        <a href="../../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <script type="application/json" id="scenario">
+    {
+      "id": "email",
+      "title": "Work Email Prompt Generator",
+      "defaultVariant": "followup",
+      "variants": [
+        {
+          "id": "followup",
+          "label": "Follow-up After No Reply",
+          "summary": "Re-engage a silent stakeholder or client with a low-friction next step—without sounding passive-aggressive.",
+          "fields": [
+            {
+              "id": "recipient",
+              "label": "Recipient & relationship",
+              "type": "text",
+              "hint": "Title + how well you know them",
+              "defaultValue": "Director of Operations at a mid-market client (warm relationship, met twice)"
+            },
+            {
+              "id": "context",
+              "label": "Previous thread & timing",
+              "type": "textarea",
+              "hint": "What you sent and how long ago",
+              "defaultValue": "Sent the revised Q2 onboarding SOW and pricing options 6 business days ago; no reply yet."
+            },
+            {
+              "id": "cta",
+              "label": "Desired outcome / next step",
+              "type": "text",
+              "hint": "One concrete action",
+              "defaultValue": "Confirm whether they want Option A or B by Thursday 3 PM so we can hold their May 4 kickoff slot"
+            },
+            {
+              "id": "value_add",
+              "label": "Helpful angle or easy out",
+              "type": "text",
+              "hint": "Gives them a frictionless reply path",
+              "defaultValue": "Offer a 10-minute call tomorrow or a quick one-word reply if timelines shifted to June"
+            },
+            {
+              "id": "tone",
+              "label": "Tone & voice",
+              "type": "select",
+              "options": [
+                "Calm, collegial, and direct",
+                "Warm and collaborative",
+                "Crisp executive (minimal small talk)",
+                "Firm but polite"
+              ],
+              "defaultValue": "Calm, collegial, and direct"
+            },
+            {
+              "id": "length",
+              "label": "Max length",
+              "type": "select",
+              "options": [
+                "Under 90 words",
+                "Under 130 words",
+                "Under 180 words"
+              ],
+              "defaultValue": "Under 130 words"
+            }
+          ],
+          "sections": {
+            "role": "Act as a senior client-facing account lead who writes high-response workplace follow-ups that respect busy schedules and never sound needy or passive-aggressive.",
+            "context": "Recipient: {{recipient}}.\nThread history: {{context}}.\nOptional reply path / easy out: {{value_add}}.",
+            "objective": "Write a follow-up email that prompts a fast decision or clear status reply to achieve this outcome: {{cta}}.",
+            "constraints": {
+              "concise": "- Tone: {{tone}}.\n- Length: {{length}}.\n- Strictly avoid clichés such as \"Just circling back,\" \"Bumping this to the top of your inbox,\" \"Per my last email,\" or \"I hope this finds you well.\"\n- Make the email scannable on a phone screen (short paragraphs, max 2–3 sentences each).\n- End with one specific, low-friction call to action.",
+              "detailed": "- Tone: {{tone}}.\n- Length: {{length}}.\n- Strictly avoid passive-aggressive or generic openers (\"Just checking in,\" \"Bumping this up,\" \"I hope you're having a great week\").\n- Anchor the message around the recipient's benefit (protecting their timeline/slot), not the sender's impatience.\n- Include a graceful exit ramp so the recipient can reply with a single sentence if priorities changed.\n- Use crisp, active verbs and keep paragraphs under 3 lines for mobile readability."
+            },
+            "outputFormat": {
+              "concise": "1. Two subject line options (under 7 words each, no fake \"Re:\" prefix).\n2. One ready-to-send email body.",
+              "detailed": "1. Three subject line options (direct, timeline-focused, and soft nudge).\n2. Primary ready-to-send email draft.\n3. One ultra-short 3-sentence fallback version for a mobile quick reply.\n4. A 2-bullet note explaining why the framing encourages a fast response."
+            }
+          }
+        },
+        {
+          "id": "delay",
+          "label": "Deliver Bad News / Delay",
+          "summary": "Communicate a missed deadline or project setback early with accountability and a concrete recovery plan.",
+          "fields": [
+            {
+              "id": "recipient",
+              "label": "Recipient & relationship",
+              "type": "text",
+              "hint": "Who is affected",
+              "defaultValue": "VP of Marketing (enterprise retainer stakeholder)"
+            },
+            {
+              "id": "context",
+              "label": "What happened & impact",
+              "type": "textarea",
+              "hint": "Plain facts—no excuses",
+              "defaultValue": "Final QA on the checkout migration uncovered a tax-calculation edge case for EU orders. Moving production launch from May 12 to May 19 to prevent billing errors."
+            },
+            {
+              "id": "mitigation",
+              "label": "Recovery plan & new dates",
+              "type": "textarea",
+              "hint": "What is already underway",
+              "defaultValue": "Patch is in code review today; re-testing finishes May 15; staging UAT sign-off on May 16; launch May 19 at 9 AM EST. Campaign landing pages remain on schedule."
+            },
+            {
+              "id": "cta",
+              "label": "Decision or confirmation needed",
+              "type": "text",
+              "hint": "What you need from them",
+              "defaultValue": "Confirm May 19 launch window works with paid media schedule, or flag if we should sync for 15 minutes today"
+            },
+            {
+              "id": "tone",
+              "label": "Tone & voice",
+              "type": "select",
+              "options": [
+                "Accountable, calm, and solution-first",
+                "Formal and executive",
+                "Transparent and empathetic"
+              ],
+              "defaultValue": "Accountable, calm, and solution-first"
+            }
+          ],
+          "sections": {
+            "role": "Act as a seasoned delivery director who handles project delays and setbacks with calm ownership, clear milestones, and zero defensive language.",
+            "context": "Recipient: {{recipient}}.\nSituation and impact: {{context}}.\nRecovery plan and updated schedule: {{mitigation}}.",
+            "objective": "Deliver the schedule change clearly in the first two sentences, preserve stakeholder trust through concrete dates, and get this confirmation: {{cta}}.",
+            "constraints": {
+              "concise": "- Tone: {{tone}}.\n- Lead with the bottom line (BLUF)—do not bury the new date in paragraph three.\n- Own the delay plainly without over-apologizing, blaming third parties, or using \"I sincerely apologize for any inconvenience.\"\n- Keep under 170 words using a short bulleted timeline.",
+              "detailed": "- Tone: {{tone}}.\n- Open immediately with the updated date and why the call protects the recipient's business outcome.\n- Separate what is unaffected from what is moving so the recipient sees scope control.\n- Own the issue plainly—no defensive hedging, blame shifting, or hollow filler apologies.\n- Present revised milestones as clean bullets with exact dates and owners, under 210 words."
+            },
+            "outputFormat": {
+              "concise": "1. Two transparent subject lines (clearly signaling schedule update without causing alarm).\n2. Ready-to-send email body with bulleted revised dates.",
+              "detailed": "1. Two clear subject lines.\n2. Ready-to-send email draft (BLUF opening, bulleted recovery timeline, single closing ask).\n3. Two likely stakeholder follow-up questions and concise 1-sentence talking points to prepare."
+            }
+          }
+        },
+        {
+          "id": "pushback",
+          "label": "Say No / Push Back",
+          "summary": "Decline an out-of-scope request or unrealistic deadline by framing trade-offs constructively.",
+          "fields": [
+            {
+              "id": "recipient",
+              "label": "Recipient & relationship",
+              "type": "text",
+              "hint": "Manager, peer, or client",
+              "defaultValue": "Head of Sales (cross-functional executive peer)"
+            },
+            {
+              "id": "request",
+              "label": "Request you need to decline or reshape",
+              "type": "textarea",
+              "hint": "What they asked for",
+              "defaultValue": "Asked Analytics to build a custom regional pipeline dashboard by Friday morning for an ad-hoc QBR deck."
+            },
+            {
+              "id": "tradeoff",
+              "label": "Real constraint / trade-off",
+              "type": "textarea",
+              "hint": "What gets displaced if you say yes",
+              "defaultValue": "Our two analysts are locked on the board revenue audit due Thursday; pulling them off would delay the CFO's numbers."
+            },
+            {
+              "id": "alternative",
+              "label": "Constructive alternative you can offer",
+              "type": "text",
+              "hint": "Give them a workable path",
+              "defaultValue": "Share the existing territory CSV export by Thursday noon for the QBR, then build the automated dashboard next Wednesday"
+            },
+            {
+              "id": "tone",
+              "label": "Tone & voice",
+              "type": "select",
+              "options": [
+                "Collaborative, clear, and firm",
+                "Executive and trade-off focused",
+                "Diplomatic and supportive"
+              ],
+              "defaultValue": "Collaborative, clear, and firm"
+            }
+          ],
+          "sections": {
+            "role": "Act as a senior cross-functional leader skilled at protecting team focus while keeping strong peer relationships through transparent trade-off framing.",
+            "context": "Recipient: {{recipient}}.\nIncoming request: {{request}}.\nCurrent capacity / priority constraint: {{tradeoff}}.\nViable alternative: {{alternative}}.",
+            "objective": "Politely decline the original timeline/scope without ambiguity, explain the business trade-off neutrally, and pivot to the proposed alternative.",
+            "constraints": {
+              "concise": "- Tone: {{tone}}.\n- State clearly what cannot happen by the requested deadline—do not leave a soft \"maybe\" that creates false expectations.\n- Frame the reason around shared company priorities, not personal stress or busyness.\n- Keep under 150 words; avoid phrases like \"Unfortunately,\" \"To be honest,\" or \"We're slammed.\"",
+              "detailed": "- Tone: {{tone}}.\n- Acknowledge the goal behind the request in one brief clause so the recipient feels understood.\n- Deliver the boundary cleanly without over-explaining, apologizing excessively, or venting about workload.\n- Present the alternative as an actionable Option A / Option B trade-off if they want to escalate priority.\n- Keep under 180 words and avoid corporate filler."
+            },
+            "outputFormat": {
+              "concise": "1. One clear subject line.\n2. Ready-to-send email body.",
+              "detailed": "1. Two subject lines (collaborative vs. direct).\n2. Primary email draft ready to send.\n3. A 2-sentence Slack/Teams version in case this is better sent as a quick message first."
+            }
+          }
+        },
+        {
+          "id": "exec_update",
+          "label": "Executive Status Update",
+          "summary": "Give leadership a 30-second scannable update with BLUF status, key wins, risks, and decisions needed.",
+          "fields": [
+            {
+              "id": "recipient",
+              "label": "Audience",
+              "type": "text",
+              "hint": "Exec sponsor or leadership group",
+              "defaultValue": "COO and VP of Product (weekly sponsor update)"
+            },
+            {
+              "id": "project",
+              "label": "Initiative & current status",
+              "type": "text",
+              "hint": "Name + Green / Amber / Red",
+              "defaultValue": "Self-Serve Billing Rollout — AMBER (on track for June 2 launch, 1 vendor dependency)"
+            },
+            {
+              "id": "progress",
+              "label": "Key completed milestones",
+              "type": "textarea",
+              "hint": "2–3 concrete outcomes this period",
+              "defaultValue": "Completed Stripe webhook migration in staging; piloted invoice PDF flow with 14 beta accounts (0 critical bugs); support playbook drafted."
+            },
+            {
+              "id": "risks",
+              "label": "Top risks & mitigations",
+              "type": "textarea",
+              "hint": "Risk + owner + action",
+              "defaultValue": "Legal review of updated EU VAT terms is 3 days behind; Finance Ops escalated to external counsel with target sign-off Tuesday."
+            },
+            {
+              "id": "decision",
+              "label": "Decision or unblock needed",
+              "type": "text",
+              "hint": "Leave clear even if FYI only",
+              "defaultValue": "Approve launching US/CA cohorts on June 2 independently if EU VAT sign-off slips past Tuesday"
+            }
+          ],
+          "sections": {
+            "role": "Act as a Chief of Staff who writes crisp executive updates designed to be read in under 30 seconds by senior leaders.",
+            "context": "Audience: {{recipient}}.\nInitiative & status: {{project}}.\nProgress this period: {{progress}}.\nActive risks & mitigations: {{risks}}.",
+            "objective": "Summarize current progress, highlight the main risk with its mitigation, and secure a clear decision on: {{decision}}.",
+            "constraints": {
+              "concise": "- Strict BLUF structure: status + decision needed in the top 3 lines.\n- Use scannable bold labels (Status, Decision Needed, Highlights, Risks & Next Steps).\n- Cut background history the executives already know; stay under 180 words.",
+              "detailed": "- Strict BLUF executive memo format readable in 30–45 seconds.\n- Quantify impact wherever data is provided; never pad bullets with activity lists that lack outcomes.\n- Clearly separate \"Decisions Needed (with owner & deadline)\" from \"FYI Highlights\" and \"Risks + Mitigations.\"\n- Stay under 230 words; crisp, neutral, metric-oriented tone."
+            },
+            "outputFormat": {
+              "concise": "1. Standardized executive subject line format ([Status] Project — Date).\n2. Clean bulleted email body ready to paste.",
+              "detailed": "1. Standardized subject line ([AMBER/GREEN] Initiative — Decision Needed).\n2. Complete BLUF executive email body.\n3. A 3-line Slack summary version linking to the fuller update."
+            }
+          }
+        }
+      ]
+    }
+    </script>
+
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Home</a> / <a href="../">Prompts</a> / <span>Work Email</span>
+      </nav>
+
+      <div class="page-intro">
+        <h1>Work Email Prompt Generator</h1>
+        <p class="intro-copy">Build structured, send-ready prompts for tough workplace emails—follow-ups, project delays, scope pushback, and executive updates. Pick a scenario, tweak any detail (or keep the defaults), and copy a prompt formatted for ChatGPT or Claude.</p>
+      </div>
+    </div>
+
+    <section class="workspace-section" aria-label="Work Email Prompt Generator Tool">
+      <div class="container">
+        <div class="variant-bar" id="variant-bar" role="tablist" aria-label="Email scenario variants"></div>
+
+        <div class="gen-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">1. Customize fields</h2>
+              <button type="button" class="text-btn" id="reset-btn">Reset defaults</button>
+            </div>
+            <p class="variant-desc" id="variant-summary"></p>
+            <form id="prompt-form" novalidate></form>
+
+            <details class="advanced-box" id="advanced-box">
+              <summary>Advanced options (Model, Detail, Clarifying Qs)</summary>
+              <div class="advanced-body">
+                <div class="opt-row">
+                  <span class="opt-label">Target model format</span>
+                  <div class="segmented" role="group" aria-label="Target model format">
+                    <button type="button" class="seg-btn is-active" data-model="chatgpt">ChatGPT</button>
+                    <button type="button" class="seg-btn" data-model="claude">Claude (XML)</button>
+                  </div>
+                </div>
+                <div class="opt-row">
+                  <span class="opt-label">Prompt depth</span>
+                  <div class="segmented" role="group" aria-label="Prompt depth">
+                    <button type="button" class="seg-btn is-active" data-depth="concise">Concise</button>
+                    <button type="button" class="seg-btn" data-depth="detailed">Detailed</button>
+                  </div>
+                </div>
+                <label class="check-row">
+                  <input type="checkbox" id="opt-clarify">
+                  <span>Ask up to 3 clarifying questions before drafting if key context is missing</span>
+                </label>
+              </div>
+            </details>
+          </div>
+
+          <div class="panel preview-panel">
+            <div class="panel-head">
+              <h2 class="panel-title">2. Live prompt preview</h2>
+              <div class="preview-meta">
+                <span class="model-pill" id="model-pill">ChatGPT · Markdown</span>
+                <span id="word-count">0 words</span>
+              </div>
+            </div>
+            <pre class="preview-output" id="preview-output" aria-live="polite"></pre>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" id="copy-btn">Copy prompt</button>
+              <button type="button" class="btn btn-secondary" id="share-btn">Share link</button>
+            </div>
+
+            <div class="related-card" id="related-card" aria-label="Related Deskready tools">
+              <p class="related-eyebrow">Copied — Related Deskready prompts</p>
+              <div class="related-links">
+                <a class="related-link" href="../meeting-agenda/">
+                  <strong>Meeting Agenda Generator</strong>
+                  <span>Timeboxed decision &amp; kickoff agendas &rarr;</span>
+                </a>
+                <a class="related-link" href="../performance-review/">
+                  <strong>Performance Review Generator</strong>
+                  <span>Evidence-based manager &amp; self-reviews &rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="example-heading">
+      <div class="container">
+        <h2 id="example-heading">Example output</h2>
+        <p class="prose" style="margin-bottom:18px;">Here is the kind of crisp, cliché-free email ChatGPT or Claude generates from the default <strong>Follow-up After No Reply</strong> prompt above:</p>
+        <div class="sample-output">
+          <div class="sample-label">Sample AI Response · Follow-up After No Reply</div>
+          <p><strong>Subject options:</strong> Q2 onboarding SOW — holding May 4 slot / Quick check on May 4 kickoff</p>
+          <p>Hi [Name],</p>
+          <p>Following up on the revised Q2 onboarding SOW and pricing options from last week. We are holding the May 4 kickoff slot for your team—could you confirm whether Option A or Option B fits better by Thursday at 3 PM?</p>
+          <p>If timelines have shifted toward June, a quick one-word reply ("June") is plenty and I will update our schedule. Happy to jump on a 10-minute call tomorrow if you want to walk through either option.</p>
+          <p>Best,<br>[Your Name]</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="howto-heading">
+      <div class="container">
+        <h2 id="howto-heading">How to use this prompt generator</h2>
+        <div class="prose">
+          <ol>
+            <li><strong>Select the email variant</strong> that matches your situation: Follow-up, Delay / Bad News, Say No / Push Back, or Executive Update.</li>
+            <li><strong>Replace the default examples</strong> with your real recipient role, key dates, and single requested action—or copy the defaults as-is to test the structure.</li>
+            <li><strong>Open Advanced options</strong> if you want Claude XML tags instead of ChatGPT Markdown, a more detailed multi-version output, or a pre-draft clarifying-question step.</li>
+            <li><strong>Click Copy prompt</strong> and paste directly into ChatGPT or Claude, or use <strong>Share link</strong> to send a pre-filled template URL to a teammate.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="variants-heading">
+      <div class="container">
+        <h2 id="variants-heading">Prompt variants explained</h2>
+        <div class="variants-grid">
+          <div class="variant-info">
+            <h3>Follow-up After No Reply</h3>
+            <p>Eliminates passive-aggressive phrasing ("just circling back") and gives busy recipients a one-line exit ramp so they actually answer.</p>
+          </div>
+          <div class="variant-info">
+            <h3>Deliver Bad News / Delay</h3>
+            <p>Uses a BLUF opening and bulleted recovery dates so stakeholders see calm ownership rather than defensive apologies.</p>
+          </div>
+          <div class="variant-info">
+            <h3>Say No / Push Back</h3>
+            <p>Frames capacity limits around shared business priorities and immediately pairs a clear boundary with a workable alternative.</p>
+          </div>
+          <div class="variant-info">
+            <h3>Executive Status Update</h3>
+            <p>Structures weekly leadership notes into a 30-second scan covering RAG status, decisions needed, concrete outcomes, and mitigated risks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="tips-heading">
+      <div class="container">
+        <h2 id="tips-heading">Tips for better results</h2>
+        <div class="prose">
+          <ul>
+            <li><strong>Specify the relationship, not just the job title.</strong> "VP of Finance who prefers 5-bullet memos" yields far sharper tone control than "VP of Finance."</li>
+            <li><strong>Name one concrete ask with a deadline.</strong> Emails fail when they ask for three different things at once; pick the single decision that unblocks work.</li>
+            <li><strong>Sanitize confidential details before pasting into external AI tools.</strong> Use neutral placeholders like "[Client A]" or "$XXk" and fill exact numbers back in before hitting Send.</li>
+            <li><strong>Try Claude XML mode for nuanced pushback.</strong> Separating <code>&lt;context&gt;</code> from <code>&lt;constraints&gt;</code> keeps Claude tightly anchored to your tone guardrails.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="faq-heading">
+      <div class="container">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Why use a structured prompt instead of asking ChatGPT directly?</h3>
+            <p>One-line requests leave audience seniority, word count, and banned clichés unspecified—producing stiff corporate filler. Deskready's five-part brief locks in tone and structure up front.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What changes when I switch to Claude (XML)?</h3>
+            <p>Instead of Markdown headings, each section is wrapped in semantic XML tags (<code>&lt;role&gt;</code>, <code>&lt;context&gt;</code>, <code>&lt;objective&gt;</code>, <code>&lt;constraints&gt;</code>, <code>&lt;output_format&gt;</code>), which matches Anthropic's prompt engineering guidance.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I copy a prompt without filling out every field?</h3>
+            <p>Yes. Every field includes a realistic default value. Leave any field untouched or blank and the generator keeps a complete, copy-ready prompt.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How does Share link work privately?</h3>
+            <p>Your form state is encoded solely inside the URL hash fragment after <code>#</code>. Deskready has no backend database—nothing you type is ever sent to a server.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclosure">
+        <strong>Disclosure:</strong> Deskready prompt tools are free and run locally in your browser. Our <a href="../../headshots/">AI Headshot Comparison</a> includes clearly labeled affiliate links. <a href="../../affiliate-disclosure/">Read our affiliate disclosure</a>.
+      </div>
+      <div class="footer-row">
+        <div class="footer-links">
+          <a href="../../">Home</a>
+          <a href="../">All Prompts</a>
+          <a href="../meeting-agenda/">Meeting Agenda</a>
+          <a href="../performance-review/">Performance Review</a>
+          <a href="../../headshots/">AI Headshots</a>
+          <a href="../../headshots/linkedin-photo-cropper/">LinkedIn Cropper</a>
+          <a href="../../about/">About</a>
+          <a href="../../affiliate-disclosure/">Affiliate Disclosure</a>
+          <a href="../../privacy/">Privacy</a>
+        </div>
+        <span class="footer-meta">Last updated: Dec 29, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var scenario = JSON.parse(document.getElementById('scenario').textContent);
+      var state = {
+        variantId: scenario.defaultVariant,
+        model: 'chatgpt',
+        depth: 'concise',
+        clarify: false,
+        values: {}
+      };
+
+      var variantBar = document.getElementById('variant-bar');
+      var variantSummary = document.getElementById('variant-summary');
+      var formEl = document.getElementById('prompt-form');
+      var previewEl = document.getElementById('preview-output');
+      var modelPill = document.getElementById('model-pill');
+      var wordCountEl = document.getElementById('word-count');
+      var copyBtn = document.getElementById('copy-btn');
+      var shareBtn = document.getElementById('share-btn');
+      var resetBtn = document.getElementById('reset-btn');
+      var clarifyCheck = document.getElementById('opt-clarify');
+      var relatedCard = document.getElementById('related-card');
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      function getVariant(id) {
+        for (var i = 0; i < scenario.variants.length; i++) {
+          if (scenario.variants[i].id === id) return scenario.variants[i];
+        }
+        return scenario.variants[0];
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function initDefaults(variant, overwrite) {
+        if (!state.values[variant.id]) state.values[variant.id] = {};
+        variant.fields.forEach(function (f) {
+          if (overwrite || typeof state.values[variant.id][f.id] === 'undefined') {
+            state.values[variant.id][f.id] = f.defaultValue;
+          }
+        });
+      }
+
+      function getFieldVal(variant, field) {
+        var map = state.values[variant.id] || {};
+        var raw = typeof map[field.id] === 'string' ? map[field.id].trim() : '';
+        return raw.length ? raw : field.defaultValue;
+      }
+
+      function interpolate(template, variant, asHtml) {
+        var fieldMap = {};
+        variant.fields.forEach(function (f) { fieldMap[f.id] = f; });
+        if (!asHtml) {
+          return template.replace(/\{\{(\w+)\}\}/g, function (_, key) {
+            return fieldMap[key] ? getFieldVal(variant, fieldMap[key]) : '';
+          });
+        }
+        var out = '';
+        var lastIndex = 0;
+        var re = /\{\{(\w+)\}\}/g;
+        var m;
+        while ((m = re.exec(template)) !== null) {
+          out += escapeHtml(template.slice(lastIndex, m.index));
+          var val = fieldMap[m[1]] ? getFieldVal(variant, fieldMap[m[1]]) : '';
+          out += '<mark class="var-mark">' + escapeHtml(val) + '</mark>';
+          lastIndex = re.lastIndex;
+        }
+        out += escapeHtml(template.slice(lastIndex));
+        return out;
+      }
+
+      function buildPrompt(asHtml) {
+        var v = getVariant(state.variantId);
+        var sections = [
+          { key: 'role', title: 'Role', body: v.sections.role },
+          { key: 'context', title: 'Context', body: v.sections.context },
+          { key: 'objective', title: 'Objective', body: v.sections.objective },
+          { key: 'constraints', title: 'Constraints', body: v.sections.constraints[state.depth] },
+          { key: 'output_format', title: 'Output Format', body: v.sections.outputFormat[state.depth] }
+        ];
+
+        if (state.clarify) {
+          sections.push({
+            key: 'clarifying_questions',
+            title: 'Before You Draft',
+            body: 'If any critical detail is missing or ambiguous, ask up to 3 concise clarifying questions first and wait for my answers. Otherwise, proceed directly to the draft.'
+          });
+        }
+
+        return sections.map(function (sec) {
+          var content = interpolate(sec.body, v, asHtml);
+          if (state.model === 'claude') {
+            var openTag = '<' + sec.key + '>';
+            var closeTag = '</' + sec.key + '>';
+            if (asHtml) {
+              return escapeHtml(openTag) + '\n' + content + '\n' + escapeHtml(closeTag);
+            }
+            return openTag + '\n' + content + '\n' + closeTag;
+          } else {
+            var heading = '## ' + sec.title;
+            return (asHtml ? escapeHtml(heading) : heading) + '\n' + content;
+          }
+        }).join('\n\n');
+      }
+
+      function renderPreview() {
+        var plain = buildPrompt(false);
+        var html = buildPrompt(true);
+        previewEl.innerHTML = html;
+        var words = plain.trim() ? plain.trim().split(/\s+/).length : 0;
+        wordCountEl.textContent = words + ' words';
+        modelPill.textContent = state.model === 'claude' ? 'Claude · XML' : 'ChatGPT · Markdown';
+      }
+
+      function renderVariants() {
+        variantBar.innerHTML = '';
+        scenario.variants.forEach(function (v) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'variant-chip' + (v.id === state.variantId ? ' is-active' : '');
+          btn.textContent = v.label;
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', v.id === state.variantId ? 'true' : 'false');
+          btn.addEventListener('click', function () {
+            state.variantId = v.id;
+            initDefaults(v, false);
+            renderVariants();
+            renderForm();
+            renderPreview();
+          });
+          variantBar.appendChild(btn);
+        });
+      }
+
+      function renderForm() {
+        var v = getVariant(state.variantId);
+        initDefaults(v, false);
+        variantSummary.textContent = v.summary;
+        formEl.innerHTML = '';
+
+        v.fields.forEach(function (f) {
+          var group = document.createElement('div');
+          group.className = 'field-group';
+
+          var label = document.createElement('label');
+          label.className = 'field-label';
+          label.setAttribute('for', 'field-' + f.id);
+          label.innerHTML = '<span>' + escapeHtml(f.label) + '</span>' +
+            (f.hint ? '<span class="field-hint">' + escapeHtml(f.hint) + '</span>' : '');
+          group.appendChild(label);
+
+          var input;
+          var curVal = state.values[v.id][f.id];
+          if (f.type === 'textarea') {
+            input = document.createElement('textarea');
+            input.className = 'field-textarea';
+            input.rows = 3;
+            input.value = curVal;
+            input.placeholder = f.defaultValue;
+          } else if (f.type === 'select') {
+            input = document.createElement('select');
+            input.className = 'field-select';
+            f.options.forEach(function (opt) {
+              var o = document.createElement('option');
+              o.value = opt;
+              o.textContent = opt;
+              if (opt === curVal) o.selected = true;
+              input.appendChild(o);
+            });
+          } else {
+            input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'field-input';
+            input.value = curVal;
+            input.placeholder = f.defaultValue;
+          }
+          input.id = 'field-' + f.id;
+          input.addEventListener('input', function () {
+            state.values[v.id][f.id] = input.value;
+            renderPreview();
+          });
+          input.addEventListener('change', function () {
+            state.values[v.id][f.id] = input.value;
+            renderPreview();
+          });
+          group.appendChild(input);
+          formEl.appendChild(group);
+        });
+      }
+
+      function syncAdvancedUI() {
+        Array.prototype.slice.call(document.querySelectorAll('[data-model]')).forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-model') === state.model);
+        });
+        Array.prototype.slice.call(document.querySelectorAll('[data-depth]')).forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-depth') === state.depth);
+        });
+        clarifyCheck.checked = state.clarify;
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-show');
+        }, 2600);
+      }
+
+      function copyText(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onDone, function () {
+            fallbackCopy(text, onDone);
+          });
+        } else {
+          fallbackCopy(text, onDone);
+        }
+      }
+
+      function fallbackCopy(text, onDone) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        onDone();
+      }
+
+      function serializeHash() {
+        var v = getVariant(state.variantId);
+        var params = new URLSearchParams();
+        params.set('v', state.variantId);
+        params.set('m', state.model);
+        params.set('d', state.depth);
+        if (state.clarify) params.set('q', '1');
+        v.fields.forEach(function (f) {
+          var val = state.values[v.id][f.id];
+          if (typeof val === 'string' && val !== f.defaultValue) {
+            params.set('f_' + f.id, val);
+          }
+        });
+        return '#' + params.toString();
+      }
+
+      function loadFromHash() {
+        var raw = (window.location.hash || '').replace(/^#/, '');
+        if (!raw) return;
+        try {
+          var params = new URLSearchParams(raw);
+          var vParam = params.get('v');
+          if (vParam && scenario.variants.some(function (x) { return x.id === vParam; })) {
+            state.variantId = vParam;
+          }
+          var mParam = params.get('m');
+          if (mParam === 'chatgpt' || mParam === 'claude') state.model = mParam;
+          var dParam = params.get('d');
+          if (dParam === 'concise' || dParam === 'detailed') state.depth = dParam;
+          state.clarify = params.get('q') === '1';
+
+          var v = getVariant(state.variantId);
+          initDefaults(v, false);
+          v.fields.forEach(function (f) {
+            if (params.has('f_' + f.id)) {
+              state.values[v.id][f.id] = params.get('f_' + f.id);
+            }
+          });
+        } catch (e) {}
+      }
+
+      Array.prototype.slice.call(document.querySelectorAll('[data-model]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.model = btn.getAttribute('data-model');
+          syncAdvancedUI();
+          renderPreview();
+        });
+      });
+
+      Array.prototype.slice.call(document.querySelectorAll('[data-depth]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.depth = btn.getAttribute('data-depth');
+          syncAdvancedUI();
+          renderPreview();
+        });
+      });
+
+      clarifyCheck.addEventListener('change', function () {
+        state.clarify = clarifyCheck.checked;
+        renderPreview();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        var v = getVariant(state.variantId);
+        initDefaults(v, true);
+        renderForm();
+        renderPreview();
+        showToast('Defaults restored');
+      });
+
+      copyBtn.addEventListener('click', function () {
+        copyText(buildPrompt(false), function () {
+          showToast('Prompt copied to clipboard');
+          relatedCard.classList.add('is-visible');
+        });
+      });
+
+      shareBtn.addEventListener('click', function () {
+        var hash = serializeHash();
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', hash);
+        } else {
+          window.location.hash = hash;
+        }
+        var shareUrl = window.location.href;
+        copyText(shareUrl, function () {
+          showToast('Share link copied (saved in URL hash)');
+        });
+      });
+
+      window.addEventListener('hashchange', function () {
+        loadFromHash();
+        syncAdvancedUI();
+        renderVariants();
+        renderForm();
+        renderPreview();
+      });
+
+      initDefaults(getVariant(state.variantId), false);
+      loadFromHash();
+      syncAdvancedUI();
+      renderVariants();
+      renderForm();
+      renderPreview();
+    })();
+  </script>
+</body>
+</html>

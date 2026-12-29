@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Deskready</title>
+  <meta name="description" content="Deskready's plain-English privacy policy: zero user accounts, zero prompt storage, and 100% local HTML5 Canvas image cropping in your browser.">
+  <link rel="canonical" href="https://joellin7272.github.io/deskready/privacy/">
+  <meta property="og:title" content="Privacy Policy — Deskready">
+  <meta property="og:description" content="Everything on Deskready runs locally in your browser. No accounts, no prompt uploads, and no image uploads.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://joellin7272.github.io/deskready/privacy/">
+  <meta property="og:site_name" content="Deskready">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6F3EA;
+      --card: #FFFDF7;
+      --ink: #202522;
+      --ink-soft: #4A544E;
+      --sage: #84958A;
+      --rule: #E5E0D2;
+      --marker: #B9DC54;
+      --deep: #2F4A3E;
+      --radius: 4px;
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    a { color: var(--deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .narrow { max-width: 740px; }
+
+    .site-header { border-bottom: 1px solid var(--rule); background: var(--paper); position: sticky; top: 0; z-index: 40; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 60px; flex-wrap: wrap; padding: 8px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-stamp { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: var(--deep); color: var(--card); font-family: var(--font-mono); font-size: 12px; font-weight: 500; border-radius: 3px; }
+    .brand-name { font-family: var(--font-serif); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+    .site-nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .site-nav a { text-decoration: none; color: var(--ink-soft); font-size: 15px; font-weight: 500; }
+    .site-nav a:hover { color: var(--ink); }
+
+    .breadcrumb { padding: 18px 0 0; font-family: var(--font-mono); font-size: 12px; color: var(--sage); }
+    .breadcrumb a { color: var(--ink-soft); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--ink); text-decoration: underline; }
+
+    .page-head { padding: 20px 0 32px; border-bottom: 1px solid var(--rule); }
+    h1 { font-family: var(--font-serif); font-size: clamp(32px, 4.2vw, 44px); line-height: 1.14; letter-spacing: -0.02em; font-weight: 600; margin: 0 0 12px; }
+    .lead { color: var(--ink-soft); font-size: 17px; margin: 0; }
+    .meta-line { font-family: var(--font-mono); font-size: 12px; color: var(--sage); margin-top: 12px; }
+
+    .article-body { padding: 44px 0 56px; border-bottom: 1px solid var(--rule); }
+    h2 { font-family: var(--font-serif); font-size: 24px; line-height: 1.25; margin: 30px 0 10px; font-weight: 600; }
+    h2:first-child { margin-top: 0; }
+    p { margin: 0 0 16px; color: var(--ink-soft); }
+    ul { margin: 0 0 18px; padding-left: 20px; color: var(--ink-soft); }
+    li { margin-bottom: 8px; }
+    .callout { background: var(--card); border: 1px solid var(--deep); border-left-width: 4px; border-radius: var(--radius); padding: 16px 18px; margin: 0 0 24px; color: var(--ink); font-size: 15px; }
+
+    .site-footer { padding: 36px 0 48px; font-size: 14px; color: var(--ink-soft); }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { text-decoration: none; color: var(--ink-soft); }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    .footer-meta { font-family: var(--font-mono); font-size: 12px; color: var(--sage); }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Privacy Policy — Deskready",
+        "url": "https://joellin7272.github.io/deskready/privacy/",
+        "dateModified": "2026-12-29"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://joellin7272.github.io/deskready/" },
+          { "@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://joellin7272.github.io/deskready/privacy/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="Deskready home">
+        <span class="brand-stamp" aria-hidden="true">DR</span>
+        <span class="brand-name">Deskready</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../prompts/">Prompts</a>
+        <a href="../headshots/">Headshots</a>
+        <a href="../headshots/linkedin-photo-cropper/">LinkedIn Cropper</a>
+        <a href="../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../">Home</a> / <span>Privacy</span>
+      </nav>
+    </div>
+
+    <section class="page-head">
+      <div class="container narrow">
+        <h1>Privacy Policy</h1>
+        <p class="lead">Deskready is engineered as a static, browser-only website. We do not collect accounts, prompt text, or uploaded portraits.</p>
+        <div class="meta-line">Effective &amp; last updated: December 29, 2026</div>
+      </div>
+    </section>
+
+    <section class="article-body">
+      <div class="container narrow">
+        <div class="callout">
+          <strong>Nothing you type or upload leaves your browser.</strong> All prompt builders run in local JavaScript and our LinkedIn Photo Cropper processes images exclusively through your browser's HTML5 Canvas API.
+        </div>
+
+        <h2>1. Prompt generator inputs</h2>
+        <p>Text you enter into any Deskready prompt generator (Work Email, Meeting Agenda, Performance Review) stays solely in your browser tab's memory. Deskready operates no backend API or database to log or inspect your inputs.</p>
+        <p><strong>Share link note:</strong> If you click <em>Share link</em>, your current form fields are encoded into the URL hash fragment (the part after <code>#</code>). Browsers do not transmit URL hash fragments to web servers during HTTP requests—however, anyone you send that URL to will be able to see the text encoded inside it. Avoid putting sensitive names or confidential records into shared URLs.</p>
+
+        <h2>2. LinkedIn Photo Cropper files</h2>
+        <p>Images selected or dropped into the <a href="../headshots/linkedin-photo-cropper/">LinkedIn Photo Cropper</a> are read locally via the browser FileReader API, rendered on an HTML5 Canvas, and exported directly to your device as an 800×800 JPG. No image data is ever uploaded to Deskready or any third party.</p>
+
+        <h2>3. Cookies, fonts &amp; hosting</h2>
+        <ul>
+          <li><strong>No tracking cookies:</strong> Deskready sets no advertising or behavioral-tracking cookies.</li>
+          <li><strong>Static hosting:</strong> This website is served via GitHub Pages. Standard infrastructure request logs (such as IP address and browser user-agent) are governed by GitHub's privacy statement.</li>
+          <li><strong>Typography:</strong> Pages load Source Serif 4, Source Sans 3, and IBM Plex Mono from Google Fonts, which receives standard web requests required to serve font files.</li>
+          <li><strong>External links:</strong> Clicking outbound third-party links (such as AI headshot providers once activated) takes you to external websites governed by their own privacy policies.</li>
+        </ul>
+
+        <h2>4. Sensitive workplace data reminder</h2>
+        <p>When pasting prompts built on Deskready into external AI services like ChatGPT or Claude, remember that those third-party providers process whatever you submit under their own privacy and retention terms. Always use neutral placeholders (such as <code>[Employee]</code> or <code>[Client A]</code>) for confidential HR or financial details.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <div class="footer-links">
+          <a href="../">Home</a>
+          <a href="../prompts/">Prompts</a>
+          <a href="../headshots/">AI Headshots</a>
+          <a href="../headshots/linkedin-photo-cropper/">LinkedIn Cropper</a>
+          <a href="../about/">About</a>
+          <a href="../affiliate-disclosure/">Affiliate Disclosure</a>
+        </div>
+        <span class="footer-meta">Last updated: Dec 29, 2026</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

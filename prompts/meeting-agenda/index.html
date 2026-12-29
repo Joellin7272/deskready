@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meeting Agenda Prompt Generator for ChatGPT &amp; Claude (Free) — Deskready</title>
+  <meta name="description" content="Free Meeting Agenda Prompt Generator for ChatGPT &amp; Claude. Build decision agendas, weekly syncs, client kickoffs, and post-mortems locally.">
+  <link rel="canonical" href="https://joellin7272.github.io/deskready/prompts/meeting-agenda/">
+  <meta property="og:title" content="Meeting Agenda Prompt Generator for ChatGPT &amp; Claude (Free) — Deskready">
+  <meta property="og:description" content="Generate structured, timeboxed meeting agenda prompts for decision meetings, weekly syncs, client kickoffs, and blameless post-mortems.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://joellin7272.github.io/deskready/prompts/meeting-agenda/">
+  <meta property="og:site_name" content="Deskready">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6F3EA;
+      --card: #FFFDF7;
+      --ink: #202522;
+      --ink-soft: #4A544E;
+      --sage: #84958A;
+      --rule: #E5E0D2;
+      --marker: #B9DC54;
+      --deep: #2F4A3E;
+      --deep-hover: #23382F;
+      --radius: 4px;
+      --radius-lg: 6px;
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    .site-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 60px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-stamp {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; background: var(--deep); color: var(--card);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500; border-radius: 3px;
+    }
+    .brand-name { font-family: var(--font-serif); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+    .site-nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .site-nav a { text-decoration: none; color: var(--ink-soft); font-size: 15px; font-weight: 500; }
+    .site-nav a:hover { color: var(--ink); }
+
+    .breadcrumb {
+      padding: 16px 0 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sage);
+    }
+    .breadcrumb a { color: var(--ink-soft); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--ink); text-decoration: underline; }
+
+    .page-intro { padding: 14px 0 24px; }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.8vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+    .intro-copy { max-width: 72ch; color: var(--ink-soft); font-size: 16px; margin: 0; }
+
+    .workspace-section { padding: 0 0 48px; border-bottom: 1px solid var(--rule); }
+    .variant-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .variant-chip {
+      padding: 8px 14px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .variant-chip:hover { border-color: var(--ink); color: var(--ink); }
+    .variant-chip.is-active { background: var(--deep); border-color: var(--deep); color: var(--card); }
+
+    .gen-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .panel-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+    .text-btn {
+      background: none; border: none; padding: 0;
+      font-family: var(--font-mono); font-size: 12px; color: var(--sage);
+      cursor: pointer; text-decoration: underline;
+    }
+    .text-btn:hover { color: var(--ink); }
+
+    .variant-desc { font-size: 14px; color: var(--ink-soft); margin: -6px 0 18px; }
+    .field-group { margin-bottom: 15px; }
+    .field-label {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+      font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 5px;
+    }
+    .field-hint { font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: var(--sage); }
+    .field-input, .field-textarea, .field-select {
+      width: 100%; padding: 9px 11px;
+      background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius);
+      font-family: var(--font-sans); font-size: 14.5px; color: var(--ink); line-height: 1.45;
+    }
+    .field-textarea { resize: vertical; min-height: 70px; }
+    .field-input:focus, .field-textarea:focus, .field-select:focus {
+      outline: none; border-color: var(--deep); background: var(--card);
+    }
+
+    .advanced-box { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); }
+    .advanced-box summary {
+      font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--deep); cursor: pointer; user-select: none; list-style: none;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .advanced-box summary::-webkit-details-marker { display: none; }
+    .advanced-box summary::after { content: "+"; font-size: 15px; }
+    .advanced-box[open] summary::after { content: "−"; }
+    .advanced-body { padding-top: 14px; display: grid; gap: 14px; }
+    .opt-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .opt-label { font-size: 14px; font-weight: 500; color: var(--ink); }
+    .segmented {
+      display: inline-flex; border: 1px solid var(--rule); border-radius: var(--radius);
+      overflow: hidden; background: var(--paper);
+    }
+    .seg-btn {
+      padding: 6px 12px; border: 0; background: transparent;
+      font-family: var(--font-mono); font-size: 12px; color: var(--ink-soft); cursor: pointer;
+    }
+    .seg-btn + .seg-btn { border-left: 1px solid var(--rule); }
+    .seg-btn.is-active { background: var(--deep); color: var(--card); }
+    .check-row { display: flex; align-items: flex-start; gap: 9px; font-size: 14px; color: var(--ink); cursor: pointer; }
+    .check-row input { margin-top: 4px; accent-color: var(--deep); }
+
+    .preview-panel { position: sticky; top: 76px; }
+    .preview-meta { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11.5px; color: var(--sage); }
+    .model-pill { padding: 2px 7px; border: 1px solid var(--rule); border-radius: 3px; color: var(--ink-soft); background: var(--paper); }
+    .preview-output {
+      margin: 0; padding: 18px;
+      background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius);
+      font-family: var(--font-mono); font-size: 13px; line-height: 1.65; color: var(--ink);
+      white-space: pre-wrap; word-break: break-word; max-height: 520px; overflow-y: auto;
+    }
+    /* Marker #B9DC54 used ONLY for highlighted variables in live preview */
+    .var-mark { background: var(--marker); color: var(--ink); padding: 0 3px; border-radius: 2px; }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 18px; border-radius: var(--radius); font-family: var(--font-sans);
+      font-size: 15px; font-weight: 600; cursor: pointer; border: 1px solid var(--deep); text-decoration: none;
+    }
+    .btn-primary { background: var(--deep); color: var(--card); flex: 1; min-width: 170px; }
+    .btn-primary:hover { background: var(--deep-hover); }
+    .btn-secondary { background: var(--card); color: var(--deep); }
+    .btn-secondary:hover { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+
+    .related-card {
+      display: none; margin-top: 16px; padding: 16px;
+      background: var(--paper); border: 1px solid var(--deep); border-radius: var(--radius);
+    }
+    .related-card.is-visible { display: block; }
+    .related-eyebrow {
+      font-family: var(--font-mono); font-size: 11px; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--deep); margin: 0 0 8px;
+    }
+    .related-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .related-link {
+      display: block; padding: 10px 12px; background: var(--card); border: 1px solid var(--rule);
+      border-radius: var(--radius); text-decoration: none; color: var(--ink); font-size: 14px;
+    }
+    .related-link:hover { border-color: var(--deep); }
+    .related-link span { display: block; font-size: 12.5px; color: var(--ink-soft); margin-top: 2px; }
+
+    .editorial-section { padding: 44px 0; border-bottom: 1px solid var(--rule); }
+    h2 {
+      font-family: var(--font-serif); font-size: clamp(24px, 2.8vw, 30px);
+      line-height: 1.2; letter-spacing: -0.015em; font-weight: 600; margin: 0 0 16px;
+    }
+    .prose { max-width: 76ch; color: var(--ink-soft); }
+    .prose p { margin: 0 0 14px; }
+    .prose ol, .prose ul { margin: 0 0 14px; padding-left: 20px; }
+    .prose li { margin-bottom: 8px; }
+
+    .sample-output {
+      background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius-lg);
+      padding: 24px; max-width: 76ch;
+    }
+    .sample-label {
+      font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--sage); padding-bottom: 10px;
+      margin-bottom: 14px; border-bottom: 1px solid var(--rule);
+    }
+    .sample-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0; }
+    .sample-table th, .sample-table td {
+      text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top;
+    }
+    .sample-table th { font-family: var(--font-mono); font-size: 11.5px; color: var(--sage); text-transform: uppercase; }
+
+    .variants-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 900px; }
+    .variant-info { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px; }
+    .variant-info h3 { font-family: var(--font-serif); font-size: 18px; margin: 0 0 6px; }
+    .variant-info p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
+    .faq-list { display: grid; gap: 12px; max-width: 76ch; }
+    .faq-item { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; }
+    .faq-item h3 { font-family: var(--font-serif); font-size: 18px; margin: 0 0 6px; }
+    .faq-item p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--ink); color: var(--card);
+      font-family: var(--font-mono); font-size: 13px; padding: 12px 16px; border-radius: var(--radius);
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease; z-index: 80;
+    }
+    .toast.is-show { opacity: 1; transform: translateY(0); }
+
+    .site-footer { padding: 36px 0 48px; font-size: 14px; color: var(--ink-soft); }
+    .footer-disclosure {
+      padding: 14px 16px; background: var(--card); border: 1px solid var(--rule);
+      border-radius: var(--radius); margin-bottom: 22px; font-size: 13.5px;
+    }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { text-decoration: none; color: var(--ink-soft); }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    .footer-meta { font-family: var(--font-mono); font-size: 12px; color: var(--sage); }
+
+    @media (max-width: 860px) {
+      .gen-grid, .variants-grid, .related-links { grid-template-columns: 1fr; }
+      .preview-panel { position: static; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Meeting Agenda Prompt Generator",
+        "url": "https://joellin7272.github.io/deskready/prompts/meeting-agenda/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free structured AI prompt generator for timeboxed meeting agendas including decision meetings, weekly syncs, client kickoffs, and project post-mortems."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://joellin7272.github.io/deskready/" },
+          { "@type": "ListItem", "position": 2, "name": "Prompts", "item": "https://joellin7272.github.io/deskready/prompts/" },
+          { "@type": "ListItem", "position": 3, "name": "Meeting Agenda", "item": "https://joellin7272.github.io/deskready/prompts/meeting-agenda/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do these prompts prevent meetings from turning into status dumps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every Deskready meeting prompt pushes routine updates into an async pre-read block and allocates live minutes exclusively to decisions, blockers, and cross-team trade-offs with named owners."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will the generated agenda fit my exact meeting length?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The prompt explicitly requires the AI to verify that timeboxed blocks sum exactly to your chosen duration, including a dedicated 5-minute action-item close."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I format the agenda for calendar invites or Notion?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The output format specifies clean Markdown tables and bullet lists that paste neatly into Google Calendar descriptions, Outlook invites, Notion, or Confluence."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="Deskready home">
+        <span class="brand-stamp" aria-hidden="true">DR</span>
+        <span class="brand-name">Deskready</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../">Prompts</a>
+        <a href="../../headshots/">Headshots</a>
+        <a href="../../headshots/linkedin-photo-cropper/">LinkedIn Cropper</a>
+        <a href="../../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <script type="application/json" id="scenario">
+    {
+      "id": "meeting-agenda",
+      "title": "Meeting Agenda Prompt Generator",
+      "defaultVariant": "decision",
+      "variants": [
+        {
+          "id": "decision",
+          "label": "Decision-Making Meeting",
+          "summary": "Force alignment on one clear decision with async pre-reads, named decision owner, timeboxed debate, and explicit sign-off.",
+          "fields": [
+            {
+              "id": "title",
+              "label": "Meeting title",
+              "type": "text",
+              "hint": "Action-oriented title",
+              "defaultValue": "Q3 Pricing Tier Consolidation Decision"
+            },
+            {
+              "id": "attendees",
+              "label": "Attendees & decision owner",
+              "type": "text",
+              "hint": "Who decides vs. who advises",
+              "defaultValue": "VP Product (Decision Owner), Head of Sales, Finance Partner, Product Marketing Lead"
+            },
+            {
+              "id": "decision",
+              "label": "Exact decision to make",
+              "type": "textarea",
+              "hint": "Frame as a concrete choice",
+              "defaultValue": "Choose whether to sunset the legacy $49 Starter plan for new signups on July 1 or grandfather existing accounts with a 20% price adjustment."
+            },
+            {
+              "id": "duration",
+              "label": "Duration",
+              "type": "select",
+              "options": ["30 minutes", "45 minutes", "60 minutes"],
+              "defaultValue": "45 minutes"
+            },
+            {
+              "id": "tensions",
+              "label": "Known trade-offs or open disagreements",
+              "type": "textarea",
+              "hint": "Surface friction early",
+              "defaultValue": "Sales fears slower SMB conversion; Finance needs +8% gross margin lift; Support wants fewer billing exceptions."
+            },
+            {
+              "id": "preread",
+              "label": "Pre-read / prep available",
+              "type": "text",
+              "hint": "What attendees should read beforehand",
+              "defaultValue": "2-page pricing impact model shared 24 hours in advance"
+            }
+          ],
+          "sections": {
+            "role": "Act as an experienced Chief of Staff and facilitation lead who designs tight, decision-oriented meetings that never drift into open-ended status recaps.",
+            "context": "Meeting title: {{title}}.\nDuration: {{duration}}.\nAttendees & authority: {{attendees}}.\nKey trade-offs to resolve: {{tensions}}.\nPre-read material: {{preread}}.",
+            "objective": "Design a strictly timeboxed agenda that ensures the group walks out with a documented decision on: {{decision}}.",
+            "constraints": {
+              "concise": "- All agenda time blocks must sum exactly to {{duration}}, reserving the final 5 minutes for explicit sign-off, owner assignment, and comms next steps.\n- Assume attendees read the pre-read beforehand—do not waste more than 5 minutes summarizing background.\n- Assign a facilitator/lead role to every time block.\n- Include a 2-bullet \"What this meeting is NOT deciding\" guardrail to prevent scope creep.",
+              "detailed": "- Time blocks must sum exactly to {{duration}}, ending with a 5-minute Decision & Action Lock.\n- Include a clear async Pre-Work checklist (what each role must review or bring before joining).\n- Structure the core discussion around explicit options, trade-offs, and a \"disagree and commit\" checkpoint.\n- Add a \"Parking Lot / Out of Scope\" rule and 3 sharp facilitation questions the host can use if debate stalls."
+            },
+            "outputFormat": {
+              "concise": "1. Calendar-ready header (Goal, Decision Owner, Pre-read).\n2. Markdown agenda table with columns: Time | Topic | Lead | Desired Outcome.\n3. Exit criteria checklist (3 bullets).",
+              "detailed": "1. Calendar-ready invite block (Goal, Decision Owner, Required Pre-work).\n2. Timeboxed Markdown agenda table (Time | Block | Lead | Discussion Prompt | Output).\n3. Three facilitation prompts to break deadlocks.\n4. Copy-paste Decision Log template for post-meeting notes."
+            }
+          }
+        },
+        {
+          "id": "weekly_sync",
+          "label": "Weekly Team Sync",
+          "summary": "Replace round-robin status updates with an exception-based sync focused on blockers, dependencies, and weekly priorities.",
+          "fields": [
+            {
+              "id": "team",
+              "label": "Team & size",
+              "type": "text",
+              "hint": "Function + headcount",
+              "defaultValue": "Growth & Lifecycle Marketing team (7 people: manager, 4 specialists, 1 analyst, 1 designer)"
+            },
+            {
+              "id": "duration",
+              "label": "Duration",
+              "type": "select",
+              "options": ["25 minutes", "30 minutes", "45 minutes"],
+              "defaultValue": "30 minutes"
+            },
+            {
+              "id": "priorities",
+              "label": "Current week's focus / themes",
+              "type": "textarea",
+              "hint": "Top 2–3 initiatives",
+              "defaultValue": "Finalize Q2 webinar funnel launch, diagnose onboarding email drop-off in step 3, align creative handoff dates with Product."
+            },
+            {
+              "id": "pain_points",
+              "label": "Current meeting pain point to fix",
+              "type": "text",
+              "hint": "Why past syncs dragged",
+              "defaultValue": "First 20 minutes get eaten by people reading Jira tickets aloud, leaving no time to solve cross-team bottlenecks"
+            },
+            {
+              "id": "async_tool",
+              "label": "Async status channel",
+              "type": "text",
+              "hint": "Where updates live beforehand",
+              "defaultValue": "Slack #growth-updates thread posted by 9 AM Monday"
+            }
+          ],
+          "sections": {
+            "role": "Act as a pragmatic operations and team-effectiveness coach who turns bloated weekly status meetings into fast, high-energy working sessions.",
+            "context": "Team: {{team}}.\nDuration: {{duration}}.\nThis week's priorities: {{priorities}}.\nRecurring issue to eliminate: {{pain_points}}.\nAsync status tool: {{async_tool}}.",
+            "objective": "Create a repeatable weekly sync agenda that moves routine status async and uses live minutes strictly for blockers, metric anomalies, and cross-functional handoffs.",
+            "constraints": {
+              "concise": "- Time blocks must add up strictly to {{duration}}.\n- Ban round-robin status updates; specify a 3-bullet async update format for {{async_tool}} instead.\n- Reserve at least 50% of live time for blocker triage and dependency handoffs.\n- Keep formatting crisp enough to paste directly into a recurring calendar invite.",
+              "detailed": "- Time blocks must sum exactly to {{duration}}.\n- Include a 2-minute async pre-meeting template for {{async_tool}} (Shipped / Blocked / Metric watch).\n- Build explicit timeboxes for KPI anomalies, blocker swarming, and priority trade-offs.\n- Add a 3-line \"Meeting Norms\" footer explaining how to cut off status recaps politely."
+            },
+            "outputFormat": {
+              "concise": "1. Async pre-work template (3 bullets).\n2. Timeboxed agenda table (Time | Segment | Focus).\n3. Closing action-item check (2 minutes).",
+              "detailed": "1. Recurring calendar invite intro + async pre-work template.\n2. Timeboxed Markdown agenda table (Time | Segment | Owner | Rules).\n3. Short facilitator script (3 sentences) to steer speakers away from status reading.\n4. Lightweight weekly notes template."
+            }
+          }
+        },
+        {
+          "id": "kickoff",
+          "label": "Client Kickoff",
+          "summary": "Set clear scope boundaries, communication cadence, RACI roles, and first-30-day milestones on day one.",
+          "fields": [
+            {
+              "id": "project",
+              "label": "Engagement / project name",
+              "type": "text",
+              "hint": "Deliverable + timeline",
+              "defaultValue": "B2B Website Redesign & HubSpot Migration (12-week engagement)"
+            },
+            {
+              "id": "attendees",
+              "label": "Client & internal attendees",
+              "type": "text",
+              "hint": "Key roles on both sides",
+              "defaultValue": "Client: VP Marketing, RevOps Manager, Content Lead. Internal: Account Director, Design Lead, Solutions Engineer."
+            },
+            {
+              "id": "goals",
+              "label": "Success metrics & 30-day goals",
+              "type": "textarea",
+              "hint": "What defines a win",
+              "defaultValue": "Approve sitemap and technical migration spec within 30 days; target +25% demo-request conversion post-launch with zero CRM data loss."
+            },
+            {
+              "id": "duration",
+              "label": "Duration",
+              "type": "select",
+              "options": ["45 minutes", "60 minutes", "75 minutes"],
+              "defaultValue": "60 minutes"
+            },
+            {
+              "id": "risks",
+              "label": "Early risks or assumptions to validate",
+              "type": "textarea",
+              "hint": "Scope traps or dependencies",
+              "defaultValue": "Client brand guidelines are still being refreshed; need confirmed access to HubSpot sandbox and analytics by Friday."
+            }
+          ],
+          "sections": {
+            "role": "Act as a senior client delivery partner who runs structured kickoff meetings that build immediate confidence while locking down scope, ownership, and communication norms.",
+            "context": "Project: {{project}}.\nDuration: {{duration}}.\nAttendees: {{attendees}}.\nTarget outcomes: {{goals}}.\nEarly risks & dependencies to clarify: {{risks}}.",
+            "objective": "Produce a client-ready kickoff agenda that aligns both teams on measurable goals, scope boundaries, approval turnaround times, and immediate Week 1–2 actions.",
+            "constraints": {
+              "concise": "- Time blocks must sum exactly to {{duration}}.\n- Keep introductions under 7 minutes total so real alignment gets the bulk of the call.\n- Include dedicated segments for Ways of Working (approval SLAs, weekly cadence) and Risk/Dependency sign-off.\n- Tone: polished, collaborative, and organized—never salesy.",
+              "detailed": "- Time blocks must sum exactly to {{duration}}.\n- Cover: (1) Shared definition of success, (2) Scope & out-of-scope confirmation, (3) Roles/approvers, (4) Communication & feedback cadence, (5) Early risk validation, (6) Next 14 days action plan.\n- Include 4 smart discovery questions to surface hidden stakeholder constraints during the call.\n- Tone: calm, authoritative, client-ready."
+            },
+            "outputFormat": {
+              "concise": "1. Client-facing agenda summary & prep checklist.\n2. Timeboxed agenda table (Time | Topic | Lead | Key Questions).\n3. Week 1 action checklist.",
+              "detailed": "1. Pre-call client email blurb (3–4 sentences) + access/materials checklist.\n2. Timeboxed Markdown agenda table (Time | Block | Lead | Alignment Goal).\n3. Four high-value kickoff questions to uncover scope risks early.\n4. Post-kickoff recap template (RACI + Milestone dates)."
+            }
+          }
+        },
+        {
+          "id": "retro",
+          "label": "Project Post-Mortem / Retro",
+          "summary": "Run a blameless retrospective that extracts root causes and concrete process fixes with named owners.",
+          "fields": [
+            {
+              "id": "project",
+              "label": "Project or incident reviewed",
+              "type": "text",
+              "hint": "What wrapped or broke",
+              "defaultValue": "Annual Enterprise Pricing Update Rollout (shipped 4 days late with 2 billing support spikes)"
+            },
+            {
+              "id": "attendees",
+              "label": "Participants",
+              "type": "text",
+              "hint": "Cross-functional roles",
+              "defaultValue": "Product Manager, 2 Engineers, Billing Ops Lead, Support Manager, QA Lead"
+            },
+            {
+              "id": "duration",
+              "label": "Duration",
+              "type": "select",
+              "options": ["45 minutes", "60 minutes", "75 minutes"],
+              "defaultValue": "60 minutes"
+            },
+            {
+              "id": "facts",
+              "label": "Known facts & friction points",
+              "type": "textarea",
+              "hint": "Observable events, not blame",
+              "defaultValue": "Support did not receive updated macro templates until launch morning; staging billing test data missed legacy annual contracts; automated rollback worked cleanly."
+            },
+            {
+              "id": "goal",
+              "label": "Desired outcome",
+              "type": "text",
+              "hint": "What changes next time",
+              "defaultValue": "Leave with max 3 concrete checklist/tooling fixes—each with a single owner and target date within 2 weeks"
+            }
+          ],
+          "sections": {
+            "role": "Act as a seasoned engineering and operations facilitator specializing in blameless post-mortems that turn messy launches into durable system improvements.",
+            "context": "Subject: {{project}}.\nDuration: {{duration}}.\nParticipants: {{attendees}}.\nKey observable facts: {{facts}}.",
+            "objective": "Design a structured, psychologically safe post-mortem agenda that achieves this outcome: {{goal}}.",
+            "constraints": {
+              "concise": "- Time blocks must sum exactly to {{duration}}.\n- Open with a 2-minute blameless prime directive (focus on systems, handoffs, and tooling—never individuals).\n- Prevent an endless gripe list: cap final action items at 3 high-leverage fixes with explicit owners and due dates.\n- Include time to capture what went well so teams keep effective practices.",
+              "detailed": "- Time blocks must sum exactly to {{duration}}.\n- Structure cleanly: Blameless framing -> Shared factual timeline -> What worked -> Root-cause analysis (5 Whys / systemic gaps) -> Prioritized action owners.\n- Include explicit facilitation rules to redirect finger-pointing back to process/information gaps.\n- Require every action item to have an owner, measurable deliverable, and 14-day check-in date."
+            },
+            "outputFormat": {
+              "concise": "1. Blameless opening statement (2 sentences).\n2. Timeboxed agenda table (Time | Phase | Activity | Output).\n3. Action-item tracker table (Fix | Root Cause | Owner | Due Date).",
+              "detailed": "1. Pre-meeting async timeline prompt + blameless opening script.\n2. Timeboxed Markdown agenda table (Time | Phase | Facilitator Cue | Output).\n3. Three root-cause questions tailored to the known facts.\n4. Post-mortem Action Tracker table capped at 3 prioritized items."
+            }
+          }
+        }
+      ]
+    }
+    </script>
+
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Home</a> / <a href="../">Prompts</a> / <span>Meeting Agenda</span>
+      </nav>
+
+      <div class="page-intro">
+        <h1>Meeting Agenda Prompt Generator</h1>
+        <p class="intro-copy">Create structured, timeboxed meeting agenda prompts for decision sessions, weekly team syncs, client kickoffs, and blameless post-mortems. Set your attendees, duration, and goals—then copy a ready-to-paste prompt for ChatGPT or Claude.</p>
+      </div>
+    </div>
+
+    <section class="workspace-section" aria-label="Meeting Agenda Prompt Generator Tool">
+      <div class="container">
+        <div class="variant-bar" id="variant-bar" role="tablist" aria-label="Meeting agenda variants"></div>
+
+        <div class="gen-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">1. Customize fields</h2>
+              <button type="button" class="text-btn" id="reset-btn">Reset defaults</button>
+            </div>
+            <p class="variant-desc" id="variant-summary"></p>
+            <form id="prompt-form" novalidate></form>
+
+            <details class="advanced-box" id="advanced-box">
+              <summary>Advanced options (Model, Detail, Clarifying Qs)</summary>
+              <div class="advanced-body">
+                <div class="opt-row">
+                  <span class="opt-label">Target model format</span>
+                  <div class="segmented" role="group" aria-label="Target model format">
+                    <button type="button" class="seg-btn is-active" data-model="chatgpt">ChatGPT</button>
+                    <button type="button" class="seg-btn" data-model="claude">Claude (XML)</button>
+                  </div>
+                </div>
+                <div class="opt-row">
+                  <span class="opt-label">Prompt depth</span>
+                  <div class="segmented" role="group" aria-label="Prompt depth">
+                    <button type="button" class="seg-btn is-active" data-depth="concise">Concise</button>
+                    <button type="button" class="seg-btn" data-depth="detailed">Detailed</button>
+                  </div>
+                </div>
+                <label class="check-row">
+                  <input type="checkbox" id="opt-clarify">
+                  <span>Ask up to 3 clarifying questions before drafting if key context is missing</span>
+                </label>
+              </div>
+            </details>
+          </div>
+
+          <div class="panel preview-panel">
+            <div class="panel-head">
+              <h2 class="panel-title">2. Live prompt preview</h2>
+              <div class="preview-meta">
+                <span class="model-pill" id="model-pill">ChatGPT · Markdown</span>
+                <span id="word-count">0 words</span>
+              </div>
+            </div>
+            <pre class="preview-output" id="preview-output" aria-live="polite"></pre>
+            <div class="action-row">
+              <button type="button" class="btn btn-primary" id="copy-btn">Copy prompt</button>
+              <button type="button" class="btn btn-secondary" id="share-btn">Share link</button>
+            </div>
+
+            <div class="related-card" id="related-card" aria-label="Related Deskready tools">
+              <p class="related-eyebrow">Copied — Related Deskready prompts</p>
+              <div class="related-links">
+                <a class="related-link" href="../email/">
+                  <strong>Work Email Generator</strong>
+                  <span>Send pre-reads, invites &amp; follow-ups &rarr;</span>
+                </a>
+                <a class="related-link" href="../performance-review/">
+                  <strong>Performance Review Generator</strong>
+                  <span>Evidence-based manager &amp; self-reviews &rarr;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="example-heading">
+      <div class="container">
+        <h2 id="example-heading">Example output</h2>
+        <p class="prose" style="margin-bottom:18px;">Sample calendar-ready agenda generated from the default <strong>Decision-Making Meeting</strong> prompt:</p>
+        <div class="sample-output">
+          <div class="sample-label">Sample AI Response · 45-Minute Decision Meeting</div>
+          <p style="margin:0 0 10px;"><strong>Goal:</strong> Decide whether to sunset the legacy $49 Starter plan on July 1 or grandfather existing accounts at +20%.<br>
+          <strong>Decision Owner:</strong> VP Product · <strong>Pre-read:</strong> 2-page pricing impact model (read before joining).</p>
+          <table class="sample-table">
+            <thead>
+              <tr><th>Time</th><th>Topic</th><th>Lead</th><th>Desired Outcome</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>00–05</td><td>Frame decision &amp; confirm criteria</td><td>VP Product</td><td>Agree on margin floor and conversion guardrail</td></tr>
+              <tr><td>05–15</td><td>Clarifying questions on pricing model</td><td>Finance Partner</td><td>Resolve data assumptions without re-reading deck</td></tr>
+              <tr><td>15–30</td><td>Compare Option A vs. Option B trade-offs</td><td>Sales &amp; PMM</td><td>Surface SMB conversion vs. support load risks</td></tr>
+              <tr><td>30–40</td><td>Mitigations &amp; recommendation check</td><td>VP Product</td><td>Confirm migration messaging &amp; edge-case handling</td></tr>
+              <tr><td>40–45</td><td>Decision lock &amp; action owners</td><td>VP Product</td><td>Document final call, comms owner, and launch date</td></tr>
+            </tbody>
+          </table>
+          <p style="margin:10px 0 0;font-size:14px;color:var(--ink-soft);"><strong>Out of scope:</strong> Enterprise custom pricing tiers and annual discount policy.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="howto-heading">
+      <div class="container">
+        <h2 id="howto-heading">How to use this prompt generator</h2>
+        <div class="prose">
+          <ol>
+            <li><strong>Pick the meeting format</strong> that fits your goal—avoid using a weekly sync template for a high-stakes decision meeting.</li>
+            <li><strong>Name the decision owner and real friction points.</strong> Listing tensions upfront lets the AI build dedicated debate blocks instead of generic "Discussion" slots.</li>
+            <li><strong>Choose Concise or Detailed</strong> in Advanced options depending on whether you want a lean calendar invite or full facilitation prompts and post-meeting templates.</li>
+            <li><strong>Paste into ChatGPT or Claude</strong>, copy the resulting table into your calendar invite at least 24 hours before the call, and send the async pre-read.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="variants-heading">
+      <div class="container">
+        <h2 id="variants-heading">Prompt variants explained</h2>
+        <div class="variants-grid">
+          <div class="variant-info">
+            <h3>Decision-Making Meeting</h3>
+            <p>Forces pre-reads ahead of time, anchors debate around concrete options, and locks a final call with an owner in the last 5 minutes.</p>
+          </div>
+          <div class="variant-info">
+            <h3>Weekly Team Sync</h3>
+            <p>Eliminates round-robin Jira recitation by moving updates to an async Slack/doc thread and reserving live time for blockers.</p>
+          </div>
+          <div class="variant-info">
+            <h3>Client Kickoff</h3>
+            <p>Aligns both organizations on measurable outcomes, out-of-scope boundaries, feedback SLAs, and Week 1 deliverables.</p>
+          </div>
+          <div class="variant-info">
+            <h3>Project Post-Mortem / Retro</h3>
+            <p>Keeps post-launch reviews blameless and practical by capping outputs at three concrete system fixes with owners and due dates.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="tips-heading">
+      <div class="container">
+        <h2 id="tips-heading">Tips for better results</h2>
+        <div class="prose">
+          <ul>
+            <li><strong>Write the decision as a binary or multi-option choice.</strong> "Discuss Q3 pricing" produces vague agendas; "Choose Option A vs. Option B" produces tight facilitation.</li>
+            <li><strong>Be honest about meeting friction.</strong> Telling the model "Sales and Finance disagree on discounting" yields far smarter time allocation.</li>
+            <li><strong>Never skip the final 5-minute lock.</strong> Our prompts reserve closing minutes automatically so decisions and action owners are read back aloud before anyone hangs up.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="faq-heading">
+      <div class="container">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>How do these prompts prevent meetings from turning into status dumps?</h3>
+            <p>Each template pushes routine status into an async pre-read or channel thread and dedicates live minutes strictly to decisions, blockers, and cross-team trade-offs.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Will the generated agenda match my exact duration?</h3>
+            <p>Yes. Every variant enforces an explicit constraint that all timeboxed segments sum exactly to your selected duration, including a closing action-item lock.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I paste the generated output into Google Calendar or Notion?</h3>
+            <p>Yes. The output format generates clean Markdown tables and bullet blocks that paste cleanly into Notion, Confluence, Slack, or calendar invites.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclosure">
+        <strong>Disclosure:</strong> Deskready prompt tools are free and run locally in your browser. Our <a href="../../headshots/">AI Headshot Comparison</a> includes clearly labeled affiliate links. <a href="../../affiliate-disclosure/">Read our affiliate disclosure</a>.
+      </div>
+      <div class="footer-row">
+        <div class="footer-links">
+          <a href="../../">Home</a>
+          <a href="../">All Prompts</a>
+          <a href="../email/">Work Email</a>
+          <a href="../performance-review/">Performance Review</a>
+          <a href="../../headshots/">AI Headshots</a>
+          <a href="../../headshots/linkedin-photo-cropper/">LinkedIn Cropper</a>
+          <a href="../../about/">About</a>
+          <a href="../../affiliate-disclosure/">Affiliate Disclosure</a>
+          <a href="../../privacy/">Privacy</a>
+        </div>
+        <span class="footer-meta">Last updated: Dec 29, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var scenario = JSON.parse(document.getElementById('scenario').textContent);
+      var state = {
+        variantId: scenario.defaultVariant,
+        model: 'chatgpt',
+        depth: 'concise',
+        clarify: false,
+        values: {}
+      };
+
+      var variantBar = document.getElementById('variant-bar');
+      var variantSummary = document.getElementById('variant-summary');
+      var formEl = document.getElementById('prompt-form');
+      var previewEl = document.getElementById('preview-output');
+      var modelPill = document.getElementById('model-pill');
+      var wordCountEl = document.getElementById('word-count');
+      var copyBtn = document.getElementById('copy-btn');
+      var shareBtn = document.getElementById('share-btn');
+      var resetBtn = document.getElementById('reset-btn');
+      var clarifyCheck = document.getElementById('opt-clarify');
+      var relatedCard = document.getElementById('related-card');
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      function getVariant(id) {
+        for (var i = 0; i < scenario.variants.length; i++) {
+          if (scenario.variants[i].id === id) return scenario.variants[i];
+        }
+        return scenario.variants[0];
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function initDefaults(variant, overwrite) {
+        if (!state.values[variant.id]) state.values[variant.id] = {};
+        variant.fields.forEach(function (f) {
+          if (overwrite || typeof state.values[variant.id][f.id] === 'undefined') {
+            state.values[variant.id][f.id] = f.defaultValue;
+          }
+        });
+      }
+
+      function getFieldVal(variant, field) {
+        var map = state.values[variant.id] || {};
+        var raw = typeof map[field.id] === 'string' ? map[field.id].trim() : '';
+        return raw.length ? raw : field.defaultValue;
+      }
+
+      function interpolate(template, variant, asHtml) {
+        var fieldMap = {};
+        variant.fields.forEach(function (f) { fieldMap[f.id] = f; });
+        if (!asHtml) {
+          return template.replace(/\{\{(\w+)\}\}/g, function (_, key) {
+            return fieldMap[key] ? getFieldVal(variant, fieldMap[key]) : '';
+          });
+        }
+        var out = '';
+        var lastIndex = 0;
+        var re = /\{\{(\w+)\}\}/g;
+        var m;
+        while ((m = re.exec(template)) !== null) {
+          out += escapeHtml(template.slice(lastIndex, m.index));
+          var val = fieldMap[m[1]] ? getFieldVal(variant, fieldMap[m[1]]) : '';
+          out += '<mark class="var-mark">' + escapeHtml(val) + '</mark>';
+          lastIndex = re.lastIndex;
+        }
+        out += escapeHtml(template.slice(lastIndex));
+        return out;
+      }
+
+      function buildPrompt(asHtml) {
+        var v = getVariant(state.variantId);
+        var sections = [
+          { key: 'role', title: 'Role', body: v.sections.role },
+          { key: 'context', title: 'Context', body: v.sections.context },
+          { key: 'objective', title: 'Objective', body: v.sections.objective },
+          { key: 'constraints', title: 'Constraints', body: v.sections.constraints[state.depth] },
+          { key: 'output_format', title: 'Output Format', body: v.sections.outputFormat[state.depth] }
+        ];
+
+        if (state.clarify) {
+          sections.push({
+            key: 'clarifying_questions',
+            title: 'Before You Draft',
+            body: 'If any critical detail is missing or ambiguous, ask up to 3 concise clarifying questions first and wait for my answers. Otherwise, proceed directly to the draft.'
+          });
+        }
+
+        return sections.map(function (sec) {
+          var content = interpolate(sec.body, v, asHtml);
+          if (state.model === 'claude') {
+            var openTag = '<' + sec.key + '>';
+            var closeTag = '</' + sec.key + '>';
+            if (asHtml) {
+              return escapeHtml(openTag) + '\n' + content + '\n' + escapeHtml(closeTag);
+            }
+            return openTag + '\n' + content + '\n' + closeTag;
+          } else {
+            var heading = '## ' + sec.title;
+            return (asHtml ? escapeHtml(heading) : heading) + '\n' + content;
+          }
+        }).join('\n\n');
+      }
+
+      function renderPreview() {
+        var plain = buildPrompt(false);
+        var html = buildPrompt(true);
+        previewEl.innerHTML = html;
+        var words = plain.trim() ? plain.trim().split(/\s+/).length : 0;
+        wordCountEl.textContent = words + ' words';
+        modelPill.textContent = state.model === 'claude' ? 'Claude · XML' : 'ChatGPT · Markdown';
+      }
+
+      function renderVariants() {
+        variantBar.innerHTML = '';
+        scenario.variants.forEach(function (v) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'variant-chip' + (v.id === state.variantId ? ' is-active' : '');
+          btn.textContent = v.label;
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', v.id === state.variantId ? 'true' : 'false');
+          btn.addEventListener('click', function () {
+            state.variantId = v.id;
+            initDefaults(v, false);
+            renderVariants();
+            renderForm();
+            renderPreview();
+          });
+          variantBar.appendChild(btn);
+        });
+      }
+
+      function renderForm() {
+        var v = getVariant(state.variantId);
+        initDefaults(v, false);
+        variantSummary.textContent = v.summary;
+        formEl.innerHTML = '';
+
+        v.fields.forEach(function (f) {
+          var group = document.createElement('div');
+          group.className = 'field-group';
+
+          var label = document.createElement('label');
+          label.className = 'field-label';
+          label.setAttribute('for', 'field-' + f.id);
+          label.innerHTML = '<span>' + escapeHtml(f.label) + '</span>' +
+            (f.hint ? '<span class="field-hint">' + escapeHtml(f.hint) + '</span>' : '');
+          group.appendChild(label);
+
+          var input;
+          var curVal = state.values[v.id][f.id];
+          if (f.type === 'textarea') {
+            input = document.createElement('textarea');
+            input.className = 'field-textarea';
+            input.rows = 3;
+            input.value = curVal;
+            input.placeholder = f.defaultValue;
+          } else if (f.type === 'select') {
+            input = document.createElement('select');
+            input.className = 'field-select';
+            f.options.forEach(function (opt) {
+              var o = document.createElement('option');
+              o.value = opt;
+              o.textContent = opt;
+              if (opt === curVal) o.selected = true;
+              input.appendChild(o);
+            });
+          } else {
+            input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'field-input';
+            input.value = curVal;
+            input.placeholder = f.defaultValue;
+          }
+          input.id = 'field-' + f.id;
+          input.addEventListener('input', function () {
+            state.values[v.id][f.id] = input.value;
+            renderPreview();
+          });
+          input.addEventListener('change', function () {
+            state.values[v.id][f.id] = input.value;
+            renderPreview();
+          });
+          group.appendChild(input);
+          formEl.appendChild(group);
+        });
+      }
+
+      function syncAdvancedUI() {
+        Array.prototype.slice.call(document.querySelectorAll('[data-model]')).forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-model') === state.model);
+        });
+        Array.prototype.slice.call(document.querySelectorAll('[data-depth]')).forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-depth') === state.depth);
+        });
+        clarifyCheck.checked = state.clarify;
+      }
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('is-show');
+        }, 2600);
+      }
+
+      function copyText(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onDone, function () {
+            fallbackCopy(text, onDone);
+          });
+        } else {
+          fallbackCopy(text, onDone);
+        }
+      }
+
+      function fallbackCopy(text, onDone) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        onDone();
+      }
+
+      function serializeHash() {
+        var v = getVariant(state.variantId);
+        var params = new URLSearchParams();
+        params.set('v', state.variantId);
+        params.set('m', state.model);
+        params.set('d', state.depth);
+        if (state.clarify) params.set('q', '1');
+        v.fields.forEach(function (f) {
+          var val = state.values[v.id][f.id];
+          if (typeof val === 'string' && val !== f.defaultValue) {
+            params.set('f_' + f.id, val);
+          }
+        });
+        return '#' + params.toString();
+      }
+
+      function loadFromHash() {
+        var raw = (window.location.hash || '').replace(/^#/, '');
+        if (!raw) return;
+        try {
+          var params = new URLSearchParams(raw);
+          var vParam = params.get('v');
+          if (vParam && scenario.variants.some(function (x) { return x.id === vParam; })) {
+            state.variantId = vParam;
+          }
+          var mParam = params.get('m');
+          if (mParam === 'chatgpt' || mParam === 'claude') state.model = mParam;
+          var dParam = params.get('d');
+          if (dParam === 'concise' || dParam === 'detailed') state.depth = dParam;
+          state.clarify = params.get('q') === '1';
+
+          var v = getVariant(state.variantId);
+          initDefaults(v, false);
+          v.fields.forEach(function (f) {
+            if (params.has('f_' + f.id)) {
+              state.values[v.id][f.id] = params.get('f_' + f.id);
+            }
+          });
+        } catch (e) {}
+      }
+
+      Array.prototype.slice.call(document.querySelectorAll('[data-model]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.model = btn.getAttribute('data-model');
+          syncAdvancedUI();
+          renderPreview();
+        });
+      });
+
+      Array.prototype.slice.call(document.querySelectorAll('[data-depth]')).forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.depth = btn.getAttribute('data-depth');
+          syncAdvancedUI();
+          renderPreview();
+        });
+      });
+
+      clarifyCheck.addEventListener('change', function () {
+        state.clarify = clarifyCheck.checked;
+        renderPreview();
+      });
+
+      resetBtn.addEventListener('click', function () {
+        var v = getVariant(state.variantId);
+        initDefaults(v, true);
+        renderForm();
+        renderPreview();
+        showToast('Defaults restored');
+      });
+
+      copyBtn.addEventListener('click', function () {
+        copyText(buildPrompt(false), function () {
+          showToast('Prompt copied to clipboard');
+          relatedCard.classList.add('is-visible');
+        });
+      });
+
+      shareBtn.addEventListener('click', function () {
+        var hash = serializeHash();
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', hash);
+        } else {
+          window.location.hash = hash;
+        }
+        var shareUrl = window.location.href;
+        copyText(shareUrl, function () {
+          showToast('Share link copied (saved in URL hash)');
+        });
+      });
+
+      window.addEventListener('hashchange', function () {
+        loadFromHash();
+        syncAdvancedUI();
+        renderVariants();
+        renderForm();
+        renderPreview();
+      });
+
+      initDefaults(getVariant(state.variantId), false);
+      loadFromHash();
+      syncAdvancedUI();
+      renderVariants();
+      renderForm();
+      renderPreview();
+    })();
+  </script>
+</body>
+</html>

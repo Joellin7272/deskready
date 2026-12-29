@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkedIn Photo Cropper — Free 800×800 Circular Headshot Tool | Deskready</title>
+  <meta name="description" content="Free browser-only LinkedIn photo cropper. Drag, zoom, preview profile and comment thumbnails, and export an 800x800 JPG locally. Zero uploads.">
+  <link rel="canonical" href="https://joellin7272.github.io/deskready/headshots/linkedin-photo-cropper/">
+  <meta property="og:title" content="LinkedIn Photo Cropper — Free 800×800 Circular Headshot Tool | Deskready">
+  <meta property="og:description" content="Crop your LinkedIn headshot locally with HTML5 Canvas: drag, zoom, preview profile and comment sizes, and export an exact 800x800 JPG.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://joellin7272.github.io/deskready/headshots/linkedin-photo-cropper/">
+  <meta property="og:site_name" content="Deskready">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6F3EA;
+      --card: #FFFDF7;
+      --ink: #202522;
+      --ink-soft: #4A544E;
+      --sage: #84958A;
+      --rule: #E5E0D2;
+      --marker: #B9DC54;
+      --deep: #2F4A3E;
+      --deep-hover: #23382F;
+      --radius: 4px;
+      --radius-lg: 6px;
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    .site-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; min-height: 60px; flex-wrap: wrap; padding: 8px 0;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-stamp {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; background: var(--deep); color: var(--card);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500; border-radius: 3px;
+    }
+    .brand-name { font-family: var(--font-serif); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+    .site-nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .site-nav a { text-decoration: none; color: var(--ink-soft); font-size: 15px; font-weight: 500; }
+    .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--ink); }
+
+    .breadcrumb {
+      padding: 16px 0 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sage);
+    }
+    .breadcrumb a { color: var(--ink-soft); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--ink); text-decoration: underline; }
+
+    .page-intro { padding: 14px 0 22px; }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.8vw, 40px);
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      margin: 0 0 10px;
+    }
+    /* Marker #B9DC54 used ONLY here on this page */
+    .marker-line { box-shadow: inset 0 -0.32em 0 var(--marker); padding: 0 2px; }
+    .intro-copy { max-width: 72ch; color: var(--ink-soft); font-size: 16px; margin: 0; }
+
+    /* Cropper Workspace */
+    .tool-section { padding: 0 0 48px; border-bottom: 1px solid var(--rule); }
+    .crop-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+    .panel-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--rule);
+    }
+    .panel-title {
+      font-family: var(--font-mono); font-size: 12px; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--ink-soft); margin: 0;
+    }
+    .local-badge {
+      font-family: var(--font-mono); font-size: 11px; color: var(--deep);
+      border: 1px solid var(--rule); background: var(--paper); padding: 2px 8px; border-radius: 3px;
+    }
+
+    .upload-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 16px; border-radius: var(--radius); font-family: var(--font-sans);
+      font-size: 14.5px; font-weight: 600; cursor: pointer; border: 1px solid var(--deep); text-decoration: none;
+    }
+    .btn-primary { background: var(--deep); color: var(--card); }
+    .btn-primary:hover { background: var(--deep-hover); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-secondary { background: var(--card); color: var(--deep); }
+    .btn-secondary:hover { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+    .btn-ghost {
+      background: transparent; color: var(--ink-soft); border: 1px solid var(--rule);
+      padding: 8px 12px; font-size: 13.5px; font-weight: 500;
+    }
+    .btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto 16px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--paper);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stage-wrap.is-dragover { border-color: var(--deep); border-style: dashed; }
+    #crop-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+    #crop-canvas.is-dragging { cursor: grabbing; }
+    .drop-empty {
+      position: absolute;
+      inset: 16px;
+      border: 1px dashed var(--sage);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      background: var(--paper);
+      color: var(--ink-soft);
+      pointer-events: none;
+    }
+    .drop-empty.is-hidden { display: none; }
+    .drop-empty strong { color: var(--ink); font-family: var(--font-serif); font-size: 19px; margin-bottom: 6px; }
+    .drop-empty p { margin: 0; font-size: 14px; max-width: 28ch; }
+
+    .controls-box {
+      display: grid;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .slider-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-soft);
+      min-width: 78px;
+    }
+    .zoom-range {
+      flex: 1;
+      accent-color: var(--deep);
+    }
+    .controls-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .check-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .check-inline input { accent-color: var(--deep); }
+    .export-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+    .spec-readout {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sage);
+    }
+
+    /* LinkedIn Simulation Previews */
+    .preview-stack { display: grid; gap: 18px; }
+    .sim-card {
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .sim-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--sage);
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--rule);
+      background: var(--card);
+    }
+    .li-banner {
+      height: 68px;
+      background: var(--deep);
+      border-bottom: 1px solid var(--rule);
+    }
+    .li-profile-body {
+      padding: 0 18px 18px;
+      background: var(--card);
+    }
+    .li-avatar-lg-wrap {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      border: 4px solid var(--card);
+      margin-top: -54px;
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: 0 0 0 1px var(--rule);
+    }
+    .li-avatar-lg-wrap canvas { width: 100%; height: 100%; display: block; }
+    .li-name {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      margin: 10px 0 2px;
+    }
+    .li-headline { font-size: 14px; color: var(--ink-soft); margin: 0 0 6px; }
+    .li-loc { font-family: var(--font-mono); font-size: 12px; color: var(--sage); margin: 0; }
+
+    .li-comment-body {
+      padding: 16px;
+      background: var(--card);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .li-avatar-sm-wrap {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid var(--rule);
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .li-avatar-sm-wrap canvas { width: 100%; height: 100%; display: block; }
+    .li-comment-bubble {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      flex: 1;
+      font-size: 13.5px;
+    }
+    .li-comment-author { font-weight: 600; color: var(--ink); display: block; }
+    .li-comment-role { font-size: 12px; color: var(--sage); display: block; margin-bottom: 6px; }
+    .li-comment-text { margin: 0; color: var(--ink-soft); }
+
+    .privacy-note-sm {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      padding: 12px 14px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      margin: 0;
+    }
+
+    /* CTA to Comparison */
+    .upsell-card {
+      margin-top: 24px;
+      padding: 22px 24px;
+      background: var(--card);
+      border: 1px solid var(--deep);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .upsell-card h2 { font-size: 22px; margin: 0 0 4px; }
+    .upsell-card p { margin: 0; color: var(--ink-soft); max-width: 60ch; font-size: 15px; }
+
+    /* Editorial Sections */
+    .editorial-section { padding: 44px 0; border-bottom: 1px solid var(--rule); }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 2.8vw, 30px);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      font-weight: 600;
+      margin: 0 0 16px;
+    }
+    .prose { max-width: 76ch; color: var(--ink-soft); }
+    .prose p { margin: 0 0 14px; }
+    .prose ul, .prose ol { margin: 0 0 14px; padding-left: 20px; }
+    .prose li { margin-bottom: 8px; }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 880px;
+    }
+    .spec-box {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .spec-box h3 { font-family: var(--font-serif); font-size: 18px; margin: 0 0 6px; }
+    .spec-box p { margin: 0; font-size: 14.5px; color: var(--ink-soft); }
+
+    .faq-list { display: grid; gap: 12px; max-width: 76ch; }
+    .faq-item { background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px 20px; }
+    .faq-item h3 { font-family: var(--font-serif); font-size: 18px; margin: 0 0 6px; }
+    .faq-item p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background: var(--ink); color: var(--card);
+      font-family: var(--font-mono); font-size: 13px; padding: 12px 16px; border-radius: var(--radius);
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease; z-index: 80;
+    }
+    .toast.is-show { opacity: 1; transform: translateY(0); }
+
+    .site-footer { padding: 36px 0 48px; font-size: 14px; color: var(--ink-soft); }
+    .footer-disclosure {
+      padding: 14px 16px; background: var(--card); border: 1px solid var(--rule);
+      border-radius: var(--radius); margin-bottom: 22px; font-size: 13.5px;
+    }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { text-decoration: none; color: var(--ink-soft); }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    .footer-meta { font-family: var(--font-mono); font-size: 12px; color: var(--sage); }
+
+    @media (max-width: 860px) {
+      .crop-layout, .spec-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "LinkedIn Photo Cropper (800x800 JPG)",
+        "url": "https://joellin7272.github.io/deskready/headshots/linkedin-photo-cropper/",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "All",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Free browser-only HTML5 Canvas photo cropper for LinkedIn headshots with circular mask preview, profile and comment thumbnail simulation, and 800x800 JPG export."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://joellin7272.github.io/deskready/" },
+          { "@type": "ListItem", "position": 2, "name": "AI Headshots", "item": "https://joellin7272.github.io/deskready/headshots/" },
+          { "@type": "ListItem", "position": 3, "name": "LinkedIn Photo Cropper", "item": "https://joellin7272.github.io/deskready/headshots/linkedin-photo-cropper/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is my photo uploaded to Deskready's servers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. The cropper uses your browser's local FileReader and HTML5 Canvas APIs to pan, zoom, preview, and encode the 800x800 JPG completely on your device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why export at 800x800 pixels in JPG format for LinkedIn?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "LinkedIn displays profile photos inside a circular mask over a square file and recommends at least 400x400 pixels. Exporting at 800x800 JPG keeps retina displays sharp while staying well under LinkedIn's 8 MB upload limit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How closely should I crop my face for LinkedIn?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Aim for your face and shoulders to fill roughly 60% of the circle, with your eyes resting near the upper third line so you stay recognizable even in 44px comment thumbnails."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../../" aria-label="Deskready home">
+        <span class="brand-stamp" aria-hidden="true">DR</span>
+        <span class="brand-name">Deskready</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../prompts/">Prompts</a>
+        <a href="../">Headshots</a>
+        <a href="./" aria-current="page">LinkedIn Cropper</a>
+        <a href="../../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../">Home</a> / <a href="../">Headshots</a> / <span>LinkedIn Photo Cropper</span>
+      </nav>
+
+      <div class="page-intro">
+        <h1>LinkedIn Photo Cropper (<span class="marker-line">800×800</span> JPG)</h1>
+        <p class="intro-copy">Upload any portrait, drag and zoom inside a circular LinkedIn mask, check how it reads at both full profile size and tiny comment thumbnail scale, and export a sharp 800×800 JPG—processed 100% locally on your device.</p>
+      </div>
+    </div>
+
+    <section class="tool-section" aria-label="LinkedIn Photo Cropper Tool">
+      <div class="container">
+        <div class="crop-layout">
+          <!-- Left: Editor Canvas -->
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">1. Upload &amp; frame</h2>
+              <span class="local-badge">100% local · Canvas</span>
+            </div>
+
+            <div class="upload-strip">
+              <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" hidden>
+              <button type="button" class="btn btn-primary" id="upload-btn">Upload photo</button>
+              <button type="button" class="btn btn-secondary" id="sample-btn">Load sample portrait</button>
+              <button type="button" class="btn btn-ghost" id="reset-btn" disabled>Reset</button>
+            </div>
+
+            <div class="stage-wrap" id="drop-zone">
+              <canvas id="crop-canvas" width="400" height="400" tabindex="0" aria-label="Interactive circular photo cropper. Drag or use arrow keys to position your photo."></canvas>
+              <div class="drop-empty" id="drop-empty">
+                <strong>Drop a portrait here</strong>
+                <p>JPG, PNG, or WebP. Or click <em>Upload photo</em> above—your file stays strictly in your browser.</p>
+              </div>
+            </div>
+
+            <div class="controls-box">
+              <div class="slider-row">
+                <label class="slider-label" for="zoom-slider">Zoom <span id="zoom-val">100%</span></label>
+                <input type="range" id="zoom-slider" class="zoom-range" min="100" max="300" step="1" value="100" disabled>
+              </div>
+              <div class="controls-footer">
+                <label class="check-inline">
+                  <input type="checkbox" id="guide-toggle" checked>
+                  <span>Show eye-line framing guide</span>
+                </label>
+                <span class="spec-readout">Drag image or use arrow keys</span>
+              </div>
+              <div class="export-row">
+                <span class="spec-readout" id="output-meta">Output: 800 × 800 px · JPG (92%)</span>
+                <button type="button" class="btn btn-primary" id="export-btn" disabled>Download 800×800 JPG</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live LinkedIn Previews -->
+          <div class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">2. Live LinkedIn previews</h2>
+              <span class="spec-readout">Updates as you drag</span>
+            </div>
+
+            <div class="preview-stack">
+              <div class="sim-card" aria-label="Simulated LinkedIn Profile Card">
+                <div class="sim-label">Profile Header Preview (108 × 108 px)</div>
+                <div class="li-banner"></div>
+                <div class="li-profile-body">
+                  <div class="li-avatar-lg-wrap">
+                    <canvas id="preview-lg" width="216" height="216"></canvas>
+                  </div>
+                  <p class="li-name">Alex Morgan</p>
+                  <p class="li-headline">Operations &amp; Strategy Lead · Building calmer team workflows</p>
+                  <p class="li-loc">New York Metropolitan Area · 500+ connections</p>
+                </div>
+              </div>
+
+              <div class="sim-card" aria-label="Simulated LinkedIn Comment Thumbnail">
+                <div class="sim-label">Feed &amp; Comment Thumbnail (44 × 44 px)</div>
+                <div class="li-comment-body">
+                  <div class="li-avatar-sm-wrap">
+                    <canvas id="preview-sm" width="88" height="88"></canvas>
+                  </div>
+                  <div class="li-comment-bubble">
+                    <span class="li-comment-author">Alex Morgan</span>
+                    <span class="li-comment-role">Operations &amp; Strategy Lead · 2h</span>
+                    <p class="li-comment-text">Great breakdown—checking how clearly your face reads at this small thumbnail size is the fastest way to catch crops that are zoomed too far out.</p>
+                  </div>
+                </div>
+              </div>
+
+              <p class="privacy-note-sm"><strong>Privacy guarantee:</strong> Every pixel is rendered and encoded inside your browser via HTML5 Canvas. Your photo is never transmitted over the network.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="upsell-card">
+          <div>
+            <h2>Need a studio-lit portrait before cropping?</h2>
+            <p>If your current photos have harsh shadows or cluttered backgrounds, compare HeadshotPro, Aragon AI, BetterPic, and Fotor with transparent pricing and data-deletion policies.</p>
+          </div>
+          <a class="btn btn-secondary" href="../">Compare AI headshot generators (2027) &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="example-heading">
+      <div class="container">
+        <h2 id="example-heading">Example output &amp; framing specs</h2>
+        <div class="spec-grid">
+          <div class="spec-box">
+            <h3>800 × 800 px JPG</h3>
+            <p>Double LinkedIn's 400×400 minimum so your profile picture stays crisp on high-DPI laptop and mobile screens without bloating file size.</p>
+          </div>
+          <div class="spec-box">
+            <h3>Upper-third eye line</h3>
+            <p>Toggle the framing guide and align your eyes along the upper dashed third line—leaving slight headroom without cutting off your shoulders.</p>
+          </div>
+          <div class="spec-box">
+            <h3>44 px thumbnail check</h3>
+            <p>Use the comment preview on the right to verify your expression stays legible when shrunk down in LinkedIn feeds and recruiter search results.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="howto-heading">
+      <div class="container">
+        <h2 id="howto-heading">How to use this cropper</h2>
+        <div class="prose">
+          <ol>
+            <li><strong>Upload a portrait</strong> (JPG, PNG, or WebP) by clicking <em>Upload photo</em> or dragging an image straight onto the square canvas.</li>
+            <li><strong>Drag and zoom</strong> until your head and upper shoulders fill roughly 60% of the inner circle, using the eye-line guide for balance.</li>
+            <li><strong>Inspect both LinkedIn previews</strong> on the right—if your face feels tiny in the 44px comment bubble, increase zoom 15–25%.</li>
+            <li><strong>Click Download 800×800 JPG</strong> to save <code>linkedin-headshot-800x800.jpg</code> directly from your browser and upload it to LinkedIn.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="tips-heading">
+      <div class="container">
+        <h2 id="tips-heading">Tips for a stronger LinkedIn headshot</h2>
+        <div class="prose">
+          <ul>
+            <li><strong>Face a window instead of overhead fluorescents.</strong> Soft indirect daylight eliminates harsh under-eye shadows better than any filter.</li>
+            <li><strong>Avoid extreme zoom on low-resolution photos.</strong> If you have to zoom past 220%, try starting from the original uncropped camera file instead of a messaging-app screenshot.</li>
+            <li><strong>Keep background contrast clean.</strong> Neutral walls or softly blurred daylight backgrounds keep your silhouette crisp inside LinkedIn's circular crop.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" aria-labelledby="faq-heading">
+      <div class="container">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Does Deskready upload or keep a copy of my photo?</h3>
+            <p>No. Everything runs locally using your browser's built-in HTML5 Canvas. Once you close or refresh the tab, the image is gone from memory.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Why export a square JPG if LinkedIn shows a circle?</h3>
+            <p>LinkedIn always accepts a square image file and applies its circular mask dynamically across profile pages, feeds, and messages. Exporting an exact 800×800 square pre-centered for the inscribed circle prevents unexpected shifting.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does this work on mobile phones?</h3>
+            <p>Yes. The canvas supports touch dragging and the zoom slider works on iOS and Android browsers, exporting the same 800×800 JPG locally.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclosure">
+        <strong>Disclosure:</strong> This LinkedIn cropper is completely free and runs locally in your browser. Our <a href="../">AI Headshot Comparison</a> page includes clearly labeled affiliate links. <a href="../../affiliate-disclosure/">Read our affiliate disclosure</a>.
+      </div>
+      <div class="footer-row">
+        <div class="footer-links">
+          <a href="../../">Home</a>
+          <a href="../../prompts/">Prompts</a>
+          <a href="../../prompts/email/">Work Email</a>
+          <a href="../../prompts/meeting-agenda/">Meeting Agenda</a>
+          <a href="../../prompts/performance-review/">Performance Review</a>
+          <a href="../">AI Headshots</a>
+          <a href="../../about/">About</a>
+          <a href="../../affiliate-disclosure/">Affiliate Disclosure</a>
+          <a href="../../privacy/">Privacy</a>
+        </div>
+        <span class="footer-meta">Last updated: Dec 29, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var STAGE_SIZE = 400;
+      var EXPORT_SIZE = 800;
+
+      var canvas = document.getElementById('crop-canvas');
+      var ctx = canvas.getContext('2d');
+      var previewLg = document.getElementById('preview-lg');
+      var ctxLg = previewLg.getContext('2d');
+      var previewSm = document.getElementById('preview-sm');
+      var ctxSm = previewSm.getContext('2d');
+
+      var fileInput = document.getElementById('file-input');
+      var uploadBtn = document.getElementById('upload-btn');
+      var sampleBtn = document.getElementById('sample-btn');
+      var resetBtn = document.getElementById('reset-btn');
+      var exportBtn = document.getElementById('export-btn');
+      var zoomSlider = document.getElementById('zoom-slider');
+      var zoomVal = document.getElementById('zoom-val');
+      var guideToggle = document.getElementById('guide-toggle');
+      var dropZone = document.getElementById('drop-zone');
+      var dropEmpty = document.getElementById('drop-empty');
+      var outputMeta = document.getElementById('output-meta');
+      var toastEl = document.getElementById('toast');
+      var toastTimer = null;
+
+      var state = {
+        img: null,
+        baseScale: 1,
+        zoom: 1,
+        offsetX: 0,
+        offsetY: 0,
+        dragging: false,
+        lastX: 0,
+        lastY: 0,
+        fileName: 'linkedin-headshot'
+      };
+
+      // High-DPI canvas setup for crisp rendering
+      function setupHiDPI() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = STAGE_SIZE * dpr;
+        canvas.height = STAGE_SIZE * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      setupHiDPI();
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 2800);
+      }
+
+      function getCurrentScale() {
+        return state.baseScale * state.zoom;
+      }
+
+      function clampOffsets() {
+        if (!state.img) return;
+        var scale = getCurrentScale();
+        var drawW = state.img.width * scale;
+        var drawH = state.img.height * scale;
+        var maxX = Math.max(0, (drawW - STAGE_SIZE) / 2);
+        var maxY = Math.max(0, (drawH - STAGE_SIZE) / 2);
+        state.offsetX = Math.max(-maxX, Math.min(maxX, state.offsetX));
+        state.offsetY = Math.max(-maxY, Math.min(maxY, state.offsetY));
+      }
+
+      function drawImageOnTarget(targetCtx, targetSize) {
+        targetCtx.save();
+        targetCtx.fillStyle = '#FFFFFF';
+        targetCtx.fillRect(0, 0, targetSize, targetSize);
+        if (state.img) {
+          var ratio = targetSize / STAGE_SIZE;
+          var scale = getCurrentScale() * ratio;
+          var drawW = state.img.width * scale;
+          var drawH = state.img.height * scale;
+          var dx = (targetSize - drawW) / 2 + state.offsetX * ratio;
+          var dy = (targetSize - drawH) / 2 + state.offsetY * ratio;
+          targetCtx.imageSmoothingEnabled = true;
+          targetCtx.imageSmoothingQuality = 'high';
+          targetCtx.drawImage(state.img, dx, dy, drawW, drawH);
+        }
+        targetCtx.restore();
+      }
+
+      function drawPlaceholderPreviews() {
+        [
+          { c: ctxLg, s: previewLg.width },
+          { c: ctxSm, s: previewSm.width }
+        ].forEach(function (item) {
+          var c = item.c;
+          var s = item.s;
+          c.clearRect(0, 0, s, s);
+          c.fillStyle = '#EFECE2';
+          c.fillRect(0, 0, s, s);
+          c.fillStyle = '#84958A';
+          c.beginPath();
+          c.arc(s * 0.5, s * 0.39, s * 0.17, 0, Math.PI * 2);
+          c.fill();
+          c.beginPath();
+          c.ellipse(s * 0.5, s * 0.86, s * 0.34, s * 0.28, 0, Math.PI, Math.PI * 2);
+          c.fill();
+        });
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, STAGE_SIZE, STAGE_SIZE);
+        if (!state.img) {
+          ctx.fillStyle = '#F6F3EA';
+          ctx.fillRect(0, 0, STAGE_SIZE, STAGE_SIZE);
+          drawPlaceholderPreviews();
+          return;
+        }
+
+        clampOffsets();
+        drawImageOnTarget(ctx, STAGE_SIZE);
+
+        // Circular LinkedIn mask dim overlay (inscribed circle)
+        ctx.save();
+        ctx.fillStyle = 'rgba(32, 37, 34, 0.56)';
+        ctx.beginPath();
+        ctx.rect(0, 0, STAGE_SIZE, STAGE_SIZE);
+        ctx.arc(STAGE_SIZE / 2, STAGE_SIZE / 2, STAGE_SIZE / 2 - 2, 0, Math.PI * 2, true);
+        ctx.fill('evenodd');
+
+        // Crisp circular border
+        ctx.strokeStyle = '#FFFDF7';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(STAGE_SIZE / 2, STAGE_SIZE / 2, STAGE_SIZE / 2 - 2, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Optional eye-line & center guide
+        if (guideToggle.checked) {
+          ctx.strokeStyle = 'rgba(255, 253, 247, 0.65)';
+          ctx.lineWidth = 1;
+          ctx.setLineDash([5, 5]);
+          // Eye line at ~36% from top
+          ctx.beginPath();
+          ctx.moveTo(28, STAGE_SIZE * 0.36);
+          ctx.lineTo(STAGE_SIZE - 28, STAGE_SIZE * 0.36);
+          // Center vertical guide
+          ctx.moveTo(STAGE_SIZE / 2, 24);
+          ctx.lineTo(STAGE_SIZE / 2, STAGE_SIZE - 24);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Update simulated LinkedIn profile + comment previews
+        drawImageOnTarget(ctxLg, previewLg.width);
+        drawImageOnTarget(ctxSm, previewSm.width);
+      }
+
+      function loadImageObject(img, name) {
+        state.img = img;
+        state.fileName = name || 'linkedin-headshot';
+        state.baseScale = Math.max(STAGE_SIZE / img.width, STAGE_SIZE / img.height);
+        state.zoom = 1;
+        state.offsetX = 0;
+        state.offsetY = 0;
+
+        dropEmpty.classList.add('is-hidden');
+        zoomSlider.disabled = false;
+        zoomSlider.value = '100';
+        zoomVal.textContent = '100%';
+        resetBtn.disabled = false;
+        exportBtn.disabled = false;
+        outputMeta.textContent = 'Source: ' + img.width + '×' + img.height + ' → Export: 800×800 JPG';
+        render();
+      }
+
+      function handleFile(file) {
+        if (!file || !file.type || file.type.indexOf('image/') !== 0) {
+          showToast('Please select a JPG, PNG, or WebP image.');
+          return;
+        }
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            var baseName = file.name.replace(/\.[^.]+$/, '') || 'linkedin-headshot';
+            loadImageObject(img, baseName);
+            showToast('Photo loaded locally — drag & zoom to frame');
+          };
+          img.onerror = function () {
+            showToast('Could not decode that image file.');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // Generate a clean editorial vector portrait locally for zero-file testing
+      function createSamplePortrait() {
+        var off = document.createElement('canvas');
+        off.width = 1000;
+        off.height = 1200;
+        var c = off.getContext('2d');
+
+        // Studio neutral paper backdrop
+        c.fillStyle = '#E8E3D5';
+        c.fillRect(0, 0, off.width, off.height);
+
+        // Subtle architectural studio wall shadow
+        c.fillStyle = '#DFD9C8';
+        c.fillRect(620, 0, 380, off.height);
+
+        // Shoulders / blazer
+        c.fillStyle = '#2F4A3E';
+        c.beginPath();
+        c.ellipse(500, 1080, 340, 290, 0, Math.PI, Math.PI * 2);
+        c.fill();
+
+        // Shirt collar V
+        c.fillStyle = '#FFFDF7';
+        c.beginPath();
+        c.moveTo(425, 795);
+        c.lineTo(500, 960);
+        c.lineTo(575, 795);
+        c.closePath();
+        c.fill();
+
+        // Neck
+        c.fillStyle = '#CFA58A';
+        c.fillRect(452, 690, 96, 130);
+
+        // Hair back
+        c.fillStyle = '#2B2B29';
+        c.beginPath();
+        c.ellipse(500, 445, 172, 205, 0, 0, Math.PI * 2);
+        c.fill();
+
+        // Face oval
+        c.fillStyle = '#DFB69B';
+        c.beginPath();
+        c.ellipse(500, 495, 146, 186, 0, 0, Math.PI * 2);
+        c.fill();
+
+        // Hair top fringe
+        c.fillStyle = '#2B2B29';
+        c.beginPath();
+        c.ellipse(500, 348, 152, 86, -0.06, Math.PI, Math.PI * 2);
+        c.fill();
+
+        // Glasses / eyes
+        c.strokeStyle = '#202522';
+        c.lineWidth = 7;
+        c.beginPath();
+        c.roundRect ? c.roundRect(398, 452, 82, 54, 12) : c.rect(398, 452, 82, 54);
+        c.roundRect ? c.roundRect(520, 452, 82, 54, 12) : c.rect(520, 452, 82, 54);
+        c.moveTo(480, 476);
+        c.lineTo(520, 476);
+        c.stroke();
+
+        c.fillStyle = '#202522';
+        c.beginPath();
+        c.arc(439, 479, 8, 0, Math.PI * 2);
+        c.arc(561, 479, 8, 0, Math.PI * 2);
+        c.fill();
+
+        // Friendly smile
+        c.strokeStyle = '#6B483B';
+        c.lineWidth = 6;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.arc(500, 560, 46, 0.2 * Math.PI, 0.8 * Math.PI);
+        c.stroke();
+
+        var img = new Image();
+        img.onload = function () {
+          loadImageObject(img, 'sample-linkedin-portrait');
+          state.zoom = 1.15;
+          state.offsetY = 30;
+          zoomSlider.value = '115';
+          zoomVal.textContent = '115%';
+          render();
+          showToast('Sample portrait loaded — try dragging, zooming, and exporting');
+        };
+        img.src = off.toDataURL('image/png');
+      }
+
+      function exportJpg() {
+        if (!state.img) return;
+        var outCanvas = document.createElement('canvas');
+        outCanvas.width = EXPORT_SIZE;
+        outCanvas.height = EXPORT_SIZE;
+        var outCtx = outCanvas.getContext('2d');
+        drawImageOnTarget(outCtx, EXPORT_SIZE);
+
+        var fileName = state.fileName + '-800x800.jpg';
+        if (outCanvas.toBlob) {
+          outCanvas.toBlob(function (blob) {
+            if (!blob) return;
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+            showToast('Exported 800×800 JPG locally (' + Math.round(blob.size / 1024) + ' KB)');
+          }, 'image/jpeg', 0.92);
+        } else {
+          var dataUrl = outCanvas.toDataURL('image/jpeg', 0.92);
+          var a = document.createElement('a');
+          a.href = dataUrl;
+          a.download = fileName;
+          a.click();
+          showToast('Exported 800×800 JPG locally');
+        }
+      }
+
+      // Events
+      uploadBtn.addEventListener('click', function () { fileInput.click(); });
+      fileInput.addEventListener('change', function () {
+        if (fileInput.files && fileInput.files[0]) handleFile(fileInput.files[0]);
+        fileInput.value = '';
+      });
+      sampleBtn.addEventListener('click', createSamplePortrait);
+
+      resetBtn.addEventListener('click', function () {
+        if (!state.img) return;
+        state.zoom = 1;
+        state.offsetX = 0;
+        state.offsetY = 0;
+        zoomSlider.value = '100';
+        zoomVal.textContent = '100%';
+        render();
+        showToast('Crop position reset');
+      });
+
+      zoomSlider.addEventListener('input', function () {
+        state.zoom = Number(zoomSlider.value) / 100;
+        zoomVal.textContent = zoomSlider.value + '%';
+        render();
+      });
+
+      guideToggle.addEventListener('change', render);
+      exportBtn.addEventListener('click', exportJpg);
+
+      // Dragging with Pointer Events
+      function getCanvasPoint(e) {
+        var rect = canvas.getBoundingClientRect();
+        return {
+          x: (e.clientX - rect.left) * (STAGE_SIZE / rect.width),
+          y: (e.clientY - rect.top) * (STAGE_SIZE / rect.height)
+        };
+      }
+
+      canvas.addEventListener('pointerdown', function (e) {
+        if (!state.img) return;
+        state.dragging = true;
+        canvas.classList.add('is-dragging');
+        var pt = getCanvasPoint(e);
+        state.lastX = pt.x;
+        state.lastY = pt.y;
+        if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener('pointermove', function (e) {
+        if (!state.dragging || !state.img) return;
+        var pt = getCanvasPoint(e);
+        state.offsetX += pt.x - state.lastX;
+        state.offsetY += pt.y - state.lastY;
+        state.lastX = pt.x;
+        state.lastY = pt.y;
+        render();
+      });
+
+      function endDrag() {
+        state.dragging = false;
+        canvas.classList.remove('is-dragging');
+      }
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+
+      // Mouse wheel zoom
+      canvas.addEventListener('wheel', function (e) {
+        if (!state.img) return;
+        e.preventDefault();
+        var cur = Number(zoomSlider.value);
+        var next = Math.max(100, Math.min(300, cur + (e.deltaY < 0 ? 8 : -8)));
+        zoomSlider.value = String(next);
+        state.zoom = next / 100;
+        zoomVal.textContent = next + '%';
+        render();
+      }, { passive: false });
+
+      // Keyboard arrow nudge
+      canvas.addEventListener('keydown', function (e) {
+        if (!state.img) return;
+        var step = e.shiftKey ? 12 : 4;
+        if (e.key === 'ArrowLeft') { state.offsetX -= step; e.preventDefault(); render(); }
+        if (e.key === 'ArrowRight') { state.offsetX += step; e.preventDefault(); render(); }
+        if (e.key === 'ArrowUp') { state.offsetY -= step; e.preventDefault(); render(); }
+        if (e.key === 'ArrowDown') { state.offsetY += step; e.preventDefault(); render(); }
+      });
+
+      // Drag and drop file onto stage
+      ['dragenter', 'dragover'].forEach(function (evName) {
+        dropZone.addEventListener(evName, function (e) {
+          e.preventDefault();
+          dropZone.classList.add('is-dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach(function (evName) {
+        dropZone.addEventListener(evName, function (e) {
+          e.preventDefault();
+          dropZone.classList.remove('is-dragover');
+        });
+      });
+      dropZone.addEventListener('drop', function (e) {
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

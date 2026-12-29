@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deskready — Copy-Ready AI Prompts for Real Work (ChatGPT &amp; Claude)</title>
+  <meta name="description" content="Free AI prompt generators for work emails, meeting agendas, and performance reviews, plus a local LinkedIn photo cropper. No sign-up required.">
+  <link rel="canonical" href="https://joellin7272.github.io/deskready/">
+  <meta property="og:title" content="Deskready — Copy-Ready AI Prompts for Real Work">
+  <meta property="og:description" content="Free structured AI prompt builders for ChatGPT &amp; Claude, plus browser-only LinkedIn headshot tools. No sign-up, nothing leaves your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://joellin7272.github.io/deskready/">
+  <meta property="og:site_name" content="Deskready">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6F3EA;
+      --card: #FFFDF7;
+      --ink: #202522;
+      --ink-soft: #4A544E;
+      --sage: #84958A;
+      --rule: #E5E0D2;
+      --marker: #B9DC54;
+      --deep: #2F4A3E;
+      --deep-hover: #23382F;
+      --radius: 4px;
+      --radius-lg: 6px;
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand-stamp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      background: var(--deep);
+      color: var(--card);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: 3px;
+    }
+    .brand-name {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .site-nav a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--ink); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sage);
+      margin: 0 0 16px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 5.4vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+      margin: 0 0 20px;
+      max-width: 18ch;
+    }
+    /* Marker used ONLY here on the homepage */
+    .marker-line {
+      text-decoration: none;
+      box-shadow: inset 0 -0.32em 0 var(--marker);
+      padding: 0 2px;
+    }
+    .hero-lead {
+      max-width: 60ch;
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      margin: 0 0 32px;
+    }
+
+    /* Search & Quick Buttons */
+    .search-block {
+      max-width: 680px;
+    }
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .search-input {
+      flex: 1;
+      height: 46px;
+      padding: 0 14px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      color: var(--ink);
+      outline: none;
+    }
+    .search-input::placeholder { color: var(--sage); }
+    .search-input:focus { border-color: var(--deep); }
+    .search-clear {
+      height: 46px;
+      padding: 0 16px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .search-clear:hover { border-color: var(--ink); color: var(--ink); }
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .quick-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sage);
+      margin-right: 4px;
+    }
+    .quick-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .quick-btn:hover { border-color: var(--deep); color: var(--deep); }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3.2vw, 34px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      margin: 0;
+    }
+    .section-sub {
+      color: var(--ink-soft);
+      max-width: 60ch;
+      margin: 10px 0 0;
+      font-size: 16px;
+    }
+
+    /* Scenario Matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .matrix-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .col-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--ink);
+      margin-bottom: 4px;
+    }
+    .col-heading h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0;
+    }
+    .col-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--sage);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .scenario-card {
+      display: block;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color 0.15s ease;
+    }
+    a.scenario-card:hover { border-color: var(--deep); }
+    .scenario-card.is-soon {
+      background: transparent;
+      border-style: dashed;
+      color: var(--ink-soft);
+    }
+    .scenario-card.is-hidden { display: none; }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+      color: var(--ink);
+    }
+    .is-soon .card-title { color: var(--ink-soft); }
+    .badge-live {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--card);
+      background: var(--deep);
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .badge-soon {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--sage);
+      border: 1px solid var(--rule);
+      padding: 2px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+    .card-desc {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+    .card-meta {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--deep);
+    }
+    .no-results {
+      display: none;
+      padding: 24px;
+      border: 1px solid var(--rule);
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      color: var(--ink-soft);
+      margin-top: 16px;
+    }
+
+    /* Before / After */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .prompt-sheet {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .prompt-sheet.is-after { border-color: var(--deep); }
+    .sheet-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .is-before .sheet-label { color: var(--sage); }
+    .is-after .sheet-label { color: var(--deep); font-weight: 500; }
+    .prompt-code {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+    .is-before .prompt-code { color: var(--sage); }
+    .is-after .prompt-code { color: var(--ink); }
+    .sheet-note {
+      font-size: 14px;
+      color: var(--ink-soft);
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      margin: 0;
+    }
+
+    /* Three Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      background: var(--card);
+      overflow: hidden;
+    }
+    .step-item {
+      padding: 28px 24px;
+      border-right: 1px solid var(--rule);
+    }
+    .step-item:last-child { border-right: 0; }
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sage);
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+    .step-item h3 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      margin: 0 0 8px;
+      font-weight: 600;
+    }
+    .step-item p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-soft);
+    }
+
+    /* Headshot Split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .feature-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sage);
+      margin-bottom: 8px;
+    }
+    .feature-card h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1.25;
+      margin: 0 0 10px;
+      font-weight: 600;
+    }
+    .feature-card p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 15px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--deep);
+      align-self: flex-start;
+    }
+    .btn-primary {
+      background: var(--deep);
+      color: var(--card);
+    }
+    .btn-primary:hover { background: var(--deep-hover); color: var(--card); }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--deep);
+    }
+    .btn-secondary:hover { background: var(--paper); color: var(--ink); border-color: var(--ink); }
+
+    /* Trust Bar */
+    .trust-section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .trust-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .trust-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .trust-mark {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--deep);
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--deep);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .trust-title {
+      font-weight: 600;
+      font-size: 15px;
+      margin: 0 0 2px;
+    }
+    .trust-copy {
+      font-size: 14px;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 40px 0 48px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+    .footer-disclosure {
+      padding: 14px 16px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      margin-bottom: 24px;
+      font-size: 13.5px;
+    }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a { text-decoration: none; color: var(--ink-soft); }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    .footer-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sage);
+    }
+
+    @media (max-width: 860px) {
+      .matrix-grid, .compare-grid, .steps-grid, .split-grid, .trust-bar {
+        grid-template-columns: 1fr;
+      }
+      .step-item { border-right: 0; border-bottom: 1px solid var(--rule); }
+      .step-item:last-child { border-bottom: 0; }
+      .hero { padding: 48px 0 40px; }
+      .section { padding: 48px 0; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Deskready",
+        "url": "https://joellin7272.github.io/deskready/",
+        "description": "Free structured AI prompt generators for workplace communication and management, plus a browser-only LinkedIn photo cropper."
+      },
+      {
+        "@type": "Organization",
+        "name": "Deskready",
+        "url": "https://joellin7272.github.io/deskready/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://joellin7272.github.io/deskready/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Deskready home">
+        <span class="brand-stamp" aria-hidden="true">DR</span>
+        <span class="brand-name">Deskready</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="prompts/">Prompts</a>
+        <a href="headshots/">Headshots</a>
+        <a href="headshots/linkedin-photo-cropper/">LinkedIn Cropper</a>
+        <a href="about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Workplace Prompt &amp; Profile Utilities · Updated Dec 29, 2026</p>
+        <h1>Copy-ready AI prompts for <span class="marker-line">real work</span>.</h1>
+        <p class="hero-lead">Fill a few plain-English fields and get a structured, role-tested prompt formatted for ChatGPT or Claude—with clear context, constraints, and output rules. No accounts, no paywalls, and nothing leaves your browser.</p>
+
+        <div class="search-block">
+          <div class="search-row">
+            <label for="scenario-search" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Search workplace scenarios</label>
+            <input id="scenario-search" class="search-input" type="search" placeholder="Filter scenarios (e.g. email, meeting, review, budget)..." autocomplete="off">
+            <button type="button" id="search-clear" class="search-clear" hidden>Clear</button>
+          </div>
+          <div class="quick-row">
+            <span class="quick-label">Jump to:</span>
+            <a class="quick-btn" href="prompts/email/">Work Email</a>
+            <a class="quick-btn" href="prompts/meeting-agenda/">Meeting Agenda</a>
+            <a class="quick-btn" href="prompts/performance-review/">Performance Review</a>
+            <a class="quick-btn" href="headshots/linkedin-photo-cropper/">LinkedIn Cropper</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="scenarios" aria-labelledby="scenarios-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="scenarios-heading">Prompt scenarios by function</h2>
+            <p class="section-sub">Phase 1 launches with three core workplace generators. Upcoming workflows are listed transparently—no placeholder pages or dead links.</p>
+          </div>
+          <a href="prompts/">Browse full directory &rarr;</a>
+        </div>
+
+        <div class="matrix-grid" id="matrix-grid">
+          <!-- Management -->
+          <div class="matrix-col" data-group="management">
+            <div class="col-heading">
+              <h3>Management</h3>
+              <span class="col-count">2 live · 2 planned</span>
+            </div>
+
+            <a class="scenario-card" href="prompts/meeting-agenda/" data-keywords="meeting agenda decision kickoff retrospective weekly sync management">
+              <div class="card-top">
+                <h4 class="card-title">Meeting Agenda</h4>
+                <span class="badge-live">Live</span>
+              </div>
+              <p class="card-desc">Timeboxed agendas for decision meetings, weekly syncs, client kickoffs, and blameless post-mortems.</p>
+              <div class="card-meta">4 variants · ChatGPT &amp; Claude &rarr;</div>
+            </a>
+
+            <a class="scenario-card" href="prompts/performance-review/" data-keywords="performance review evaluation constructive feedback self assessment peer manager hr management">
+              <div class="card-top">
+                <h4 class="card-title">Performance Review</h4>
+                <span class="badge-live">Live</span>
+              </div>
+              <p class="card-desc">Evidence-based evaluations, SBI constructive feedback, self-assessments, and peer reviews—privacy-first.</p>
+              <div class="card-meta">4 variants · ChatGPT &amp; Claude &rarr;</div>
+            </a>
+
+            <div class="scenario-card is-soon" data-keywords="1-on-1 one on one check-in coaching manager management">
+              <div class="card-top">
+                <h4 class="card-title">1-on-1 Check-in</h4>
+                <span class="badge-soon">Coming soon</span>
+              </div>
+              <p class="card-desc">Structured coaching prompts for career growth, blocker triage, and quarterly check-ins.</p>
+            </div>
+
+            <div class="scenario-card is-soon" data-keywords="delegation brief handoff scope project owner management">
+              <div class="card-top">
+                <h4 class="card-title">Delegation Brief</h4>
+                <span class="badge-soon">Coming soon</span>
+              </div>
+              <p class="card-desc">Clear ownership handoffs with success criteria, guardrails, and check-in milestones.</p>
+            </div>
+          </div>
+
+          <!-- Finance -->
+          <div class="matrix-col" data-group="finance">
+            <div class="col-heading">
+              <h3>Finance</h3>
+              <span class="col-count">Phase 2</span>
+            </div>
+
+            <div class="scenario-card is-soon" data-keywords="budget variance narrative fp&a monthly close finance">
+              <div class="card-top">
+                <h4 class="card-title">Budget Variance Narrative</h4>
+                <span class="badge-soon">Coming soon</span>
+              </div>
+              <p class="card-desc">Turn actual-vs-plan numbers into concise executive commentary without exposing raw client data.</p>
+            </div>
+
+            <div class="scenario-card is-soon" data-keywords="board financial summary executive memo kpi finance">
+              <div class="card-top">
+                <h4 class="card-title">Board Financial Summary</h4>
+                <span class="badge-soon">Coming soon</span>
+              </div>
+              <p class="card-desc">Structured quarterly narratives covering cash runway, unit economics, and forecast risks.</p>
+            </div>
+
+            <div class="scenario-card is-soon" data-keywords="vendor cost comparison procurement renewal negotiation finance">
+              <div class="card-top">
+                <h4 class="card-title">Vendor Renewal Memo</h4>
+                <span class="badge-soon">Coming soon</span>
+              </div>
+              <p class="card-desc">Side-by-side SaaS and supplier renewal briefs with negotiation levers and TCO summaries.</p>
+            </div>
+          </div>
+
+          <!-- Communication -->
+          <div class="matrix-col" data-group="communication">
+            <div class="col-heading">
+              <h3>Communication</h3>
+              <span class="col-count">1 live · 2 planned</span>
+            </div>
+
+            <a class="scenario-card" href="prompts/email/" data-keywords="work email follow up bad news delay pushback say no executive update communication">
+              <div class="card-top">
+                <h4 class="card-title">Work Email</h4>
+                <span class="badge-live">Live</span>
+              </div>
+              <p class="card-desc">Polite follow-ups, delay notices, scope pushback, and crisp BLUF updates you can send without heavy edits.</p>
+              <div class="card-meta">4 variants · ChatGPT &amp; Claude &rarr;</div>
+            </a>
+
+            <div class="scenario-card is-soon" data-keywords="stakeholder status report weekly executive update communication">
+              <div class="card-top">
+                <h4 class="card-title">Stakeholder Status Memo</h4>
+                <span class="badge-soon">Coming soon</span>
+              </div>
+              <p class="card-desc">Weekly project snapshots with RAG status, key decisions needed, and risk ownership.</p>
+            </div>
+
+            <div class="scenario-card is-soon" data-keywords="policy announcement change management internal comms communication">
+              <div class="card-top">
+                <h4 class="card-title">Internal Change Announcement</h4>
+                <span class="badge-soon">Coming soon</span>
+              </div>
+              <p class="card-desc">Clear, empathetic team announcements explaining what changes, why, and what happens next.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="no-results" id="no-results" role="status">
+          No scenarios match that filter. Try searching for <strong>email</strong>, <strong>meeting</strong>, <strong>review</strong>, or <strong>finance</strong>.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="before-after-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="before-after-heading">Why structured prompts beat one-liners</h2>
+            <p class="section-sub">Most AI drafts sound stiff because the model has to guess your audience, constraints, and decision goal. Every Deskready generator enforces a five-part editorial brief.</p>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <article class="prompt-sheet is-before">
+            <div>
+              <div class="sheet-label">
+                <span>Before · Vague one-liner</span>
+                <span>Generic output</span>
+              </div>
+              <pre class="prompt-code" style="margin-top:16px;">Write a polite email to my client telling them our website launch is delayed by two weeks. Apologize and ask if that's okay.</pre>
+            </div>
+            <p class="sheet-note"><strong>What goes wrong:</strong> Produces wordy corporate apologies, leaves the new milestone dates ambiguous, and shifts the burden of next steps onto the client.</p>
+          </article>
+
+          <article class="prompt-sheet is-after">
+            <div>
+              <div class="sheet-label">
+                <span>After · Deskready structured brief</span>
+                <span>Send-ready draft</span>
+              </div>
+              <pre class="prompt-code" style="margin-top:16px;">## Role
+Act as a senior client delivery lead who communicates setbacks clearly without sounding defensive.
+
+## Context
+Recipient: VP of Marketing (enterprise retainer client).
+Situation: Checkout QA uncovered a payment webhook defect; launch moves from May 12 to May 26.
+
+## Objective
+Inform the client early, confirm what is already done, and lock in a revised May 20 UAT sign-off date.
+
+## Constraints
+- Direct, accountable tone; no "I sincerely apologize for any inconvenience."
+- Under 160 words; 2-line BLUF opening + bulleted milestone dates.
+
+## Output Format
+1. Two subject line options.
+2. Email body ready to send.</pre>
+            </div>
+            <p class="sheet-note"><strong>Why it works:</strong> Explicit role, audience, facts, anti-cliché guardrails, and output structure give ChatGPT or Claude everything needed for a first-draft hit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="steps-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="steps-heading">Three steps, zero friction</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-item">
+            <div class="step-num">STEP 01</div>
+            <h3>Pick</h3>
+            <p>Choose a workplace scenario and select the exact sub-variant—such as delivering a delay, running a decision meeting, or writing constructive feedback.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">STEP 02</div>
+            <h3>Fill</h3>
+            <p>Edit 4–6 plain-English fields—or leave our realistic defaults in place to test immediately. Toggle between ChatGPT Markdown and Claude XML tags.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">STEP 03</div>
+            <h3>Copy</h3>
+            <p>Copy the highlighted prompt in one click and paste it straight into ChatGPT or Claude, or share a pre-filled link with a teammate via URL hash.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="headshots-heading">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="headshots-heading">Professional headshot tools</h2>
+            <p class="section-sub">Need a sharper LinkedIn or company bio photo? Compare major AI headshot services transparently—or crop your own portrait free in the browser.</p>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <article class="feature-card">
+            <div>
+              <div class="feature-tag">Buyer's Guide · Transparent Specs</div>
+              <h3>Best AI Headshot Generators (2027)</h3>
+              <p>Side-by-side pricing, photo counts, turnaround times, refund rules, and data-deletion policies for HeadshotPro, Aragon AI, BetterPic, and Fotor—with honest disclosure on testing status.</p>
+            </div>
+            <a class="btn btn-primary" href="headshots/">Compare generators &rarr;</a>
+          </article>
+
+          <article class="feature-card">
+            <div>
+              <div class="feature-tag">Free Browser Tool · HTML5 Canvas</div>
+              <h3>LinkedIn Photo Cropper (800×800)</h3>
+              <p>Upload any portrait, drag and zoom inside a circular LinkedIn mask, preview both full profile and tiny comment thumbnails, and export a crisp 800×800 JPG locally.</p>
+            </div>
+            <a class="btn btn-secondary" href="headshots/linkedin-photo-cropper/">Open free cropper &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-section" aria-label="Privacy and access guarantees">
+      <div class="container">
+        <div class="trust-bar">
+          <div class="trust-item">
+            <span class="trust-mark" aria-hidden="true">01</span>
+            <div>
+              <p class="trust-title">No sign-up</p>
+              <p class="trust-copy">Open a page, customize your fields, and copy. No email wall or account creation.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-mark" aria-hidden="true">02</span>
+            <div>
+              <p class="trust-title">Nothing leaves your browser</p>
+              <p class="trust-copy">Every prompt builder and canvas photo cropper runs locally in JavaScript with zero backend uploads.</p>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-mark" aria-hidden="true">03</span>
+            <div>
+              <p class="trust-title">Free</p>
+              <p class="trust-copy">All prompt builders and cropping tools are free to use and share, supported transparently by affiliate disclosures.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclosure">
+        <strong>Disclosure:</strong> Deskready tools are free to use. Our <a href="headshots/">AI Headshot Comparison</a> page includes clearly labeled affiliate links that may earn us a commission at no extra cost to you. <a href="affiliate-disclosure/">Read our affiliate disclosure</a>.
+      </div>
+      <div class="footer-row">
+        <div class="footer-links">
+          <a href="prompts/">All Prompts</a>
+          <a href="prompts/email/">Work Email</a>
+          <a href="prompts/meeting-agenda/">Meeting Agenda</a>
+          <a href="prompts/performance-review/">Performance Review</a>
+          <a href="headshots/">AI Headshots</a>
+          <a href="headshots/linkedin-photo-cropper/">LinkedIn Cropper</a>
+          <a href="about/">About</a>
+          <a href="affiliate-disclosure/">Affiliate Disclosure</a>
+          <a href="privacy/">Privacy</a>
+        </div>
+        <span class="footer-meta">Last updated: Dec 29, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var input = document.getElementById('scenario-search');
+      var clearBtn = document.getElementById('search-clear');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.scenario-card'));
+      var noResults = document.getElementById('no-results');
+
+      function applyFilter() {
+        var q = (input.value || '').trim().toLowerCase();
+        clearBtn.hidden = q.length === 0;
+        var visibleCount = 0;
+        cards.forEach(function (card) {
+          var text = (card.textContent + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
+          var match = !q || text.indexOf(q) !== -1;
+          card.classList.toggle('is-hidden', !match);
+          if (match) visibleCount++;
+        });
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+
+      input.addEventListener('input', applyFilter);
+      clearBtn.addEventListener('click', function () {
+        input.value = '';
+        applyFilter();
+        input.focus();
+      });
+    })();
+  </script>
+</body>
+</html>

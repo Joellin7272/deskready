@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workplace Prompt Generators for ChatGPT &amp; Claude (Free) — Deskready</title>
+  <meta name="description" content="Free structured AI prompt generators for work emails, meeting agendas, and performance reviews. Copy-ready for ChatGPT and Claude, 100% local.">
+  <link rel="canonical" href="https://joellin7272.github.io/deskready/prompts/">
+  <meta property="og:title" content="Workplace Prompt Generators for ChatGPT &amp; Claude (Free) — Deskready">
+  <meta property="og:description" content="Structured, copy-ready prompt builders for work emails, meeting agendas, and performance reviews. Runs 100% locally in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://joellin7272.github.io/deskready/prompts/">
+  <meta property="og:site_name" content="Deskready">
+  <meta name="twitter:card" content="summary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6F3EA;
+      --card: #FFFDF7;
+      --ink: #202522;
+      --ink-soft: #4A544E;
+      --sage: #84958A;
+      --rule: #E5E0D2;
+      --marker: #B9DC54;
+      --deep: #2F4A3E;
+      --deep-hover: #23382F;
+      --radius: 4px;
+      --radius-lg: 6px;
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--deep); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--ink); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    .site-header {
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 10px 0;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .brand-stamp {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 28px; background: var(--deep); color: var(--card);
+      font-family: var(--font-mono); font-size: 12px; font-weight: 500; border-radius: 3px;
+    }
+    .brand-name { font-family: var(--font-serif); font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+    .site-nav { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .site-nav a { text-decoration: none; color: var(--ink-soft); font-size: 15px; font-weight: 500; }
+    .site-nav a:hover, .site-nav a[aria-current="page"] { color: var(--ink); }
+
+    .breadcrumb {
+      padding: 20px 0 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sage);
+    }
+    .breadcrumb a { color: var(--ink-soft); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--ink); text-decoration: underline; }
+
+    .page-head {
+      padding: 24px 0 40px;
+      border-bottom: 1px solid var(--rule);
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4.4vw, 46px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      margin: 0 0 14px;
+    }
+    /* Marker used ONLY here on this page */
+    .marker-line { box-shadow: inset 0 -0.32em 0 var(--marker); padding: 0 2px; }
+    .lead { max-width: 64ch; color: var(--ink-soft); font-size: 17px; margin: 0 0 24px; }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .filter-chip {
+      padding: 7px 14px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--card);
+      color: var(--ink-soft);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .filter-chip:hover { border-color: var(--ink); color: var(--ink); }
+    .filter-chip.is-active {
+      background: var(--deep);
+      border-color: var(--deep);
+      color: var(--card);
+    }
+    .search-inline {
+      margin-left: auto;
+      min-width: 240px;
+      height: 36px;
+      padding: 0 12px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .search-inline:focus { outline: none; border-color: var(--deep); }
+
+    .section { padding: 48px 0; border-bottom: 1px solid var(--rule); }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3vw, 30px);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      font-weight: 600;
+      margin: 0 0 16px;
+    }
+    .group-block { margin-bottom: 40px; }
+    .group-block:last-child { margin-bottom: 0; }
+    .group-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+    }
+    .group-header h2 { font-size: 22px; margin: 0; }
+    .group-count { font-family: var(--font-mono); font-size: 12px; color: var(--sage); }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .dir-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    a.dir-card:hover { border-color: var(--deep); }
+    .dir-card.is-soon { background: transparent; border-style: dashed; color: var(--ink-soft); }
+    .dir-card.is-hidden { display: none; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .dir-card h3 { font-family: var(--font-serif); font-size: 20px; margin: 0 0 6px; font-weight: 600; }
+    .dir-card p { margin: 0; font-size: 15px; color: var(--ink-soft); }
+    .badge-live {
+      font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+      background: var(--deep); color: var(--card); padding: 2px 8px; border-radius: 3px; white-space: nowrap;
+    }
+    .badge-soon {
+      font-family: var(--font-mono); font-size: 11px; color: var(--sage);
+      border: 1px solid var(--rule); padding: 2px 8px; border-radius: 3px; white-space: nowrap;
+    }
+    .variants-line {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sage);
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+    }
+    .card-cta { font-family: var(--font-mono); font-size: 12px; color: var(--deep); font-weight: 500; }
+
+    .framework-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .fw-box {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .fw-num { font-family: var(--font-mono); font-size: 11px; color: var(--sage); margin-bottom: 6px; }
+    .fw-box h3 { font-family: var(--font-serif); font-size: 17px; margin: 0 0 6px; }
+    .fw-box p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+
+    .faq-list { display: grid; gap: 14px; max-width: 78ch; }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .faq-item h3 { font-family: var(--font-serif); font-size: 18px; margin: 0 0 6px; }
+    .faq-item p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+
+    .site-footer { padding: 36px 0 48px; font-size: 14px; color: var(--ink-soft); }
+    .footer-disclosure {
+      padding: 14px 16px; background: var(--card); border: 1px solid var(--rule);
+      border-radius: var(--radius); margin-bottom: 22px; font-size: 13.5px;
+    }
+    .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { text-decoration: none; color: var(--ink-soft); }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    .footer-meta { font-family: var(--font-mono); font-size: 12px; color: var(--sage); }
+
+    @media (max-width: 860px) {
+      .card-grid, .framework-grid { grid-template-columns: 1fr; }
+      .search-inline { margin-left: 0; width: 100%; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "Workplace Prompt Generators for ChatGPT & Claude",
+        "url": "https://joellin7272.github.io/deskready/prompts/",
+        "description": "Directory of free structured AI prompt generators for real office work, formatted for ChatGPT and Claude."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://joellin7272.github.io/deskready/" },
+          { "@type": "ListItem", "position": 2, "name": "Prompts", "item": "https://joellin7272.github.io/deskready/prompts/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do these prompts work in both ChatGPT and Claude?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every Deskready prompt generator includes an Advanced Options toggle to switch between ChatGPT Markdown headings and Claude XML-tagged prompt structure."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Deskready store the details I enter into the form?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. All prompt assembly runs strictly inside your browser using static JavaScript. Nothing is transmitted to or saved on a server."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I share a pre-filled prompt builder with a colleague?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Click Share link on any generator to copy a URL whose hash stores your current variant and field inputs locally in the link itself."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../" aria-label="Deskready home">
+        <span class="brand-stamp" aria-hidden="true">DR</span>
+        <span class="brand-name">Deskready</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./" aria-current="page">Prompts</a>
+        <a href="../headshots/">Headshots</a>
+        <a href="../headshots/linkedin-photo-cropper/">LinkedIn Cropper</a>
+        <a href="../about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../">Home</a> / <span>Prompts</span>
+      </nav>
+    </div>
+
+    <section class="page-head">
+      <div class="container">
+        <h1>Structured <span class="marker-line">workplace prompts</span> for ChatGPT &amp; Claude</h1>
+        <p class="lead">Every generator below compiles your real context into a five-part prompt—Role, Context, Objective, Constraints, and Output Format—so you spend less time rewriting robotic AI drafts. Free, browser-only, and ready with realistic defaults.</p>
+        <div class="filter-bar" role="region" aria-label="Filter prompt library">
+          <button type="button" class="filter-chip is-active" data-filter="all">All</button>
+          <button type="button" class="filter-chip" data-filter="live">Live now (3)</button>
+          <button type="button" class="filter-chip" data-filter="management">Management</button>
+          <button type="button" class="filter-chip" data-filter="communication">Communication</button>
+          <button type="button" class="filter-chip" data-filter="finance">Finance</button>
+          <input id="dir-search" class="search-inline" type="search" placeholder="Search templates..." aria-label="Search templates">
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="group-block" data-group="communication">
+          <div class="group-header">
+            <h2>Communication</h2>
+            <span class="group-count">1 live · 2 coming soon</span>
+          </div>
+          <div class="card-grid">
+            <a class="dir-card" href="email/" data-status="live" data-cat="communication">
+              <div>
+                <div class="card-top">
+                  <h3>Work Email Prompt Generator</h3>
+                  <span class="badge-live">Live</span>
+                </div>
+                <p>Draft high-signal workplace emails that get replies without sounding stiff or apologetic.</p>
+              </div>
+              <div>
+                <div class="variants-line">Variants: Follow-up · Delay / Bad News · Say No / Push Back · Executive Update</div>
+                <div class="card-cta" style="margin-top:8px;">Open generator &rarr;</div>
+              </div>
+            </a>
+
+            <div class="dir-card is-soon" data-status="soon" data-cat="communication">
+              <div>
+                <div class="card-top">
+                  <h3>Stakeholder Status Memo</h3>
+                  <span class="badge-soon">Coming soon</span>
+                </div>
+                <p>Weekly project updates structured around RAG status, decisions needed, and risk owners.</p>
+              </div>
+              <div class="variants-line">Planned for Phase 2</div>
+            </div>
+
+            <div class="dir-card is-soon" data-status="soon" data-cat="communication">
+              <div>
+                <div class="card-top">
+                  <h3>Internal Change Announcement</h3>
+                  <span class="badge-soon">Coming soon</span>
+                </div>
+                <p>Roll out policy or process changes clearly with rationale, timelines, and FAQ prep.</p>
+              </div>
+              <div class="variants-line">Planned for Phase 2</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group-block" data-group="management">
+          <div class="group-header">
+            <h2>Management</h2>
+            <span class="group-count">2 live · 2 coming soon</span>
+          </div>
+          <div class="card-grid">
+            <a class="dir-card" href="meeting-agenda/" data-status="live" data-cat="management">
+              <div>
+                <div class="card-top">
+                  <h3>Meeting Agenda Prompt Generator</h3>
+                  <span class="badge-live">Live</span>
+                </div>
+                <p>Build timeboxed agendas with pre-read expectations, clear decision owners, and concrete exit criteria.</p>
+              </div>
+              <div>
+                <div class="variants-line">Variants: Decision Meeting · Weekly Sync · Client Kickoff · Post-Mortem / Retro</div>
+                <div class="card-cta" style="margin-top:8px;">Open generator &rarr;</div>
+              </div>
+            </a>
+
+            <a class="dir-card" href="performance-review/" data-status="live" data-cat="management">
+              <div>
+                <div class="card-top">
+                  <h3>Performance Review Prompt Generator</h3>
+                  <span class="badge-live">Live</span>
+                </div>
+                <p>Write specific, fair evaluations and self-assessments using evidence and SBI structure—without pasting private names or IDs.</p>
+              </div>
+              <div>
+                <div class="variants-line">Variants: Manager Evaluation · Constructive Feedback · Self-Assessment · Peer Review</div>
+                <div class="card-cta" style="margin-top:8px;">Open generator &rarr;</div>
+              </div>
+            </a>
+
+            <div class="dir-card is-soon" data-status="soon" data-cat="management">
+              <div>
+                <div class="card-top">
+                  <h3>1-on-1 Check-in Planner</h3>
+                  <span class="badge-soon">Coming soon</span>
+                </div>
+                <p>Coaching questions and quarterly growth check-in prompts for people managers.</p>
+              </div>
+              <div class="variants-line">Planned for Phase 2</div>
+            </div>
+
+            <div class="dir-card is-soon" data-status="soon" data-cat="management">
+              <div>
+                <div class="card-top">
+                  <h3>Delegation Brief Builder</h3>
+                  <span class="badge-soon">Coming soon</span>
+                </div>
+                <p>Clarify outcomes, decision authority, and milestone check-ins before handing off work.</p>
+              </div>
+              <div class="variants-line">Planned for Phase 2</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group-block" data-group="finance">
+          <div class="group-header">
+            <h2>Finance</h2>
+            <span class="group-count">3 coming soon</span>
+          </div>
+          <div class="card-grid">
+            <div class="dir-card is-soon" data-status="soon" data-cat="finance">
+              <div>
+                <div class="card-top">
+                  <h3>Budget Variance Narrative</h3>
+                  <span class="badge-soon">Coming soon</span>
+                </div>
+                <p>Translate monthly actual-vs-budget drivers into clear leadership commentary.</p>
+              </div>
+              <div class="variants-line">Planned for Phase 2</div>
+            </div>
+
+            <div class="dir-card is-soon" data-status="soon" data-cat="finance">
+              <div>
+                <div class="card-top">
+                  <h3>Board Financial Summary</h3>
+                  <span class="badge-soon">Coming soon</span>
+                </div>
+                <p>Executive-ready quarterly financial highlights covering runway, margin shifts, and risks.</p>
+              </div>
+              <div class="variants-line">Planned for Phase 2</div>
+            </div>
+
+            <div class="dir-card is-soon" data-status="soon" data-cat="finance">
+              <div>
+                <div class="card-top">
+                  <h3>Vendor Renewal Memo</h3>
+                  <span class="badge-soon">Coming soon</span>
+                </div>
+                <p>Compare renewal quotes, switching costs, and negotiation levers in one decision brief.</p>
+              </div>
+              <div class="variants-line">Planned for Phase 2</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="anatomy-heading">
+      <div class="container">
+        <h2 id="anatomy-heading">The 5-part Deskready prompt anatomy</h2>
+        <p class="lead" style="margin-bottom:24px;">Every template on Deskready follows the same five editorial blocks so models stop guessing and start delivering usable drafts.</p>
+        <div class="framework-grid">
+          <div class="fw-box">
+            <div class="fw-num">01</div>
+            <h3>Role</h3>
+            <p>Sets seniority, functional judgment, and editorial standard—never generic "helpful assistant" fluff.</p>
+          </div>
+          <div class="fw-box">
+            <div class="fw-num">02</div>
+            <h3>Context</h3>
+            <p>Captures audience, stakes, and concrete facts so the draft matches your real workplace dynamics.</p>
+          </div>
+          <div class="fw-box">
+            <div class="fw-num">03</div>
+            <h3>Objective</h3>
+            <p>Defines the single decision, reply, or behavioral outcome the finished piece must drive.</p>
+          </div>
+          <div class="fw-box">
+            <div class="fw-num">04</div>
+            <h3>Constraints</h3>
+            <p>Bans clichés, sets word caps, protects privacy, and enforces tone boundaries before generation.</p>
+          </div>
+          <div class="fw-box">
+            <div class="fw-num">05</div>
+            <h3>Output Format</h3>
+            <p>Specifies exact sections, tables, or options—rendered in Markdown for ChatGPT or XML tags for Claude.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-heading">
+      <div class="container">
+        <h2 id="faq-heading">Frequently asked questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Do these prompts work in both ChatGPT and Claude?</h3>
+            <p>Yes. Every generator defaults to clean Markdown headings suited for ChatGPT, and includes a one-click Claude toggle in Advanced Options that wraps each section in semantic XML tags.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Does Deskready store the details I enter?</h3>
+            <p>No. Every form and preview runs locally in your browser with zero API calls or database storage. For sensitive HR topics like performance reviews, we also remind you to use placeholders instead of real names or IDs.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I share a customized prompt with my team?</h3>
+            <p>Yes. Every generator has a Share link button that encodes your active variant and inputs into the URL hash—so teammates open the exact same setup without anything touching a server.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-disclosure">
+        <strong>Disclosure:</strong> Deskready prompt tools are completely free. Our <a href="../headshots/">Headshots comparison</a> contains clearly marked affiliate links. <a href="../affiliate-disclosure/">Read our affiliate disclosure</a>.
+      </div>
+      <div class="footer-row">
+        <div class="footer-links">
+          <a href="../">Home</a>
+          <a href="email/">Work Email</a>
+          <a href="meeting-agenda/">Meeting Agenda</a>
+          <a href="performance-review/">Performance Review</a>
+          <a href="../headshots/">AI Headshots</a>
+          <a href="../headshots/linkedin-photo-cropper/">LinkedIn Cropper</a>
+          <a href="../about/">About</a>
+          <a href="../affiliate-disclosure/">Affiliate Disclosure</a>
+          <a href="../privacy/">Privacy</a>
+        </div>
+        <span class="footer-meta">Last updated: Dec 29, 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.filter-chip'));
+      var search = document.getElementById('dir-search');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.dir-card'));
+      var groups = Array.prototype.slice.call(document.querySelectorAll('.group-block'));
+      var activeFilter = 'all';
+
+      function update() {
+        var q = (search.value || '').trim().toLowerCase();
+        cards.forEach(function (card) {
+          var status = card.getAttribute('data-status');
+          var cat = card.getAttribute('data-cat');
+          var filterMatch = activeFilter === 'all' ||
+            (activeFilter === 'live' && status === 'live') ||
+            (activeFilter === cat);
+          var textMatch = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+          card.classList.toggle('is-hidden', !(filterMatch && textMatch));
+        });
+        groups.forEach(function (g) {
+          var visible = g.querySelectorAll('.dir-card:not(.is-hidden)').length;
+          g.style.display = visible > 0 ? '' : 'none';
+        });
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          activeFilter = chip.getAttribute('data-filter');
+          chips.forEach(function (c) { c.classList.toggle('is-active', c === chip); });
+          update();
+        });
+      });
+      search.addEventListener('input', update);
+    })();
+  </script>
+</body>
+</html>
